@@ -220,7 +220,9 @@ export default function Header({
                       borderRadius: '0.25rem',
                       transition: 'color 0.2s ease, background-color 0.2s ease',
                       whiteSpace: 'nowrap',
-                      display: 'inline-block',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.3rem',
                     }}
                     onMouseEnter={(e) => {
                       (e.currentTarget as HTMLAnchorElement).style.color = '#C9A96E';
@@ -232,6 +234,14 @@ export default function Header({
                     }}
                   >
                     {link.label}
+                    <ChevronDown
+                      size={13}
+                      style={{
+                        transition: 'transform 0.2s ease',
+                        transform: openDropdown === link.route ? 'rotate(180deg)' : 'none',
+                      }}
+                      aria-hidden="true"
+                    />
                   </Link>
                   {openDropdown === link.route && (
                     <div
