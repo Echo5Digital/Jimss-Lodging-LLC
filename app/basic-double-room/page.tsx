@@ -3,32 +3,32 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import DoubleRoomClient from "./DoubleRoomClient";
+import BasicDoubleRoomClient from "./BasicDoubleRoomClient";
 
 export const metadata: Metadata = {
-  title: "Double Room | Affordable I-75 Hotel in Unadilla GA",
+  title: "Basic Double Room | Budget I-75 Hotel in Unadilla GA",
   description:
-    "The Double Room at Scottish Inns Unadilla, GA offers flexible sleeping arrangements for families and travel companions. Budget-friendly comfort on the I-75 corridor.",
+    "The Basic Double Room at Scottish Inns Unadilla, GA offers two double beds at our most budget-friendly rate for travel companions on the I-75 corridor.",
   alternates: {
-    canonical: "/double-room",
+    canonical: "/basic-double-room",
   },
 };
 
 const faqItems = [
   {
-    question: "Is the Double Room suitable for families?",
+    question: "Is the Basic Double Room suitable for two travelers?",
     answer:
-      "Yes, the Double Room at Scottish Inns Unadilla is well-suited for families or travel companions who need more than one bed during their overnight stay.",
+      "Yes, the Basic Double Room at Scottish Inns Unadilla sleeps up to 2 guests across two double beds, making it a good option for two travel companions who each want their own bed.",
   },
   {
-    question: "How is the Double Room different from the King Room?",
+    question: "How is the Basic Double Room different from the Deluxe Room?",
     answer:
-      "The Double Room features two beds instead of a single king-size bed, making it a better option for families or groups, while the King Room is geared toward couples or solo travelers.",
+      "The Basic Double Room and Deluxe Room both feature two double beds, but the Basic Double Room is offered at Scottish Inns' most budget-friendly rate, while the Deluxe Room is a renovated room that sleeps up to 4 guests.",
   },
   {
-    question: "Can I book the Double Room online?",
+    question: "Can I book the Basic Double Room online?",
     answer:
-      "Yes, the Double Room can be reserved through the Book Now page on this website by entering your preferred dates and checking availability.",
+      "Yes, the Basic Double Room can be reserved through the Book Now page on this website by entering your preferred dates and checking availability.",
   },
 ];
 
@@ -45,9 +45,32 @@ const faqSchema = {
   })),
 };
 
-export default function DoubleRoomPage() {
+const lodgingBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: "Scottish Inns — Jimss Lodging LLC",
+  legalName: "Jimss Lodging LLC",
+  url: "https://jimsslodging.com/basic-double-room",
+  telephone: "+1-478-783-0000",
+  email: "jimsslodging@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1062 Pine St",
+    addressLocality: "Unadilla",
+    addressRegion: "GA",
+    postalCode: "31091",
+    addressCountry: "US",
+  },
+  areaServed: "I-75 corridor, Unadilla, Georgia",
+};
+
+export default function BasicDoubleRoomPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingBusinessSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -56,7 +79,8 @@ export default function DoubleRoomPage() {
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "Double Room", href: "/double-room" },
+          { label: "Rooms & Rates", href: "/rooms-and-rates" },
+          { label: "Basic Double Room", href: "/basic-double-room" },
         ]}
       />
 
@@ -98,17 +122,16 @@ export default function DoubleRoomPage() {
               margin: 0,
             }}
           >
-            The Double Room at Scottish Inns in Unadilla, Georgia is a
-            versatile, budget-friendly accommodation option featuring two beds,
-            making it ideal for families, friends, or travel companions stopping
-            along the I-75 corridor in middle Georgia. Operated by Jimss Lodging
-            LLC, it provides comfortable and affordable lodging for overnight
-            guests.
+            The Basic Double Room at Scottish Inns in Unadilla, Georgia is a 230
+            sq. ft., 1-bedroom room with two double beds, sleeping up to 2
+            guests. It is offered at Scottish Inns' most budget-friendly rate,
+            making it a practical choice for travel companions stopping along
+            the I-75 corridor in middle Georgia. Operated by Jimss Lodging LLC.
           </p>
         </div>
       </div>
 
-      <DoubleRoomClient faqItems={faqItems} />
+      <BasicDoubleRoomClient faqItems={faqItems} />
 
       {/* Local Relevance Section */}
       <Section background="secondary" paddingSize="md" maxWidth="xl">
@@ -148,10 +171,10 @@ export default function DoubleRoomPage() {
               fontFamily: "Jost, sans-serif",
             }}
           >
-            The Double Room at Scottish Inns is a practical choice for families
-            and groups traveling the I-75 corridor through Unadilla, Georgia,
-            offering flexible sleeping arrangements for road-trip travelers
-            making an overnight stop in middle Georgia.
+            The Basic Double Room at Scottish Inns is a budget-friendly choice
+            for travelers along the I-75 corridor through Unadilla, Georgia,
+            offering two double beds for road-trip travelers making an
+            overnight stop in middle Georgia.
           </p>
           <p
             style={{

@@ -26,8 +26,10 @@ interface FooterProps {
 
 const defaultLinks: FooterLink[] = [
   { label: "Home", route: "/" },
-  { label: "King Room", route: "/king-room" },
-  { label: "Double Room", route: "/double-room" },
+  { label: "Luxury Room", route: "/luxury-room" },
+  { label: "Deluxe Room", route: "/deluxe-room" },
+  { label: "Basic Single Room", route: "/basic-single-room" },
+  { label: "Basic Double Room", route: "/basic-double-room" },
   { label: "Rooms & Rates", route: "/rooms-and-rates" },
   { label: "Amenities", route: "/amenities" },
   { label: "Gallery", route: "/gallery" },
@@ -43,16 +45,16 @@ const defaultLinks: FooterLink[] = [
 const Footer: React.FC<FooterProps> = ({
   businessName = "Scottish Inns — Jimss Lodging LLC",
   tagline = "Comfort, value, and Southern hospitality along I-75.",
-  address = "Unadilla, GA 31091",
-  phone = "(478) 627-3231",
-  email = "info@scottishinnsunadilla.com",
+  address = "1062 Pine St, Unadilla, GA 31091",
+  phone = "+1 (478) 783-0000",
+  email = "jimsslodging@gmail.com",
   footerLinks = defaultLinks,
   socialLinks = {},
   copyrightYear = new Date().getFullYear(),
 }) => {
-  const quickLinks = footerLinks.slice(0, 5);
-  const exploreLinks = footerLinks.slice(5, 10);
-  const localLinks = footerLinks.slice(10);
+  const quickLinks = footerLinks.slice(0, 6);
+  const exploreLinks = footerLinks.slice(6, 12);
+  const localLinks = footerLinks.slice(12);
 
   return (
     <footer

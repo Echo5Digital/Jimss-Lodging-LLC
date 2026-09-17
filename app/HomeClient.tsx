@@ -40,7 +40,7 @@ const CREAM = "#FAF8F4";
 const BODY = "#6b6b64";
 const BORDER = "#ECE6D9";
 
-const HERO_VIDEOS = ["/hero-video-1.mp4", "/hero-video-2.mp4"];
+const HERO_VIDEOS = ["/hero-video-1.mp4", "/hero-video-2.mp4", "/hero-video-3.mp4"];
 
 export default function HomeClient({ faqData }: HomeClientProps) {
   const [checkIn, setCheckIn] = useState("");
@@ -96,22 +96,32 @@ export default function HomeClient({ faqData }: HomeClientProps) {
 
   const rooms = [
     {
-      name: "King Room",
-      price: "$65",
-      image:
-        "https://images.pexels.com/photos/3755585/pexels-photo-3755585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      alt: "Spacious King Room at Scottish Inns Unadilla with comfortable bed and clean furnishings",
-      desc: "Perfect for solo travelers or couples who want extra space to stretch out after a long day on the road.",
-      href: "/king-room",
+      name: "Luxury Room, 1 King Bed",
+      image: "/hotel/luxury-room/luxury-room-1.jpg",
+      alt: "Renovated Luxury Room at Scottish Inns Unadilla with a king bed and clean furnishings",
+      desc: "A renovated king room for solo travelers or couples who want extra space to stretch out after a long day on the road.",
+      href: "/luxury-room",
     },
     {
-      name: "Double Room",
-      price: "$59",
-      image:
-        "https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      alt: "Double Room at Scottish Inns Unadilla with two beds ideal for families or groups",
-      desc: "Ideal for families and groups traveling together, with two full beds for a comfortable night's rest.",
-      href: "/double-room",
+      name: "Deluxe Room",
+      image: "/hotel/deluxe-room/deluxe-room-1.jpg",
+      alt: "Renovated Deluxe Room at Scottish Inns Unadilla with two double beds ideal for families or groups",
+      desc: "A renovated room for families and groups traveling together, with two double beds for a comfortable night's rest.",
+      href: "/deluxe-room",
+    },
+    {
+      name: "Basic Single Room",
+      image: "/hotel/basic-single-room/basic-single-room-1.jpg",
+      alt: "Basic Single Room at Scottish Inns Unadilla with 1 king bed",
+      desc: "Our most budget-friendly room with 1 king bed — a simple, practical choice for solo travelers or couples.",
+      href: "/basic-single-room",
+    },
+    {
+      name: "Basic Double Room",
+      image: "/hotel/basic-double-room/basic-double-room-1.jpg",
+      alt: "Basic Double Room at Scottish Inns Unadilla with two double beds",
+      desc: "Two double beds at our most budget-friendly rate — a practical option for travel companions.",
+      href: "/basic-double-room",
     },
   ];
 
@@ -411,7 +421,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
           <h2 style={{ ...headingStyle, fontSize: "clamp(2rem, 4vw, 3rem)" }}>Rooms &amp; Rates</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           {rooms.map((room) => (
             <div key={room.name} className="group relative overflow-hidden" style={{ height: "420px" }}>
               <img
@@ -444,13 +454,13 @@ export default function HomeClient({ faqData }: HomeClientProps) {
                 Book
               </Link>
 
-              {/* Price + name + details, bottom overlay */}
+              {/* Name + details, bottom overlay */}
               <div className="absolute bottom-0 left-0 right-0 p-6">
                 <p
                   className="uppercase mb-1"
                   style={{ color: GOLD, fontFamily: "Jost, sans-serif", fontSize: "0.75rem", letterSpacing: "0.15em", fontWeight: 600 }}
                 >
-                  {room.price} / Night
+                  Check Availability for Rate
                 </p>
                 <div className="flex items-end justify-between gap-4">
                   <h3 style={{ ...headingStyle, color: "#F5F0E8", fontSize: "1.7rem" }}>{room.name}</h3>

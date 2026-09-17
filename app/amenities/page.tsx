@@ -81,29 +81,25 @@ const inRoomAmenities = [
 ];
 
 const kingAmenities = [
-  "King-Size Bed",
-  "Flat-Screen TV",
+  "1 King Bed",
+  "36-Inch TV with Cable",
   "Free Wi-Fi",
-  "Air Conditioning & Heat",
-  "Coffee Maker",
-  "Private Bathroom",
-  "In-Room Phone",
-  "USB & Standard Outlets",
-  "Fresh Linens & Towels",
-  "Extended Workspace Desk",
+  "Air Conditioning & Heating",
+  "Private Bathroom, Shower/Tub Combo",
+  "Fresh Bed Sheets & Towels",
+  "Daily Housekeeping",
+  "Sleeps Up to 3",
 ];
 
 const doubleAmenities = [
-  "Two Queen/Double Beds",
-  "Flat-Screen TV",
+  "2 Double Beds",
+  "36-Inch TV with Cable",
   "Free Wi-Fi",
-  "Air Conditioning & Heat",
-  "Coffee Maker",
-  "Private Bathroom",
-  "In-Room Phone",
-  "USB & Standard Outlets",
-  "Fresh Linens & Towels",
-  "Ideal for Families & Groups",
+  "Air Conditioning & Heating",
+  "Private Bathroom, Shower/Tub Combo",
+  "Fresh Bed Sheets & Towels",
+  "Daily Housekeeping",
+  "Sleeps Up to 4",
 ];
 
 const breadcrumbItems = [
@@ -111,9 +107,32 @@ const breadcrumbItems = [
   { label: "Amenities", href: "/amenities" },
 ];
 
+const lodgingBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: "Scottish Inns — Jimss Lodging LLC",
+  legalName: "Jimss Lodging LLC",
+  url: "https://jimsslodging.com/amenities",
+  telephone: "+1-478-783-0000",
+  email: "jimsslodging@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1062 Pine St",
+    addressLocality: "Unadilla",
+    addressRegion: "GA",
+    postalCode: "31091",
+    addressCountry: "US",
+  },
+  areaServed: "I-75 corridor, Unadilla, Georgia",
+};
+
 export default function AmenitiesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingBusinessSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -590,7 +609,7 @@ export default function AmenitiesPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {/* King Room */}
+          {/* Luxury Room */}
           <div
             className="rounded-sm overflow-hidden"
             style={{
@@ -615,7 +634,7 @@ export default function AmenitiesPage() {
                     margin: 0,
                   }}
                 >
-                  King Room
+                  Luxury Room, 1 King Bed
                 </h3>
               </div>
               <p
@@ -661,7 +680,7 @@ export default function AmenitiesPage() {
             </ul>
             <div className="px-6 pb-6">
               <Link
-                href="/king-room"
+                href="/luxury-room"
                 style={{
                   display: "block",
                   textAlign: "center",
@@ -678,12 +697,12 @@ export default function AmenitiesPage() {
                   boxShadow: "0 3px 10px rgba(201,169,110,0.35)",
                 }}
               >
-                View King Room
+                View Luxury Room
               </Link>
             </div>
           </div>
 
-          {/* Double Room */}
+          {/* Deluxe Room */}
           <div
             className="rounded-sm overflow-hidden"
             style={{
@@ -708,7 +727,7 @@ export default function AmenitiesPage() {
                     margin: 0,
                   }}
                 >
-                  Double Room
+                  Deluxe Room
                 </h3>
               </div>
               <p
@@ -754,7 +773,7 @@ export default function AmenitiesPage() {
             </ul>
             <div className="px-6 pb-6">
               <Link
-                href="/double-room"
+                href="/deluxe-room"
                 style={{
                   display: "block",
                   textAlign: "center",
@@ -771,7 +790,7 @@ export default function AmenitiesPage() {
                   boxShadow: "0 3px 10px rgba(201,169,110,0.35)",
                 }}
               >
-                View Double Room
+                View Deluxe Room
               </Link>
             </div>
           </div>
@@ -949,7 +968,7 @@ export default function AmenitiesPage() {
 
       <Footer
         businessName="Scottish Inns — Jimss Lodging LLC"
-        address="Unadilla, GA 31091"
+        address="1062 Pine St, Unadilla, GA 31091"
         tagline="Comfort, value, and Southern hospitality along I-75."
       />
     </>

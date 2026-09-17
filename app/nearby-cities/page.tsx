@@ -143,9 +143,32 @@ const whyStayReasons = [
   },
 ];
 
+const lodgingBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: "Scottish Inns — Jimss Lodging LLC",
+  legalName: "Jimss Lodging LLC",
+  url: "https://jimsslodging.com/nearby-cities",
+  telephone: "+1-478-783-0000",
+  email: "jimsslodging@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1062 Pine St",
+    addressLocality: "Unadilla",
+    addressRegion: "GA",
+    postalCode: "31091",
+    addressCountry: "US",
+  },
+  areaServed: "I-75 corridor, Unadilla, Georgia",
+};
+
 export default function NearbyCitiesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingBusinessSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

@@ -9,7 +9,7 @@ import GalleryImage from "@/components/GalleryImage";
 export const metadata: Metadata = {
   title: "Photo Gallery | Scottish Inns Hotel Unadilla GA",
   description:
-    "Browse photos of Scottish Inns in Unadilla, Georgia. See our King Rooms, Double Rooms, property exterior, and amenities before booking your I-75 overnight stay.",
+    "Browse photos of Scottish Inns in Unadilla, Georgia. See our Luxury, Deluxe, and Basic rooms, property exterior, and bathrooms before booking your I-75 overnight stay.",
   alternates: {
     canonical: "/gallery",
   },
@@ -17,77 +17,84 @@ export const metadata: Metadata = {
 
 const exteriorImages = [
   {
-    src: "https://images.pexels.com/photos/16330999/pexels-photo-16330999.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Scottish Inns building facade in Unadilla, Georgia",
+    src: "/hotel/exterior/exterior-front.webp",
+    alt: "Scottish Inns building facade and signage in Unadilla, Georgia",
   },
   {
-    src: "https://images.pexels.com/photos/9408443/pexels-photo-9408443.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Scottish Inns signage visible from I-75 corridor in Unadilla, GA",
-  },
-  {
-    src: "https://images.pexels.com/photos/12239001/pexels-photo-12239001.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Parking area at Scottish Inns in Unadilla, Georgia",
-  },
-  {
-    src: "https://images.pexels.com/photos/9408443/pexels-photo-9408443.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Front entrance and canopy at Scottish Inns, Unadilla GA",
+    src: "/hotel/exterior/exterior1.png",
+    alt: "Scottish Inns sign and property view from the road in Unadilla, Georgia",
   },
 ];
 
-const kingRoomImages = [
+const luxuryRoomImages = [
   {
-    src: "https://images.pexels.com/photos/33636637/pexels-photo-33636637.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "King Room at Scottish Inns — bed with clean white bedding",
+    src: "/hotel/luxury-room/luxury-room-1.jpg",
+    alt: "Luxury Room, 1 King Bed at Scottish Inns with sage green bedding and modern décor",
   },
   {
-    src: "https://images.pexels.com/photos/39333417/pexels-photo-39333417.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Wide-angle view of the King Room interior at Scottish Inns",
+    src: "/hotel/luxury-room/luxury-room-bathroom.jpg",
+    alt: "Renovated bathroom with glass-door shower in the Luxury Room at Scottish Inns",
   },
   {
-    src: "https://images.pexels.com/photos/6580228/pexels-photo-6580228.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Work desk and television area in the King Room",
-  },
-  {
-    src: "https://images.pexels.com/photos/3769715/pexels-photo-3769715.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Clean private bathroom in the Scottish Inns King Room",
+    src: "/hotel/luxury-room/luxury-room-bathroom-2.jpg",
+    alt: "Bathroom vanity and toilet in the Luxury Room at Scottish Inns",
   },
 ];
 
-const doubleRoomImages = [
+const deluxeRoomImages = [
   {
-    src: "https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Two double beds in the Scottish Inns Double Room",
+    src: "/hotel/deluxe-room/deluxe-room-1.jpg",
+    alt: "Deluxe Room at Scottish Inns with two double beds and modern décor",
   },
   {
-    src: "https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Wide view of the Double Room layout at Scottish Inns",
+    src: "/hotel/deluxe-room/deluxe-room-2.jpg",
+    alt: "Deluxe Room with wood dresser and wall-mounted TV at Scottish Inns",
   },
   {
-    src: "https://images.pexels.com/photos/7546560/pexels-photo-7546560.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Seating area and television in the Double Room",
+    src: "/hotel/deluxe-room/deluxe-room-3.jpg",
+    alt: "Wide view of the Deluxe Room layout at Scottish Inns",
   },
   {
-    src: "https://images.pexels.com/photos/37357026/pexels-photo-37357026.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Bathroom with vanity in the Scottish Inns Double Room",
+    src: "/hotel/deluxe-room/deluxe-room-bathroom.jpg",
+    alt: "Renovated bathroom with gray vanity in the Deluxe Room at Scottish Inns",
   },
 ];
 
-const amenityImages = [
+const basicSingleRoomImages = [
   {
-    src: "https://images.pexels.com/photos/35000099/pexels-photo-35000099.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Vending and refreshment area at Scottish Inns",
+    src: "/hotel/basic-single-room/basic-single-room-1.jpg",
+    alt: "Basic Single Room at Scottish Inns with 1 king bed",
   },
   {
-    src: "https://images.pexels.com/photos/11757070/pexels-photo-11757070.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Ice machine available for guests at Scottish Inns",
+    src: "/hotel/basic-single-room/basic-single-room-2.jpg",
+    alt: "Seating area in the Basic Single Room at Scottish Inns",
   },
   {
-    src: "https://images.pexels.com/photos/277787/pexels-photo-277787.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Exterior walkway corridor connecting guest rooms at Scottish Inns",
+    src: "/hotel/basic-single-room/basic-single-room-dresser.jpg",
+    alt: "TV and dresser in the Basic Single Room at Scottish Inns",
   },
   {
-    src: "https://images.pexels.com/photos/16585089/pexels-photo-16585089.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Well-lit free parking available for all guests at Scottish Inns",
+    src: "/hotel/basic-single-room/basic-single-room-tub.jpg",
+    alt: "Bathroom with shower/bathtub combination in the Basic Single Room at Scottish Inns",
+  },
+];
+
+const basicDoubleRoomImages = [
+  {
+    src: "/hotel/basic-double-room/basic-double-room-1.jpg",
+    alt: "Basic Double Room at Scottish Inns with two double beds",
+  },
+  {
+    src: "/hotel/basic-double-room/basic-double-room-2.jpg",
+    alt: "Two double beds with floral bedspreads in the Basic Double Room at Scottish Inns",
+  },
+  {
+    src: "/hotel/basic-double-room/basic-double-room-dresser.jpg",
+    alt: "TV and dresser in the Basic Double Room at Scottish Inns",
+  },
+  {
+    src: "/hotel/basic-double-room/basic-double-room-bathroom.jpg",
+    alt: "Bathroom with shower/bathtub combination in the Basic Double Room at Scottish Inns",
   },
 ];
 
@@ -122,16 +129,20 @@ export default function GalleryPage() {
     "@type": "CollectionPage",
     name: "Photo Gallery | Scottish Inns Hotel Unadilla GA",
     description:
-      "Browse photos of Scottish Inns in Unadilla, Georgia. See our King Rooms, Double Rooms, property exterior, and amenities before booking your I-75 overnight stay.",
-    url: "https://scottishinnsunadilla.com/gallery",
+      "Browse photos of Scottish Inns in Unadilla, Georgia. See our Luxury, Deluxe, and Basic rooms, property exterior, and bathrooms before booking your I-75 overnight stay.",
+    url: "https://jimsslodging.com/gallery",
     provider: {
       "@type": "LodgingBusiness",
       name: "Scottish Inns — Jimss Lodging LLC",
       legalName: "Jimss Lodging LLC",
+      telephone: "+1-478-783-0000",
+      email: "jimsslodging@gmail.com",
       address: {
         "@type": "PostalAddress",
+        streetAddress: "1062 Pine St",
         addressLocality: "Unadilla",
         addressRegion: "GA",
+        postalCode: "31091",
         addressCountry: "US",
       },
     },
@@ -191,8 +202,8 @@ export default function GalleryPage() {
               }}
             >
               Take a visual tour of Scottish Inns before you arrive. From our
-              welcoming exterior along the I-75 corridor to our comfortable King
-              and Double Rooms, see exactly what awaits you in Unadilla, Georgia.
+              welcoming exterior along the I-75 corridor to our four room
+              types, see exactly what awaits you in Unadilla, Georgia.
             </p>
           </div>
         </Section>
@@ -224,24 +235,24 @@ export default function GalleryPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
             {exteriorImages.map((img, i) => (
               <GalleryImage key={i} src={img.src} alt={img.alt} />
             ))}
           </div>
         </Section>
 
-        {/* ── King Room Gallery ── */}
+        {/* ── Luxury Room Gallery ── */}
         <Section
           paddingSize="md"
           maxWidth="2xl"
           background="default"
           withDivider
-          id="king-room"
+          id="luxury-room"
         >
           <div className="mb-8">
             <span style={galleryLabelStyle}>Room Type</span>
-            <h2 style={sectionHeadingStyle}>King Room</h2>
+            <h2 style={sectionHeadingStyle}>Luxury Room, 1 King Bed</h2>
             <div style={dividerStyle} />
             <p
               style={{
@@ -253,21 +264,20 @@ export default function GalleryPage() {
                 maxWidth: "560px",
               }}
             >
-              Our King Room features a plush king-size bed, a work desk, cable
-              television, and a private en-suite bathroom — ideal for solo
-              travelers and couples.
+              A renovated room with a plush king-size bed, cable television,
+              and a private bathroom — ideal for solo travelers and couples.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {kingRoomImages.map((img, i) => (
+            {luxuryRoomImages.map((img, i) => (
               <GalleryImage key={i} src={img.src} alt={img.alt} />
             ))}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/king-room"
+              href="/luxury-room"
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
@@ -283,22 +293,22 @@ export default function GalleryPage() {
                 boxShadow: "0 4px 12px rgba(201,169,110,0.35)",
               }}
             >
-              View King Room Details
+              View Luxury Room Details
             </Link>
           </div>
         </Section>
 
-        {/* ── Double Room Gallery ── */}
+        {/* ── Deluxe Room Gallery ── */}
         <Section
           paddingSize="md"
           maxWidth="2xl"
           background="white"
           withDivider
-          id="double-room"
+          id="deluxe-room"
         >
           <div className="mb-8">
             <span style={galleryLabelStyle}>Room Type</span>
-            <h2 style={sectionHeadingStyle}>Double Room</h2>
+            <h2 style={sectionHeadingStyle}>Deluxe Room</h2>
             <div style={dividerStyle} />
             <p
               style={{
@@ -310,21 +320,21 @@ export default function GalleryPage() {
                 maxWidth: "560px",
               }}
             >
-              Spacious and practical, our Double Room offers two full-size beds —
+              Renovated and spacious, our Deluxe Room offers two double beds —
               perfect for families, road-trip companions, or anyone who values
               extra space at a great value.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {doubleRoomImages.map((img, i) => (
+            {deluxeRoomImages.map((img, i) => (
               <GalleryImage key={i} src={img.src} alt={img.alt} />
             ))}
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/double-room"
+              href="/deluxe-room"
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
@@ -340,22 +350,22 @@ export default function GalleryPage() {
                 boxShadow: "0 4px 12px rgba(201,169,110,0.35)",
               }}
             >
-              View Double Room Details
+              View Deluxe Room Details
             </Link>
           </div>
         </Section>
 
-        {/* ── Common Areas & Amenities Gallery ── */}
+        {/* ── Basic Single Room Gallery ── */}
         <Section
           paddingSize="md"
           maxWidth="2xl"
           background="default"
           withDivider
-          id="amenities"
+          id="basic-single-room"
         >
           <div className="mb-8">
-            <span style={galleryLabelStyle}>Guest Convenience</span>
-            <h2 style={sectionHeadingStyle}>Common Areas &amp; Amenities</h2>
+            <span style={galleryLabelStyle}>Room Type</span>
+            <h2 style={sectionHeadingStyle}>Basic Single Room</h2>
             <div style={dividerStyle} />
             <p
               style={{
@@ -367,16 +377,94 @@ export default function GalleryPage() {
                 maxWidth: "560px",
               }}
             >
-              From ice machines and vending to free parking and well-lit
-              corridors, every shared space at Scottish Inns is kept clean and
-              convenient for your comfort.
+              Our most budget-friendly room, with one king bed and a private
+              bathroom — a simple, practical choice for solo travelers and
+              couples.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {amenityImages.map((img, i) => (
+            {basicSingleRoomImages.map((img, i) => (
               <GalleryImage key={i} src={img.src} alt={img.alt} />
             ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/basic-single-room"
+              style={{
+                display: "inline-block",
+                backgroundColor: "#C9A96E",
+                color: "#1C1C1C",
+                fontFamily: "Jost, sans-serif",
+                fontSize: "0.68rem",
+                fontWeight: 700,
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                padding: "0.7rem 1.5rem",
+                borderRadius: "0.25rem",
+                boxShadow: "0 4px 12px rgba(201,169,110,0.35)",
+              }}
+            >
+              View Basic Single Room Details
+            </Link>
+          </div>
+        </Section>
+
+        {/* ── Basic Double Room Gallery ── */}
+        <Section
+          paddingSize="md"
+          maxWidth="2xl"
+          background="white"
+          withDivider
+          id="basic-double-room"
+        >
+          <div className="mb-8">
+            <span style={galleryLabelStyle}>Room Type</span>
+            <h2 style={sectionHeadingStyle}>Basic Double Room</h2>
+            <div style={dividerStyle} />
+            <p
+              style={{
+                fontFamily: "Jost, sans-serif",
+                color: "#5a5a5a",
+                fontSize: "0.95rem",
+                lineHeight: 1.7,
+                marginTop: "0.875rem",
+                maxWidth: "560px",
+              }}
+            >
+              Two double beds at our most budget-friendly rate — a practical
+              option for travel companions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {basicDoubleRoomImages.map((img, i) => (
+              <GalleryImage key={i} src={img.src} alt={img.alt} />
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/basic-double-room"
+              style={{
+                display: "inline-block",
+                backgroundColor: "#C9A96E",
+                color: "#1C1C1C",
+                fontFamily: "Jost, sans-serif",
+                fontSize: "0.68rem",
+                fontWeight: 700,
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                padding: "0.7rem 1.5rem",
+                borderRadius: "0.25rem",
+                boxShadow: "0 4px 12px rgba(201,169,110,0.35)",
+              }}
+            >
+              View Basic Double Room Details
+            </Link>
           </div>
         </Section>
 

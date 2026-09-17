@@ -10,14 +10,12 @@ import {
   Wifi,
   Tv,
   AirVent,
-  Coffee,
   ShowerHead,
-  ParkingCircle,
-  Shield,
   ChevronDown,
   ChevronUp,
   MapPin,
   Star,
+  Shield,
 } from "lucide-react";
 
 interface FaqItem {
@@ -25,45 +23,35 @@ interface FaqItem {
   answer: string;
 }
 
-interface KingRoomClientProps {
+interface LuxuryRoomClientProps {
   faqData: FaqItem[];
 }
 
 const amenities = [
-  { icon: BedDouble, label: "King-Size Bed", desc: "Plush, comfortable king mattress for a restful night" },
+  { icon: BedDouble, label: "1 King Bed", desc: "One plush king-size bed for a restful night" },
   { icon: Wifi, label: "Free Wi-Fi", desc: "Complimentary wireless internet throughout your stay" },
-  { icon: Tv, label: "Flat-Screen TV", desc: "Cable TV with a variety of channels" },
-  { icon: AirVent, label: "Climate Control", desc: "Individual in-room heating & air conditioning" },
-  { icon: Coffee, label: "Coffee Maker", desc: "In-room coffee maker for your morning brew" },
-  { icon: ShowerHead, label: "Private Bathroom", desc: "Full private bathroom with shower/tub" },
-  { icon: ParkingCircle, label: "Free Parking", desc: "Complimentary on-site parking at the property" },
+  { icon: Tv, label: "36-Inch TV", desc: "36-inch TV with cable channels" },
+  { icon: AirVent, label: "Air Conditioning & Heating", desc: "Individual in-room climate control" },
+  { icon: ShowerHead, label: "Private Bathroom", desc: "Private bathroom with shower/bathtub combination and towels" },
   { icon: Shield, label: "Daily Housekeeping", desc: "Housekeeping service available daily" },
 ];
 
 const galleryImages = [
   {
-    src: "https://images.pexels.com/photos/35747339/pexels-photo-35747339.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "King Room bed with warm lighting and comfortable bedding at Scottish Inns Unadilla",
+    src: "/hotel/luxury-room/luxury-room-1.jpg",
+    alt: "Luxury Room, 1 King Bed at Scottish Inns Unadilla with sage green bedding and wall-mounted TV",
   },
   {
-    src: "https://images.pexels.com/photos/36331296/pexels-photo-36331296.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "In-room workspace desk with window view at Scottish Inns",
+    src: "/hotel/luxury-room/luxury-room-bathroom.jpg",
+    alt: "Renovated bathroom with glass-door shower in the Luxury Room at Scottish Inns Unadilla",
   },
   {
-    src: "https://images.pexels.com/photos/27359993/pexels-photo-27359993.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Clean private bathroom in the King Room at Scottish Inns Unadilla",
-  },
-  {
-    src: "https://images.pexels.com/photos/8082217/pexels-photo-8082217.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Flat-screen TV and dresser in the Scottish Inns King Room",
-  },
-  {
-    src: "https://images.pexels.com/photos/12588195/pexels-photo-12588195.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Scottish Inns exterior along I-75 in Unadilla Georgia",
+    src: "/hotel/luxury-room/luxury-room-bathroom-2.jpg",
+    alt: "Bathroom vanity and toilet in the Luxury Room at Scottish Inns Unadilla",
   },
 ];
 
-export default function KingRoomClient({ faqData }: KingRoomClientProps) {
+export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
@@ -71,8 +59,8 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
       {/* ── Room Hero ── */}
       <section className="relative w-full overflow-hidden" style={{ minHeight: "520px" }}>
         <img
-          src="https://images.pexels.com/photos/1579253/pexels-photo-1579253.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-          alt="Spacious King Room at Scottish Inns in Unadilla, Georgia — comfortable bed, warm lighting, and clean décor"
+          src="/hotel/luxury-room/luxury-room-1.jpg"
+          alt="Luxury Room, 1 King Bed at Scottish Inns in Unadilla, Georgia — renovated, comfortable bed and warm décor"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ minHeight: "520px" }}
         />
@@ -104,16 +92,16 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
           <h1
             style={{
               fontFamily: "Cormorant Garamond, serif",
-              fontSize: "clamp(2.4rem, 6vw, 4rem)",
+              fontSize: "clamp(2.2rem, 5.5vw, 3.6rem)",
               fontWeight: 600,
               color: "#F5F0E8",
-              letterSpacing: "0.04em",
+              letterSpacing: "0.03em",
               lineHeight: 1.15,
               marginBottom: "1.25rem",
               maxWidth: "720px",
             }}
           >
-            The King Room
+            Luxury Room, 1 King Bed
           </h1>
           <p
             style={{
@@ -125,7 +113,7 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
               marginBottom: "2rem",
             }}
           >
-            A refined, restful retreat for solo travelers, couples, and business guests — thoughtfully designed for comfort along the I-75 corridor.
+            A renovated, restful retreat for solo travelers, couples, and business guests — thoughtfully updated for comfort along the I-75 corridor.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 items-center">
             <Link href="/book-now">
@@ -148,8 +136,8 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
           {/* Editorial image */}
           <div className="relative rounded-sm overflow-hidden shadow-xl" style={{ minHeight: "360px" }}>
             <img
-              src="https://images.pexels.com/photos/3755585/pexels-photo-3755585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-              alt="Interior of the King Room showing a neatly made king-size bed and room furnishings"
+              src="/hotel/luxury-room/luxury-room-1.jpg"
+              alt="Interior of the Luxury Room showing the king-size bed, wood dresser, and wall-mounted TV"
               className="w-full h-full object-cover"
               style={{ minHeight: "360px" }}
             />
@@ -202,7 +190,7 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
                 lineHeight: 1.2,
               }}
             >
-              Comfort Crafted for the Modern Traveler
+              A Renovated Retreat for the Modern Traveler
             </h2>
             <p
               style={{
@@ -213,14 +201,14 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
                 marginBottom: "1.5rem",
               }}
             >
-              The King Room at Scottish Inns offers a welcoming space anchored by a plush king-size bed — ideal for a single night's rest or an extended stay along I-75. Clean lines, practical furnishings, and essential amenities ensure every guest enjoys an effortless experience.
+              The Luxury Room, 1 King Bed at Scottish Inns offers an updated space anchored by a plush king-size bed — ideal for a single night's rest or an extended stay along I-75. Clean, renovated finishes and essential amenities ensure every guest enjoys an effortless experience.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { label: "Bed Configuration", value: "1 King-Size Bed" },
-                { label: "Occupancy", value: "1–2 Guests" },
-                { label: "Bathroom", value: "Private, Full Bath" },
-                { label: "Ideal For", value: "Couples, Solo & Business" },
+                { label: "Room Size", value: "1 Bedroom" },
+                { label: "Sleeps", value: "Up to 3 Guests" },
+                { label: "Bed Configuration", value: "1 King Bed" },
+                { label: "Bathroom", value: "Private, Shower/Tub Combo" },
               ].map((detail) => (
                 <div
                   key={detail.label}
@@ -288,7 +276,7 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
             Amenities & In-Room Features
           </h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {amenities.map(({ icon: Icon, label, desc }) => (
             <div
               key={label}
@@ -376,7 +364,7 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
               marginBottom: "1rem",
             }}
           >
-            Book the King Room Tonight
+            Book the Luxury Room Tonight
           </h2>
           <p
             style={{
@@ -387,7 +375,7 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
               marginBottom: "2rem",
             }}
           >
-            Affordable nightly rates for a restful, comfortable king-bed experience in Unadilla, GA. Select your dates to check live availability and confirm your reservation.
+            Affordable nightly rates for a renovated, comfortable king-bed experience in Unadilla, GA. Select your dates to check live availability and confirm your reservation.
           </p>
 
           {/* Rate Display */}
@@ -415,31 +403,19 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
                     marginBottom: "0.35rem",
                   }}
                 >
-                  Starting From
+                  Rate
                 </p>
                 <p
                   style={{
                     fontFamily: "Cormorant Garamond, serif",
-                    fontSize: "3rem",
+                    fontSize: "2rem",
                     fontWeight: 700,
                     color: "#F5F0E8",
-                    lineHeight: 1,
+                    lineHeight: 1.2,
                     marginBottom: "0.25rem",
                   }}
                 >
-                  {/* Placeholder rate — replace with actual rate */}
-                  $59
-                  <span
-                    style={{
-                      fontFamily: "Jost, sans-serif",
-                      fontSize: "1rem",
-                      fontWeight: 400,
-                      color: "rgba(245,240,232,0.6)",
-                      marginLeft: "0.4rem",
-                    }}
-                  >
-                    / night
-                  </span>
+                  Check Availability for Current Rate
                 </p>
                 <p
                   style={{
@@ -522,7 +498,7 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
               letterSpacing: "0.02em",
             }}
           >
-            Explore the King Room
+            Explore the Luxury Room
           </h2>
         </div>
         {/* Horizontal scroll strip */}
@@ -535,7 +511,7 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
             scrollbarWidth: "thin",
           }}
           role="list"
-          aria-label="King Room photo gallery"
+          aria-label="Luxury Room photo gallery"
         >
           {galleryImages.map((img, idx) => (
             <div
@@ -568,7 +544,6 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
                   (e.currentTarget as HTMLImageElement).style.transform = "scale(1)";
                 }}
               />
-              {/* subtle overlay on bottom */}
               <div
                 style={{
                   position: "absolute",
@@ -689,7 +664,7 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
         </div>
       </Section>
 
-      {/* ── Related Room Suggestion ── */}
+      {/* ── Related Room Suggestions ── */}
       <Section background="default" paddingSize="lg" maxWidth="xl" withDivider>
         <div className="text-center mb-8">
           <p
@@ -714,19 +689,41 @@ export default function KingRoomClient({ faqData }: KingRoomClientProps) {
               letterSpacing: "0.02em",
             }}
           >
-            Explore Another Room Type
+            Explore Other Room Types
           </h2>
         </div>
-        <div className="max-w-md mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <Card
             variant="service"
-            imageSrc="https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-            imageAlt="Double Room at Scottish Inns with two beds, ideal for families or groups"
-            title="The Double Room"
-            description="Need more sleeping space? The Double Room features two beds and is perfectly suited for families, small groups, or guests who prefer extra room to spread out — all at an equally affordable rate along I-75 in Unadilla, Georgia."
-            ctaText="View Double Room"
+            imageSrc="/hotel/deluxe-room/deluxe-room-1.jpg"
+            imageAlt="Deluxe Room at Scottish Inns with two double beds, ideal for families or groups"
+            title="Deluxe Room"
+            description="Two double beds, sleeps up to 4 — a renovated option for families or groups traveling together."
+            ctaText="View Deluxe Room"
             onCtaClick={() => {
-              window.location.href = "/double-room";
+              window.location.href = "/deluxe-room";
+            }}
+          />
+          <Card
+            variant="service"
+            imageSrc="/hotel/basic-single-room/basic-single-room-1.jpg"
+            imageAlt="Basic Single Room at Scottish Inns with 1 king bed"
+            title="Basic Single Room"
+            description="A budget-friendly room with 1 king bed, sleeps up to 2 — a practical, affordable option."
+            ctaText="View Basic Single Room"
+            onCtaClick={() => {
+              window.location.href = "/basic-single-room";
+            }}
+          />
+          <Card
+            variant="service"
+            imageSrc="/hotel/basic-double-room/basic-double-room-1.jpg"
+            imageAlt="Basic Double Room at Scottish Inns with two double beds"
+            title="Basic Double Room"
+            description="Two double beds at our most budget-friendly rate — sleeps up to 2."
+            ctaText="View Basic Double Room"
+            onCtaClick={() => {
+              window.location.href = "/basic-double-room";
             }}
           />
         </div>

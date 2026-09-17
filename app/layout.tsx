@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 // Sitewide JSON-LD (Organization/LocalBusiness + WebSite). Injected as a literal
 // object by project-writer.ts from verified facts only — never from AI output —
 // so this can never contain a fabricated address, phone, or credential.
-const SITEWIDE_SCHEMA = [{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jimss Lodging LLC","url":"https://example.com","address":{"@type":"PostalAddress","streetAddress":"Unadilla, Georgia"},"areaServed":"I-75 corridor, Unadilla, Georgia"},{"@context":"https://schema.org","@type":"WebSite","name":"Scottish Inns — Jimss Lodging LLC","url":"https://example.com"}];
+const SITEWIDE_SCHEMA = [{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jimss Lodging LLC","url":"https://jimsslodging.com","telephone":"+1-478-783-0000","email":"jimsslodging@gmail.com","address":{"@type":"PostalAddress","streetAddress":"1062 Pine St","addressLocality":"Unadilla","addressRegion":"GA","postalCode":"31091","addressCountry":"US"},"areaServed":"I-75 corridor, Unadilla, Georgia"},{"@context":"https://schema.org","@type":"WebSite","name":"Scottish Inns — Jimss Lodging LLC","url":"https://jimsslodging.com"}];
 
 export default function RootLayout({
   children,

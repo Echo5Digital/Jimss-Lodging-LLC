@@ -3,8 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import Section from "@/components/Section";
-import Card from "@/components/Card";
-import Button from "@/components/Button";
 import {
   BedDouble,
   Users,
@@ -13,12 +11,11 @@ import {
   Wind,
   Coffee,
   ShowerHead,
-  ParkingSquare,
-  Snowflake,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   MapPin,
+  Ruler,
 } from "lucide-react";
 
 interface FaqItem {
@@ -32,45 +29,40 @@ interface Props {
 
 const galleryImages = [
   {
-    src: "https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Double Room interior with two beds at Scottish Inns Unadilla",
+    src: "/hotel/basic-double-room/basic-double-room-1.jpg",
+    alt: "Basic Double Room interior with two double beds and patterned bedspreads at Scottish Inns Unadilla",
   },
   {
-    src: "https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Two full beds with fresh linens in the Double Room",
+    src: "/hotel/basic-double-room/basic-double-room-2.jpg",
+    alt: "Two double beds with floral bedspreads in the Basic Double Room at Scottish Inns Unadilla",
   },
   {
-    src: "https://images.pexels.com/photos/8082217/pexels-photo-8082217.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Television and dresser area in the Double Room",
+    src: "/hotel/basic-double-room/basic-double-room-3.jpg",
+    alt: "Wide view of the Basic Double Room layout at Scottish Inns Unadilla",
   },
   {
-    src: "https://images.pexels.com/photos/3769715/pexels-photo-3769715.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Clean bathroom with fresh towels in the Double Room",
+    src: "/hotel/basic-double-room/basic-double-room-dresser.jpg",
+    alt: "TV, dresser, and mirror in the Basic Double Room at Scottish Inns Unadilla",
   },
   {
-    src: "https://images.pexels.com/photos/2889618/pexels-photo-2889618.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Natural light through window in the Double Room at Scottish Inns",
-  },
-  {
-    src: "https://images.pexels.com/photos/10398735/pexels-photo-10398735.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    alt: "Exterior parking and room access at Scottish Inns Unadilla",
+    src: "/hotel/basic-double-room/basic-double-room-bathroom.jpg",
+    alt: "Bathroom with shower/bathtub combination in the Basic Double Room at Scottish Inns Unadilla",
   },
 ];
 
 const amenities = [
-  { icon: BedDouble, label: "Two Full Beds" },
-  { icon: Users, label: "Sleeps Up to 4" },
+  { icon: BedDouble, label: "2 Double Beds" },
+  { icon: Ruler, label: "230 Sq. Ft." },
+  { icon: Users, label: "Sleeps Up to 2" },
   { icon: Wifi, label: "Free Wi-Fi" },
-  { icon: Tv, label: "Flat-Screen TV" },
-  { icon: Wind, label: "Air Conditioning" },
-  { icon: Snowflake, label: "In-Room Climate Control" },
-  { icon: Coffee, label: "Coffee Maker" },
+  { icon: Tv, label: "36-Inch TV" },
+  { icon: Wind, label: "Air Conditioning & Heating" },
+  { icon: Coffee, label: "Coffee/Tea Maker" },
   { icon: ShowerHead, label: "Private Bathroom" },
-  { icon: ParkingSquare, label: "Free Parking" },
   { icon: CheckCircle2, label: "Daily Housekeeping" },
 ];
 
-export default function DoubleRoomClient({ faqItems }: Props) {
+export default function BasicDoubleRoomClient({ faqItems }: Props) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
@@ -78,12 +70,12 @@ export default function DoubleRoomClient({ faqItems }: Props) {
       {/* ── Room Hero ─────────────────────────────────────────────────── */}
       <section
         style={{ position: "relative", width: "100%", overflow: "hidden" }}
-        aria-label="Double Room hero"
+        aria-label="Basic Double Room hero"
       >
         <div style={{ position: "relative", width: "100%", minHeight: "520px" }}>
           <img
-            src="https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-            alt="Welcoming Double Room at Scottish Inns Unadilla with two comfortable beds"
+            src="/hotel/basic-double-room/basic-double-room-1.jpg"
+            alt="Basic Double Room at Scottish Inns Unadilla with two comfortable double beds"
             style={{
               position: "absolute",
               inset: 0,
@@ -93,7 +85,6 @@ export default function DoubleRoomClient({ faqItems }: Props) {
               objectPosition: "center",
             }}
           />
-          {/* Overlay */}
           <div
             style={{
               position: "absolute",
@@ -102,7 +93,6 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                 "linear-gradient(to right, rgba(28,28,28,0.78) 0%, rgba(28,28,28,0.45) 60%, rgba(28,28,28,0.2) 100%)",
             }}
           />
-          {/* Content */}
           <div
             style={{
               position: "relative",
@@ -141,7 +131,7 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                 marginBottom: "1.25rem",
               }}
             >
-              Double Room
+              Basic Double Room
             </h1>
             <p
               style={{
@@ -153,8 +143,8 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                 marginBottom: "2rem",
               }}
             >
-              Two beds, flexible for the whole family or travel companions.
-              Affordable comfort right off I-75 in middle Georgia.
+              Two double beds at our most budget-friendly rate. Simple,
+              affordable comfort right off I-75 in middle Georgia.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -230,7 +220,7 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                 lineHeight: 1.2,
               }}
             >
-              Designed for Flexibility &amp; Value
+              Simple Comfort, Two Beds
             </h2>
             <div
               style={{
@@ -249,10 +239,10 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                 marginBottom: "1.25rem",
               }}
             >
-              The Double Room features two full-sized beds, making it the ideal
-              choice for families traveling with children, pairs of road-trip
-              companions, or any guests who simply prefer having extra sleeping
-              space during their overnight stay.
+              The Basic Double Room features two double beds in a 230 sq. ft.
+              room, sleeping up to 2 guests — a practical choice for travel
+              companions who each want their own bed during an overnight stop
+              along I-75.
             </p>
             <p
               style={{
@@ -263,16 +253,16 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                 marginBottom: "1.75rem",
               }}
             >
-              Thoughtfully furnished with practical amenities, the Double Room
-              keeps you comfortable without unnecessary expense — a smart,
-              budget-conscious choice along the I-75 corridor in Unadilla,
-              Georgia.
+              Furnished with practical amenities and offered at Scottish Inns'
+              most budget-friendly rate, the Basic Double Room keeps you
+              comfortable without unnecessary expense — a smart choice along
+              the I-75 corridor in Unadilla, Georgia.
             </p>
             {/* Spec chips */}
             <div className="flex flex-wrap gap-3">
               {[
-                { icon: BedDouble, text: "2 Full Beds" },
-                { icon: Users, text: "Sleeps Up to 4" },
+                { icon: BedDouble, text: "2 Double Beds" },
+                { icon: Users, text: "Sleeps Up to 2" },
                 { icon: MapPin, text: "I-75 Corridor, Unadilla GA" },
               ].map(({ icon: Icon, text }) => (
                 <div
@@ -307,8 +297,8 @@ export default function DoubleRoomClient({ faqItems }: Props) {
             }}
           >
             <img
-              src="https://images.pexels.com/photos/14011098/pexels-photo-14011098.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-              alt="Two comfortable full beds in the Double Room at Scottish Inns Unadilla"
+              src="/hotel/basic-double-room/basic-double-room-2.jpg"
+              alt="Two comfortable double beds with floral bedspreads in the Basic Double Room at Scottish Inns"
               style={{
                 width: "100%",
                 aspectRatio: "4/3",
@@ -316,7 +306,6 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                 display: "block",
               }}
             />
-            {/* Gold accent border */}
             <div
               style={{
                 position: "absolute",
@@ -333,7 +322,6 @@ export default function DoubleRoomClient({ faqItems }: Props) {
 
         {/* Alternating second block */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center mt-16 md:mt-24">
-          {/* Image first on desktop (reversed) */}
           <div
             style={{
               position: "relative",
@@ -344,8 +332,8 @@ export default function DoubleRoomClient({ faqItems }: Props) {
             className="order-2 md:order-1"
           >
             <img
-              src="https://images.pexels.com/photos/9068384/pexels-photo-9068384.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-              alt="Furnishings and work area inside the Double Room at Scottish Inns"
+              src="/hotel/basic-double-room/basic-double-room-bathroom.jpg"
+              alt="Bathroom with shower/bathtub combination in the Basic Double Room at Scottish Inns"
               style={{
                 width: "100%",
                 aspectRatio: "4/3",
@@ -366,7 +354,6 @@ export default function DoubleRoomClient({ faqItems }: Props) {
             />
           </div>
 
-          {/* Text */}
           <div className="order-1 md:order-2">
             <p
               style={{
@@ -414,13 +401,13 @@ export default function DoubleRoomClient({ faqItems }: Props) {
               }}
             >
               {[
-                "Two full-sized beds with fresh linens",
-                "Private bathroom with shower and daily towels",
-                "Flat-screen television for entertainment",
-                "Individual climate control (heating & A/C)",
-                "In-room coffee maker for morning convenience",
-                "Ample storage and closet space",
-                "Ground-floor and upper-floor options subject to availability",
+                "Two double beds with fresh bed sheets",
+                "Private bathroom with shower/bathtub combination and towels",
+                "36-inch TV with cable channels",
+                "Air conditioning and heating",
+                "In-room coffee/tea maker",
+                "Free Wi-Fi throughout your stay",
+                "Daily housekeeping",
               ].map((feature) => (
                 <li
                   key={feature}
@@ -477,7 +464,7 @@ export default function DoubleRoomClient({ faqItems }: Props) {
             marginBottom: "0.5rem",
           }}
         >
-          Double Room Amenities
+          Basic Double Room Amenities
         </h2>
         <div
           style={{
@@ -558,7 +545,7 @@ export default function DoubleRoomClient({ faqItems }: Props) {
             marginBottom: "0.5rem",
           }}
         >
-          Double Room Rate &amp; Availability
+          Basic Double Room Rate &amp; Availability
         </h2>
         <div
           style={{
@@ -578,7 +565,6 @@ export default function DoubleRoomClient({ faqItems }: Props) {
             overflow: "hidden",
           }}
         >
-          {/* Rate display */}
           <div
             style={{
               backgroundColor: "#2D4A35",
@@ -601,19 +587,19 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                   marginBottom: "0.25rem",
                 }}
               >
-                Starting From
+                Rate
               </p>
               <div style={{ display: "flex", alignItems: "baseline", gap: "0.4rem" }}>
                 <span
                   style={{
                     fontFamily: "Cormorant Garamond, serif",
                     color: "#C9A96E",
-                    fontSize: "clamp(2.2rem, 5vw, 3.2rem)",
+                    fontSize: "clamp(1.5rem, 3.5vw, 2.2rem)",
                     fontWeight: 600,
                     lineHeight: 1,
                   }}
                 >
-                  Budget-Friendly
+                  Check Availability for Current Rate
                 </span>
               </div>
               <p
@@ -624,11 +610,11 @@ export default function DoubleRoomClient({ faqItems }: Props) {
                   marginTop: "0.4rem",
                 }}
               >
-                Per night · Subject to availability
+                Per night · Our most budget-friendly rate · Subject to availability
               </p>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-              {["Two Full Beds", "Free Parking Included", "Free Wi-Fi"].map(
+              {["Two Double Beds", "Sleeps Up to 2", "Free Wi-Fi"].map(
                 (perk) => (
                   <div
                     key={perk}
@@ -654,7 +640,6 @@ export default function DoubleRoomClient({ faqItems }: Props) {
             </div>
           </div>
 
-          {/* Booking CTA */}
           <div style={{ padding: "2rem 2.5rem" }}>
             <p
               style={{
@@ -667,8 +652,8 @@ export default function DoubleRoomClient({ faqItems }: Props) {
               }}
             >
               Check dates and confirm your reservation instantly through our
-              booking page. The Double Room is popular with I-75 road-trip
-              families — book early to secure your preferred dates.
+              booking page. The Basic Double Room offers our best value for two
+              travel companions — book early to secure your preferred dates.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
@@ -742,7 +727,7 @@ export default function DoubleRoomClient({ faqItems }: Props) {
               letterSpacing: "0.02em",
             }}
           >
-            Preview the Double Room
+            Preview the Basic Double Room
           </h2>
           <div
             style={{
@@ -835,7 +820,7 @@ export default function DoubleRoomClient({ faqItems }: Props) {
               letterSpacing: "0.02em",
             }}
           >
-            Double Room FAQ
+            Basic Double Room FAQ
           </h2>
           <div
             style={{
@@ -917,7 +902,7 @@ export default function DoubleRoomClient({ faqItems }: Props) {
         </div>
       </Section>
 
-      {/* ── Related Room Suggestion ────────────────────────────────────── */}
+      {/* ── Related Room Suggestions ───────────────────────────────────── */}
       <Section background="default" paddingSize="lg" maxWidth="xl" withDivider>
         <div className="text-center mb-10">
           <p
@@ -942,7 +927,7 @@ export default function DoubleRoomClient({ faqItems }: Props) {
               letterSpacing: "0.02em",
             }}
           >
-            Explore Another Room Option
+            Explore Other Room Options
           </h2>
           <div
             style={{
@@ -954,124 +939,129 @@ export default function DoubleRoomClient({ faqItems }: Props) {
           />
         </div>
 
-        <div className="max-w-md mx-auto">
-          <div
-            style={{
-              backgroundColor: "#fff",
-              borderRadius: "0.25rem",
-              overflow: "hidden",
-              boxShadow: "0 8px 32px rgba(28,28,28,0.1)",
-              border: "1px solid rgba(201,169,110,0.2)",
-            }}
-          >
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {[
+            {
+              href: "/basic-single-room",
+              img: "/hotel/basic-single-room/basic-single-room-1.jpg",
+              alt: "Basic Single Room with 1 king bed at Scottish Inns",
+              title: "Basic Single Room",
+              desc: "A budget-friendly room with 1 king bed, sleeps up to 2.",
+              tags: ["1 King Bed", "Sleeps 2"],
+            },
+            {
+              href: "/luxury-room",
+              img: "/hotel/luxury-room/luxury-room-1.jpg",
+              alt: "Luxury Room with 1 king bed at Scottish Inns",
+              title: "Luxury Room, 1 King Bed",
+              desc: "A renovated king room, sleeps up to 3.",
+              tags: ["1 King Bed", "Sleeps 3"],
+            },
+            {
+              href: "/deluxe-room",
+              img: "/hotel/deluxe-room/deluxe-room-1.jpg",
+              alt: "Deluxe Room with two double beds at Scottish Inns",
+              title: "Deluxe Room",
+              desc: "Two double beds in a renovated room, sleeps up to 4.",
+              tags: ["2 Double Beds", "Sleeps 4"],
+            },
+          ].map((room) => (
             <div
-              style={{ position: "relative", width: "100%", aspectRatio: "16/9" }}
+              key={room.href}
+              style={{
+                backgroundColor: "#fff",
+                borderRadius: "0.25rem",
+                overflow: "hidden",
+                boxShadow: "0 8px 32px rgba(28,28,28,0.1)",
+                border: "1px solid rgba(201,169,110,0.2)",
+              }}
             >
-              <img
-                src="https://images.pexels.com/photos/3755585/pexels-photo-3755585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-                alt="King Room with a large king-size bed at Scottish Inns Unadilla"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  display: "block",
-                }}
-              />
               <div
-                style={{
-                  position: "absolute",
-                  top: "1rem",
-                  left: "1rem",
-                  backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
-                  fontSize: "0.6rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.16em",
-                  textTransform: "uppercase",
-                  padding: "0.3rem 0.7rem",
-                  borderRadius: "0.25rem",
-                  fontFamily: "Jost, sans-serif",
-                }}
+                style={{ position: "relative", width: "100%", aspectRatio: "16/9" }}
               >
-                Alternative
+                <img
+                  src={room.img}
+                  alt={room.alt}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                  }}
+                />
               </div>
-            </div>
-            <div style={{ padding: "1.75rem" }}>
-              <h3
-                style={{
-                  fontFamily: "Cormorant Garamond, serif",
-                  color: "#1C1C1C",
-                  fontSize: "1.6rem",
-                  fontWeight: 600,
-                  marginBottom: "0.75rem",
-                  lineHeight: 1.2,
-                }}
-              >
-                King Room
-              </h3>
-              <p
-                style={{
-                  color: "#4a4a4a",
-                  fontSize: "0.9rem",
-                  lineHeight: 1.75,
-                  fontFamily: "Jost, sans-serif",
-                  marginBottom: "1.5rem",
-                }}
-              >
-                Prefer a single spacious king-size bed? The King Room at
-                Scottish Inns is perfect for couples or solo travelers who value
-                extra room and a premium sleeping experience along the I-75
-                corridor.
-              </p>
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "0.5rem",
-                  marginBottom: "1.5rem",
-                }}
-              >
-                {["1 King Bed", "Sleeps 2", "Free Parking", "Free Wi-Fi"].map(
-                  (tag) => (
+              <div style={{ padding: "1.5rem" }}>
+                <h3
+                  style={{
+                    fontFamily: "Cormorant Garamond, serif",
+                    color: "#1C1C1C",
+                    fontSize: "1.35rem",
+                    fontWeight: 600,
+                    marginBottom: "0.6rem",
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {room.title}
+                </h3>
+                <p
+                  style={{
+                    color: "#4a4a4a",
+                    fontSize: "0.85rem",
+                    lineHeight: 1.65,
+                    fontFamily: "Jost, sans-serif",
+                    marginBottom: "1.1rem",
+                  }}
+                >
+                  {room.desc}
+                </p>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "0.4rem",
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  {room.tags.map((tag) => (
                     <span
                       key={tag}
                       style={{
                         backgroundColor: "#F5F0E8",
                         color: "#2D4A35",
-                        fontSize: "0.72rem",
+                        fontSize: "0.68rem",
                         fontFamily: "Jost, sans-serif",
                         letterSpacing: "0.05em",
-                        padding: "0.3rem 0.75rem",
+                        padding: "0.3rem 0.65rem",
                         borderRadius: "0.25rem",
                         border: "1px solid rgba(45,74,53,0.2)",
                       }}
                     >
                       {tag}
                     </span>
-                  )
-                )}
+                  ))}
+                </div>
+                <Link
+                  href={room.href}
+                  style={{
+                    display: "inline-block",
+                    backgroundColor: "#C9A96E",
+                    color: "#1C1C1C",
+                    fontSize: "0.65rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    textDecoration: "none",
+                    padding: "0.7rem 1.4rem",
+                    borderRadius: "0.25rem",
+                    boxShadow: "0 4px 14px rgba(201,169,110,0.35)",
+                    fontFamily: "Jost, sans-serif",
+                  }}
+                >
+                  View Room
+                </Link>
               </div>
-              <Link
-                href="/king-room"
-                style={{
-                  display: "inline-block",
-                  backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
-                  fontSize: "0.7rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                  textDecoration: "none",
-                  padding: "0.85rem 2rem",
-                  borderRadius: "0.25rem",
-                  boxShadow: "0 4px 14px rgba(201,169,110,0.35)",
-                  fontFamily: "Jost, sans-serif",
-                }}
-              >
-                View King Room
-              </Link>
             </div>
-          </div>
+          ))}
         </div>
       </Section>
     </>

@@ -27,7 +27,7 @@ const faqData = [
   {
     question: "What types of rooms does Scottish Inns offer?",
     answer:
-      "Scottish Inns Unadilla offers King Rooms and Double Rooms to accommodate solo travelers, couples, and families.",
+      "Scottish Inns Unadilla offers four room types — the Luxury Room (1 King Bed), Deluxe Room, Basic Single Room, and Basic Double Room — to accommodate solo travelers, couples, and families.",
   },
 ];
 
@@ -44,9 +44,32 @@ const faqJsonLd = {
   })),
 };
 
+const lodgingBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: "Scottish Inns — Jimss Lodging LLC",
+  legalName: "Jimss Lodging LLC",
+  url: "https://jimsslodging.com",
+  telephone: "+1-478-783-0000",
+  email: "jimsslodging@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1062 Pine St",
+    addressLocality: "Unadilla",
+    addressRegion: "GA",
+    postalCode: "31091",
+    addressCountry: "US",
+  },
+  areaServed: "I-75 corridor, Unadilla, Georgia",
+};
+
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingBusinessSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -59,7 +82,7 @@ export default function HomePage() {
       <main>
         <HomeClient faqData={faqData} />
       </main>
-      <Footer address="Unadilla, GA 31091" />
+      <Footer address="1062 Pine St, Unadilla, GA 31091" />
     </>
   );
 }

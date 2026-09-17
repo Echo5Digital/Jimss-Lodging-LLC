@@ -8,7 +8,7 @@ import RoomsAndRatesClient from "./RoomsAndRatesClient";
 export const metadata: Metadata = {
   title: "Rooms & Rates | Scottish Inns Unadilla Georgia",
   description:
-    "Explore King and Double rooms at Scottish Inns in Unadilla, GA. Affordable rates for I-75 road-trip travelers, families, and business guests in middle Georgia.",
+    "Explore the Luxury Room, Deluxe Room, Basic Single Room, and Basic Double Room at Scottish Inns in Unadilla, GA. Affordable rates for I-75 road-trip travelers, families, and business guests in middle Georgia.",
   alternates: {
     canonical: "/rooms-and-rates",
   },
@@ -18,7 +18,7 @@ const faqData = [
   {
     question: "What room types are available at Scottish Inns Unadilla?",
     answer:
-      "Scottish Inns Unadilla offers King Rooms and Double Rooms to suit solo travelers, couples, and families.",
+      "Scottish Inns Unadilla offers four room types: the Luxury Room (1 King Bed), Deluxe Room, Basic Single Room, and Basic Double Room, to suit solo travelers, couples, and families.",
   },
   {
     question: "Are rates at Scottish Inns Unadilla budget-friendly?",
@@ -38,14 +38,18 @@ const collectionPageSchema = {
   name: "Rooms & Rates | Scottish Inns Unadilla Georgia",
   description:
     "Explore King and Double rooms at Scottish Inns in Unadilla, GA. Affordable rates for I-75 road-trip travelers, families, and business guests in middle Georgia.",
-  url: "https://scottishinnsunadilla.com/rooms-and-rates",
+  url: "https://jimsslodging.com/rooms-and-rates",
   provider: {
     "@type": "LodgingBusiness",
     name: "Scottish Inns — Jimss Lodging LLC",
+    telephone: "+1-478-783-0000",
+    email: "jimsslodging@gmail.com",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "1062 Pine St",
       addressLocality: "Unadilla",
       addressRegion: "GA",
+      postalCode: "31091",
       addressCountry: "US",
     },
   },
@@ -109,7 +113,7 @@ export default function RoomsAndRatesPage() {
               className="text-sm leading-relaxed"
               style={{ color: "#1C1C1C", fontFamily: "Jost, sans-serif" }}
             >
-              Scottish Inns in Unadilla, Georgia offers two room types — King Rooms and Double Rooms — at budget-friendly rates suited for road-trip travelers, families, and business guests along the I-75 corridor. Both room categories are designed for comfortable overnight stays with straightforward, transparent pricing.
+              Scottish Inns in Unadilla, Georgia offers four room types — the Luxury Room (1 King Bed), Deluxe Room, Basic Single Room, and Basic Double Room — at budget-friendly rates suited for road-trip travelers, families, and business guests along the I-75 corridor. Every room category is designed for comfortable overnight stays with straightforward, transparent pricing.
             </p>
           </div>
         </Section>

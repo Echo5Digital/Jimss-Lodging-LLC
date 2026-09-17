@@ -419,7 +419,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative order-2 md:order-1">
             <img
-              src="https://images.pexels.com/photos/3755585/pexels-photo-3755585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+              src="/hotel/deluxe-room/deluxe-room-1.jpg"
               alt="Clean and comfortable hotel room at Scottish Inns in Unadilla, Georgia"
               className="w-full rounded-sm shadow-xl"
               style={{ aspectRatio: "4/3", objectFit: "cover" }}
@@ -457,7 +457,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                   margin: 0,
                 }}
               >
-                King & Double Rooms
+                4 Room Types Available
               </p>
             </div>
           </div>
@@ -510,9 +510,10 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 rooms at rates that make sense for the road.
               </p>
               <p>
-                Choose from King rooms ideal for couples and solo travelers,
-                or Double rooms perfect for families and travel partners.
-                Both offer the essentials you need and nothing you don't.
+                Choose from our renovated Luxury and Deluxe rooms, or our
+                budget-friendly Basic Single and Basic Double rooms — with
+                options ideal for couples, solo travelers, and families alike.
+                Every room offers the essentials you need and nothing you don't.
               </p>
             </div>
             <div className="flex flex-wrap gap-4 mt-8">

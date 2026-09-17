@@ -3,27 +3,32 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Section from "@/components/Section";
-import KingRoomClient from "./KingRoomClient";
+import BasicSingleRoomClient from "./BasicSingleRoomClient";
 
 export const metadata: Metadata = {
-  title: "King Room | Scottish Inns Unadilla GA I-75 Hotel",
+  title: "Basic Single Room | Budget I-75 Hotel in Unadilla GA",
   description:
-    "Book the King Room at Scottish Inns in Unadilla, GA — a comfortable, affordable option for couples, solo travelers, and business guests along I-75 in Georgia.",
+    "Book the Basic Single Room at Scottish Inns in Unadilla, GA — an affordable 1 King Bed room for solo travelers and couples stopping along I-75 in Georgia.",
   alternates: {
-    canonical: "/king-room",
+    canonical: "/basic-single-room",
   },
 };
 
 const faqData = [
   {
-    question: "Who is the King Room best suited for?",
+    question: "Who is the Basic Single Room best suited for?",
     answer:
-      "The King Room is well-suited for solo travelers, couples, or business guests looking for a comfortable, private space during an overnight stop along I-75 in Georgia.",
+      "The Basic Single Room sleeps up to 2 guests and is well-suited for solo travelers or couples looking for a straightforward, affordable place to sleep during an overnight stop along I-75 in Georgia.",
   },
   {
-    question: "How do I book the King Room at Scottish Inns Unadilla?",
+    question: "What is included in the Basic Single Room?",
     answer:
-      "You can book the King Room directly through the Book Now page on this website by selecting your dates and checking availability.",
+      "The Basic Single Room includes 1 king bed, a private bathroom with a shower/bathtub combination, air conditioning and heating, a 36-inch TV with cable channels, free Wi-Fi, a coffee/tea maker, free bottled water, bed sheets and towels, and daily housekeeping.",
+  },
+  {
+    question: "How do I book the Basic Single Room at Scottish Inns Unadilla?",
+    answer:
+      "You can book the Basic Single Room directly through the Book Now page on this website by selecting your dates and checking availability.",
   },
 ];
 
@@ -40,9 +45,32 @@ const faqSchema = {
   })),
 };
 
-export default function KingRoomPage() {
+const lodgingBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: "Scottish Inns — Jimss Lodging LLC",
+  legalName: "Jimss Lodging LLC",
+  url: "https://jimsslodging.com/basic-single-room",
+  telephone: "+1-478-783-0000",
+  email: "jimsslodging@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1062 Pine St",
+    addressLocality: "Unadilla",
+    addressRegion: "GA",
+    postalCode: "31091",
+    addressCountry: "US",
+  },
+  areaServed: "I-75 corridor, Unadilla, Georgia",
+};
+
+export default function BasicSingleRoomPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingBusinessSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -51,7 +79,8 @@ export default function KingRoomPage() {
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: "King Room", href: "/king-room" },
+          { label: "Rooms & Rates", href: "/rooms-and-rates" },
+          { label: "Basic Single Room", href: "/basic-single-room" },
         ]}
       />
 
@@ -87,13 +116,17 @@ export default function KingRoomPage() {
               margin: 0,
             }}
           >
-            The King Room at Scottish Inns in Unadilla, Georgia features a king-size bed and is ideal for solo travelers, couples, and business guests seeking a comfortable and affordable overnight stay on the I-75 corridor in middle Georgia. It is offered by Jimss Lodging LLC as part of their budget-friendly lodging options.
+            The Basic Single Room at Scottish Inns in Unadilla, Georgia is a 230
+            sq. ft., 1-bedroom room that sleeps up to 2 guests, featuring one
+            king bed and a private bathroom. It is Scottish Inns' most
+            budget-friendly room type, ideal for solo travelers or couples
+            making a quick overnight stop on the I-75 corridor in middle
+            Georgia. It is offered by Jimss Lodging LLC.
           </p>
         </div>
       </Section>
 
-      {/* All interactive / visual sections */}
-      <KingRoomClient faqData={faqData} />
+      <BasicSingleRoomClient faqData={faqData} />
 
       {/* Local Relevance Section */}
       <Section background="secondary" paddingSize="md" maxWidth="xl" centered>
@@ -132,7 +165,10 @@ export default function KingRoomPage() {
             margin: "0 auto",
           }}
         >
-          The King Room at Scottish Inns serves travelers along the I-75 corridor in Unadilla, Georgia, providing a restful stop for those driving through middle Georgia between Macon and Valdosta.
+          The Basic Single Room at Scottish Inns serves budget-conscious
+          travelers along the I-75 corridor in Unadilla, Georgia, providing a
+          simple, affordable stop for those driving through middle Georgia
+          between Macon and Valdosta.
         </p>
         <address
           style={{

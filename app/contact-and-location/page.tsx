@@ -40,15 +40,19 @@ const contactPageSchema = {
   name: "Contact & Directions | Scottish Inns in Unadilla, GA",
   description:
     "Find Scottish Inns on I-75 in Unadilla, Georgia. Get directions, view our map, and contact us for reservations or questions about your upcoming stay.",
-  url: "https://scottishinnsunadilla.com/contact-and-location",
+  url: "https://jimsslodging.com/contact-and-location",
   mainEntity: {
     "@type": "LodgingBusiness",
     name: "Scottish Inns — Jimss Lodging LLC",
     legalName: "Jimss Lodging LLC",
+    telephone: "+1-478-783-0000",
+    email: "jimsslodging@gmail.com",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "1062 Pine St",
       addressLocality: "Unadilla",
       addressRegion: "GA",
+      postalCode: "31091",
       addressCountry: "US",
     },
     areaServed: "I-75 corridor, Unadilla, Georgia",
@@ -466,7 +470,9 @@ export default function ContactAndLocationPage() {
               >
                 Scottish Inns — Jimss Lodging LLC
                 <br />
-                Unadilla, Georgia
+                1062 Pine St
+                <br />
+                Unadilla, GA 31091
               </address>
               <a
                 href="https://www.google.com/maps/search/Scottish+Inns+Unadilla+GA"

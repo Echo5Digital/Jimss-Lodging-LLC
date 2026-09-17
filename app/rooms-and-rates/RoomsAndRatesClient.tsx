@@ -30,51 +30,91 @@ interface Props {
 
 const rooms = [
   {
-    id: "king",
-    type: "King Room",
-    tagline: "Spacious comfort for solo travelers & couples",
-    image: "https://images.pexels.com/photos/3755585/pexels-photo-3755585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    imageAlt: "King Room at Scottish Inns Unadilla with a large comfortable bed and clean furnishings",
-    occupancy: "Up to 2 Guests",
+    id: "luxury",
+    type: "Luxury Room, 1 King Bed",
+    tagline: "Renovated comfort for solo travelers & couples",
+    image: "/hotel/luxury-room/luxury-room-1.jpg",
+    imageAlt: "Luxury Room, 1 King Bed at Scottish Inns Unadilla with sage green bedding and modern décor",
+    occupancy: "Sleeps Up to 3",
     beds: "1 King Bed",
     features: [
-      "King-size bed with fresh linens",
-      "Private en-suite bathroom",
-      "High-definition TV",
+      "King bed with fresh bed sheets",
+      "Private bathroom with shower/tub combo",
+      "36-inch TV with cable channels",
       "Free Wi-Fi access",
-      "Climate control (A/C & heat)",
-      "In-room coffee maker",
-      "Work desk & seating area",
-      "Ample closet storage",
+      "Air conditioning & heating",
+      "Daily housekeeping",
     ],
-    rate: "Call for current rates",
+    rate: "Check availability for rate",
     rateNote: "Best rate guaranteed direct",
     ctaHref: "/book-now",
-    detailHref: "/king-room",
+    detailHref: "/luxury-room",
     highlight: true,
   },
   {
-    id: "double",
-    type: "Double Room",
-    tagline: "Ideal for families & groups traveling together",
-    image: "https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    imageAlt: "Double Room at Scottish Inns Unadilla with two beds suited for families",
-    occupancy: "Up to 4 Guests",
+    id: "deluxe",
+    type: "Deluxe Room",
+    tagline: "Renovated, ideal for families & groups traveling together",
+    image: "/hotel/deluxe-room/deluxe-room-1.jpg",
+    imageAlt: "Deluxe Room at Scottish Inns Unadilla with two double beds and modern décor",
+    occupancy: "Sleeps Up to 4",
     beds: "2 Double Beds",
     features: [
-      "Two double beds with fresh linens",
-      "Private en-suite bathroom",
-      "High-definition TV",
+      "Two double beds with fresh bed sheets",
+      "Private bathroom with shower/tub combo",
+      "36-inch TV with cable channels",
       "Free Wi-Fi access",
-      "Climate control (A/C & heat)",
-      "In-room coffee maker",
-      "Extra floor space for families",
-      "Ample closet storage",
+      "Air conditioning & heating",
+      "Daily housekeeping",
     ],
-    rate: "Call for current rates",
+    rate: "Check availability for rate",
     rateNote: "Best rate guaranteed direct",
     ctaHref: "/book-now",
-    detailHref: "/double-room",
+    detailHref: "/deluxe-room",
+    highlight: false,
+  },
+  {
+    id: "basic-single",
+    type: "Basic Single Room",
+    tagline: "Our most budget-friendly room for solo travelers & couples",
+    image: "/hotel/basic-single-room/basic-single-room-1.jpg",
+    imageAlt: "Basic Single Room at Scottish Inns Unadilla with 1 king bed",
+    occupancy: "Sleeps Up to 2",
+    beds: "1 King Bed",
+    features: [
+      "230 sq. ft. room",
+      "King bed with fresh bed sheets",
+      "Private bathroom with shower/tub combo",
+      "36-inch TV with cable channels",
+      "Free Wi-Fi & coffee/tea maker",
+      "Daily housekeeping",
+    ],
+    rate: "Check availability for rate",
+    rateNote: "Best rate guaranteed direct",
+    ctaHref: "/book-now",
+    detailHref: "/basic-single-room",
+    highlight: false,
+  },
+  {
+    id: "basic-double",
+    type: "Basic Double Room",
+    tagline: "Budget-friendly option for travel companions",
+    image: "/hotel/basic-double-room/basic-double-room-1.jpg",
+    imageAlt: "Basic Double Room at Scottish Inns Unadilla with two double beds",
+    occupancy: "Sleeps Up to 2",
+    beds: "2 Double Beds",
+    features: [
+      "230 sq. ft. room",
+      "Two double beds with fresh bed sheets",
+      "Private bathroom with shower/tub combo",
+      "36-inch TV with cable channels",
+      "Free Wi-Fi & coffee/tea maker",
+      "Daily housekeeping",
+    ],
+    rate: "Check availability for rate",
+    rateNote: "Best rate guaranteed direct",
+    ctaHref: "/book-now",
+    detailHref: "/basic-double-room",
     highlight: false,
   },
 ];
@@ -106,7 +146,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
         aria-labelledby="rooms-hero-heading"
       >
         <img
-          src="https://images.pexels.com/photos/5887699/pexels-photo-5887699.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          src="/hotel/exterior/exterior-front.webp"
           alt="Scottish Inns exterior in Unadilla, Georgia — welcoming travelers along I-75"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ opacity: 0.18 }}
@@ -211,13 +251,13 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               color: "#1C1C1C",
             }}
           >
-            King &amp; Double Room Options
+            Four Room Types, Built for Every Traveler
           </h2>
           <p
             className="text-sm leading-relaxed max-w-xl mx-auto"
             style={{ color: "#5a5a5a", fontFamily: "Jost, sans-serif" }}
           >
-            Two room types crafted for comfort — whether you're traveling alone, as a couple, or with the whole family.
+            From our renovated Luxury and Deluxe rooms to our budget-friendly Basic rooms — whether you're traveling alone, as a couple, or with the whole family.
           </p>
         </div>
 
@@ -740,7 +780,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               fontFamily: "Jost, sans-serif",
             }}
           >
-            Use our secure booking tool to check real-time availability and reserve your King or Double Room. Budget-friendly rates along I-75 in Unadilla, Georgia — book direct for the best rate guaranteed.
+            Use our secure booking tool to check real-time availability and reserve your Luxury, Deluxe, or Basic Room. Budget-friendly rates along I-75 in Unadilla, Georgia — book direct for the best rate guaranteed.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

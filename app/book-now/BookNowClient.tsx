@@ -37,7 +37,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("1");
-  const [roomType, setRoomType] = useState("king");
+  const [roomType, setRoomType] = useState("luxury");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
@@ -428,8 +428,10 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                       boxSizing: "border-box",
                     }}
                   >
-                    <option value="king">King Room</option>
-                    <option value="double">Double Room</option>
+                    <option value="luxury">Luxury Room, 1 King Bed</option>
+                    <option value="deluxe">Deluxe Room</option>
+                    <option value="basic-single">Basic Single Room</option>
+                    <option value="basic-double">Basic Double Room</option>
                   </select>
                 </div>
               </div>
@@ -482,8 +484,14 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 </strong>{" "}
                 For immediate confirmation, please contact Jimss Lodging LLC
                 directly. Our team will assist you with your reservation for{" "}
-                {roomType === "king" ? "a King Room" : "a Double Room"} in
-                Unadilla, Georgia.
+                {
+                  {
+                    luxury: "the Luxury Room, 1 King Bed",
+                    deluxe: "the Deluxe Room",
+                    "basic-single": "the Basic Single Room",
+                    "basic-double": "the Basic Double Room",
+                  }[roomType]
+                } in Unadilla, Georgia.
               </div>
             )}
           </form>
@@ -527,104 +535,159 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
               margin: "0 auto",
             }}
           >
-            Choose the room that best fits your travel needs — both options
-            offer a comfortable, clean overnight stop on the I-75 corridor.
+            Choose the room that best fits your travel needs — every option
+            offers a comfortable, clean overnight stop on the I-75 corridor.
           </p>
         </div>
 
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
             gap: "2rem",
           }}
         >
-          {/* King Room */}
-          <article
-            style={{
-              backgroundColor: "#fff",
-              borderRadius: "0.25rem",
-              overflow: "hidden",
-              boxShadow: "0 4px 24px rgba(28,28,28,0.08)",
-              border: "2px solid transparent",
-              transition: "border-color 0.2s ease, box-shadow 0.2s ease",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.borderColor = "#C9A96E";
-              (e.currentTarget as HTMLElement).style.boxShadow =
-                "0 8px 32px rgba(201,169,110,0.2)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.borderColor = "transparent";
-              (e.currentTarget as HTMLElement).style.boxShadow =
-                "0 4px 24px rgba(28,28,28,0.08)";
-            }}
-          >
-            <div style={{ position: "relative", height: "220px", overflow: "hidden" }}>
-              <img
-                src="https://images.pexels.com/photos/3755585/pexels-photo-3755585.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-                alt="King room with a large bed at Scottish Inns Unadilla"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  top: "1rem",
-                  left: "1rem",
-                  backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
-                  fontSize: "0.6rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
-                  padding: "0.25rem 0.65rem",
-                  borderRadius: "0.25rem",
-                }}
-              >
-                King Room
-              </div>
-            </div>
-            <div style={{ padding: "1.75rem" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  marginBottom: "1rem",
-                }}
-              >
-                <Crown size={20} color="#C9A96E" />
-                <h3
+          {[
+            {
+              href: "/luxury-room",
+              img: "/hotel/luxury-room/luxury-room-1.jpg",
+              alt: "Luxury Room, 1 King Bed at Scottish Inns Unadilla",
+              badge: "Luxury Room",
+              badgeBg: "#C9A96E",
+              badgeColor: "#1C1C1C",
+              title: "Luxury Room, 1 King Bed",
+              icon: Crown,
+              desc: "A renovated room with one king-size bed — ideal for solo travelers or couples wanting an updated space.",
+              feats: ["1 King bed", "Sleeps up to 3", "Private bathroom", "TV & Wi-Fi"],
+              btnBg: "#C9A96E",
+              btnColor: "#1C1C1C",
+            },
+            {
+              href: "/deluxe-room",
+              img: "/hotel/deluxe-room/deluxe-room-1.jpg",
+              alt: "Deluxe Room at Scottish Inns Unadilla with two double beds",
+              badge: "Deluxe Room",
+              badgeBg: "#2D4A35",
+              badgeColor: "#F5F0E8",
+              title: "Deluxe Room",
+              icon: BedDouble,
+              desc: "A renovated room with two double beds — perfect for families or road-trip companions.",
+              feats: ["2 Double beds", "Sleeps up to 4", "Private bathroom", "TV & Wi-Fi"],
+              btnBg: "#2D4A35",
+              btnColor: "#F5F0E8",
+            },
+            {
+              href: "/basic-single-room",
+              img: "/hotel/basic-single-room/basic-single-room-1.jpg",
+              alt: "Basic Single Room at Scottish Inns Unadilla with 1 king bed",
+              badge: "Basic Single",
+              badgeBg: "#C9A96E",
+              badgeColor: "#1C1C1C",
+              title: "Basic Single Room",
+              icon: Crown,
+              desc: "Our most budget-friendly room, with one king bed — a simple, practical choice.",
+              feats: ["1 King bed", "Sleeps up to 2", "Private bathroom", "TV & Wi-Fi"],
+              btnBg: "#C9A96E",
+              btnColor: "#1C1C1C",
+            },
+            {
+              href: "/basic-double-room",
+              img: "/hotel/basic-double-room/basic-double-room-1.jpg",
+              alt: "Basic Double Room at Scottish Inns Unadilla with two double beds",
+              badge: "Basic Double",
+              badgeBg: "#2D4A35",
+              badgeColor: "#F5F0E8",
+              title: "Basic Double Room",
+              icon: BedDouble,
+              desc: "Two double beds at our most budget-friendly rate — a practical option for travel companions.",
+              feats: ["2 Double beds", "Sleeps up to 2", "Private bathroom", "TV & Wi-Fi"],
+              btnBg: "#2D4A35",
+              btnColor: "#F5F0E8",
+            },
+          ].map((room) => (
+            <article
+              key={room.href}
+              style={{
+                backgroundColor: "#fff",
+                borderRadius: "0.25rem",
+                overflow: "hidden",
+                boxShadow: "0 4px 24px rgba(28,28,28,0.08)",
+                border: "2px solid transparent",
+                transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.borderColor = "#C9A96E";
+                (e.currentTarget as HTMLElement).style.boxShadow =
+                  "0 8px 32px rgba(201,169,110,0.2)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.borderColor = "transparent";
+                (e.currentTarget as HTMLElement).style.boxShadow =
+                  "0 4px 24px rgba(28,28,28,0.08)";
+              }}
+            >
+              <div style={{ position: "relative", height: "220px", overflow: "hidden" }}>
+                <img
+                  src={room.img}
+                  alt={room.alt}
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    fontSize: "1.5rem",
-                    fontWeight: 600,
-                    color: "#1C1C1C",
-                    margin: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+                <div
+                  style={{
+                    position: "absolute",
+                    top: "1rem",
+                    left: "1rem",
+                    backgroundColor: room.badgeBg,
+                    color: room.badgeColor,
+                    fontSize: "0.6rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.15em",
+                    textTransform: "uppercase",
+                    padding: "0.25rem 0.65rem",
+                    borderRadius: "0.25rem",
                   }}
                 >
-                  King Room
-                </h3>
+                  {room.badge}
+                </div>
               </div>
-              <p
-                style={{
-                  color: "#5a5a5a",
-                  fontSize: "0.875rem",
-                  lineHeight: 1.7,
-                  marginBottom: "1.25rem",
-                }}
-              >
-                A spacious room with one king-sized bed — ideal for solo
-                travelers or couples looking for extra comfort during an
-                overnight stop on I-75.
-              </p>
-              <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.5rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                {["King bed", "Private bathroom", "TV & Wi-Fi", "Ground floor options"].map(
-                  (feat) => (
+              <div style={{ padding: "1.75rem" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    marginBottom: "1rem",
+                  }}
+                >
+                  <room.icon size={20} color="#C9A96E" />
+                  <h3
+                    style={{
+                      fontFamily: "Cormorant Garamond, serif",
+                      fontSize: "1.35rem",
+                      fontWeight: 600,
+                      color: "#1C1C1C",
+                      margin: 0,
+                    }}
+                  >
+                    {room.title}
+                  </h3>
+                </div>
+                <p
+                  style={{
+                    color: "#5a5a5a",
+                    fontSize: "0.875rem",
+                    lineHeight: 1.7,
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  {room.desc}
+                </p>
+                <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.5rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                  {room.feats.map((feat) => (
                     <li
                       key={feat}
                       style={{
@@ -638,152 +701,29 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                       <CheckCircle size={14} color="#C9A96E" />
                       {feat}
                     </li>
-                  )
-                )}
-              </ul>
-              <Link
-                href="/king-room"
-                style={{
-                  display: "inline-block",
-                  backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
-                  fontSize: "0.65rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  padding: "0.65rem 1.5rem",
-                  borderRadius: "0.25rem",
-                  textDecoration: "none",
-                  boxShadow: "0 3px 10px rgba(201,169,110,0.3)",
-                }}
-              >
-                View King Room
-              </Link>
-            </div>
-          </article>
-
-          {/* Double Room */}
-          <article
-            style={{
-              backgroundColor: "#fff",
-              borderRadius: "0.25rem",
-              overflow: "hidden",
-              boxShadow: "0 4px 24px rgba(28,28,28,0.08)",
-              border: "2px solid transparent",
-              transition: "border-color 0.2s ease, box-shadow 0.2s ease",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.borderColor = "#C9A96E";
-              (e.currentTarget as HTMLElement).style.boxShadow =
-                "0 8px 32px rgba(201,169,110,0.2)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.borderColor = "transparent";
-              (e.currentTarget as HTMLElement).style.boxShadow =
-                "0 4px 24px rgba(28,28,28,0.08)";
-            }}
-          >
-            <div style={{ position: "relative", height: "220px", overflow: "hidden" }}>
-              <img
-                src="https://images.pexels.com/photos/9582660/pexels-photo-9582660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-                alt="Double room with two beds at Scottish Inns Unadilla"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  top: "1rem",
-                  left: "1rem",
-                  backgroundColor: "#2D4A35",
-                  color: "#F5F0E8",
-                  fontSize: "0.6rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.15em",
-                  textTransform: "uppercase",
-                  padding: "0.25rem 0.65rem",
-                  borderRadius: "0.25rem",
-                }}
-              >
-                Double Room
-              </div>
-            </div>
-            <div style={{ padding: "1.75rem" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  marginBottom: "1rem",
-                }}
-              >
-                <BedDouble size={20} color="#C9A96E" />
-                <h3
+                  ))}
+                </ul>
+                <Link
+                  href={room.href}
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    fontSize: "1.5rem",
-                    fontWeight: 600,
-                    color: "#1C1C1C",
-                    margin: 0,
+                    display: "inline-block",
+                    backgroundColor: room.btnBg,
+                    color: room.btnColor,
+                    fontSize: "0.65rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.18em",
+                    textTransform: "uppercase",
+                    padding: "0.65rem 1.5rem",
+                    borderRadius: "0.25rem",
+                    textDecoration: "none",
+                    boxShadow: "0 3px 10px rgba(28,28,28,0.15)",
                   }}
                 >
-                  Double Room
-                </h3>
+                  View {room.title}
+                </Link>
               </div>
-              <p
-                style={{
-                  color: "#5a5a5a",
-                  fontSize: "0.875rem",
-                  lineHeight: 1.7,
-                  marginBottom: "1.25rem",
-                }}
-              >
-                A practical room with two double beds — perfect for families,
-                road-trip companions, or budget-conscious travelers needing two
-                sleeping spaces.
-              </p>
-              <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.5rem", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                {["Two double beds", "Private bathroom", "TV & Wi-Fi", "Family-friendly layout"].map(
-                  (feat) => (
-                    <li
-                      key={feat}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.5rem",
-                        fontSize: "0.875rem",
-                        color: "#3a3a3a",
-                      }}
-                    >
-                      <CheckCircle size={14} color="#C9A96E" />
-                      {feat}
-                    </li>
-                  )
-                )}
-              </ul>
-              <Link
-                href="/double-room"
-                style={{
-                  display: "inline-block",
-                  backgroundColor: "#2D4A35",
-                  color: "#F5F0E8",
-                  fontSize: "0.65rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  padding: "0.65rem 1.5rem",
-                  borderRadius: "0.25rem",
-                  textDecoration: "none",
-                  boxShadow: "0 3px 10px rgba(45,74,53,0.3)",
-                }}
-              >
-                View Double Room
-              </Link>
-            </div>
-          </article>
+            </article>
+          ))}
         </div>
       </Section>
 
