@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
+import { Barlow_Condensed, Gilda_Display } from "next/font/google";
 import "./globals.css";
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow-condensed",
+});
+
+const gildaDisplay = Gilda_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-gilda-display",
+});
 
 export const metadata: Metadata = {
   title: "Scottish Inns — Jimss Lodging LLC",
@@ -17,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${barlowCondensed.variable} ${gildaDisplay.variable}`}>
       <body className="bg-white text-gray-900 antialiased">
         {SITEWIDE_SCHEMA.map((schema: Record<string, unknown>, i: number) => (
           <script

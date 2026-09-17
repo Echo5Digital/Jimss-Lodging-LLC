@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RoomsAndRatesClient from "./RoomsAndRatesClient";
@@ -82,7 +83,7 @@ export default function RoomsAndRatesPage() {
 
       <Header />
 
-      <div className="bg-[#F5F0E8]">
+      <div className="bg-[#F8F5F0]">
         <div className="max-w-6xl mx-auto px-4 pt-4">
           <Breadcrumbs
             items={[
@@ -111,7 +112,7 @@ export default function RoomsAndRatesPage() {
             </p>
             <p
               className="text-sm leading-relaxed"
-              style={{ color: "#1C1C1C", fontFamily: "Jost, sans-serif" }}
+              style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
             >
               Scottish Inns in Unadilla, Georgia offers four room types — the Luxury Room (1 King Bed), Deluxe Room, Basic Single Room, and Basic Double Room — at budget-friendly rates suited for road-trip travelers, families, and business guests along the I-75 corridor. Every room category is designed for comfortable overnight stays with straightforward, transparent pricing.
             </p>
@@ -131,20 +132,20 @@ export default function RoomsAndRatesPage() {
             </p>
             <h2
               className="text-2xl md:text-3xl font-semibold mb-4"
-              style={{ fontFamily: "Cormorant Garamond, serif", color: "#F5F0E8" }}
+              style={{ fontFamily: "var(--font-gilda-display), serif", color: "#F8F5F0" }}
             >
               Rooms Designed for Middle Georgia Travelers
             </h2>
             <p
               className="max-w-2xl mx-auto text-sm leading-relaxed"
-              style={{ color: "rgba(245,240,232,0.8)", fontFamily: "Jost, sans-serif" }}
+              style={{ color: "rgba(248,245,240,0.8)", fontFamily: "Jost, sans-serif" }}
             >
               Scottish Inns' room offerings are specifically priced and configured to serve the I-75 travel corridor in{" "}
               <strong style={{ color: "#C9A96E" }}>Unadilla, Georgia</strong>, catering to the steady flow of overnight guests passing through middle Georgia between Macon and Valdosta.
             </p>
             <address
               className="not-italic mt-4 text-sm"
-              style={{ color: "rgba(245,240,232,0.6)", fontFamily: "Jost, sans-serif" }}
+              style={{ color: "rgba(248,245,240,0.6)", fontFamily: "Jost, sans-serif" }}
             >
               Unadilla, Georgia — I-75 Corridor, Middle Georgia
             </address>
@@ -152,6 +153,7 @@ export default function RoomsAndRatesPage() {
         </Section>
       </div>
 
+      <VisitUs />
       <Footer />
     </>
   );

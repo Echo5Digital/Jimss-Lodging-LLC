@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PoliciesClient from "./PoliciesClient";
@@ -82,7 +83,7 @@ export default function PoliciesPage() {
       />
       <Header />
 
-      <div className="bg-[#F5F0E8]">
+      <div className="bg-[#F8F5F0]">
         <div className="max-w-6xl mx-auto px-4 pt-4">
           <Breadcrumbs
             items={[
@@ -96,7 +97,7 @@ export default function PoliciesPage() {
       {/* Hero Banner */}
       <section
         className="relative overflow-hidden"
-        style={{ backgroundColor: "#2D4A35" }}
+        style={{ backgroundColor: "#222222" }}
         aria-labelledby="policies-hero-heading"
       >
         <img
@@ -115,10 +116,10 @@ export default function PoliciesPage() {
             id="policies-hero-heading"
             className="mb-6"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
               fontWeight: 600,
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               lineHeight: 1.15,
               letterSpacing: "0.03em",
             }}
@@ -129,7 +130,7 @@ export default function PoliciesPage() {
             className="max-w-2xl mx-auto leading-relaxed"
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.82)",
+              color: "rgba(248,245,240,0.82)",
               fontSize: "1.05rem",
             }}
           >
@@ -139,14 +140,6 @@ export default function PoliciesPage() {
             moment you arrive.
           </p>
         </div>
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)",
-            opacity: 0.7,
-          }}
-        />
       </section>
 
       {/* Quick Answer Block */}
@@ -169,7 +162,7 @@ export default function PoliciesPage() {
           </p>
           <p
             className="leading-relaxed"
-            style={{ color: "#1C1C1C", fontSize: "0.95rem", lineHeight: 1.8 }}
+            style={{ color: "#222222", fontSize: "0.95rem", lineHeight: 1.8 }}
           >
             Scottish Inns — Jimss Lodging LLC in Unadilla, Georgia publishes
             clear guest policies covering check-in and check-out times,
@@ -184,11 +177,11 @@ export default function PoliciesPage() {
       <Section background="default" paddingSize="sm" maxWidth="xl" withDivider>
         <div
           className="flex flex-col md:flex-row items-start md:items-center gap-4 rounded-sm px-6 py-5"
-          style={{ backgroundColor: "rgba(45,74,53,0.07)", fontFamily: "Jost, sans-serif" }}
+          style={{ backgroundColor: "rgba(34,34,34,0.07)", fontFamily: "Jost, sans-serif" }}
         >
           <div
             className="shrink-0 w-10 h-10 flex items-center justify-center rounded-sm"
-            style={{ backgroundColor: "#2D4A35" }}
+            style={{ backgroundColor: "#222222" }}
             aria-hidden="true"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -199,11 +192,11 @@ export default function PoliciesPage() {
           <div>
             <p
               className="font-semibold mb-1"
-              style={{ color: "#2D4A35", fontSize: "0.85rem", letterSpacing: "0.05em" }}
+              style={{ color: "#222222", fontSize: "0.85rem", letterSpacing: "0.05em" }}
             >
               Serving the I-75 Corridor — Unadilla, Georgia
             </p>
-            <p style={{ color: "#1C1C1C", fontSize: "0.88rem", lineHeight: 1.75, opacity: 0.8 }}>
+            <p style={{ color: "#222222", fontSize: "0.88rem", lineHeight: 1.75, opacity: 0.8 }}>
               Travelers driving the I-75 corridor through Unadilla, Georgia often
               need quick, transparent answers about hotel policies before making a
               last-minute overnight stop. Scottish Inns serves this need by providing
@@ -304,7 +297,7 @@ export default function PoliciesPage() {
               style={{ backgroundColor: "rgba(201,169,110,0.12)", border: "1px solid rgba(201,169,110,0.35)" }}
             >
               <span style={{ color: "#C9A96E", fontSize: "1rem" }}>🐾</span>
-              <span style={{ color: "#2D4A35", fontWeight: 600, fontSize: "0.85rem", letterSpacing: "0.06em" }}>
+              <span style={{ color: "#222222", fontWeight: 600, fontSize: "0.85rem", letterSpacing: "0.06em" }}>
                 Pets are welcome at select rooms — please inquire at booking
               </span>
             </div>
@@ -399,40 +392,53 @@ export default function PoliciesPage() {
       </Section>
 
       {/* FAQ Accordion (client component) */}
-      <Section background="white" paddingSize="md" maxWidth="xl" id="faq">
-        <div className="text-center mb-10">
-          <p
-            className="uppercase tracking-widest text-xs mb-3"
-            style={{ color: "#C9A96E", fontFamily: "Jost, sans-serif", letterSpacing: "0.2em" }}
-          >
-            Frequently Asked Questions
-          </p>
-          <h2
+      <section id="faq" className="relative w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src="/hotel/exterior/qndabg.png" alt="" aria-hidden="true" className="w-full h-full object-cover" />
+          <div
+            className="absolute inset-0"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
-              fontWeight: 600,
-              color: "#2D4A35",
-              lineHeight: 1.2,
+              background:
+                "linear-gradient(90deg, rgba(250,248,244,0.96) 0%, rgba(250,248,244,0.88) 45%, rgba(250,248,244,0.55) 100%)",
             }}
-          >
-            Policy Questions Answered
-          </h2>
-          <p
-            className="max-w-xl mx-auto mt-3"
-            style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C", opacity: 0.7, fontSize: "0.95rem" }}
-          >
-            Still have questions? These are the most common policy-related
-            inquiries from our guests before and during their stay.
-          </p>
+          />
         </div>
-        <PoliciesClient faqs={faqData} />
-      </Section>
+
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-16 md:py-24">
+          <div className="text-center mb-10">
+            <p
+              className="uppercase tracking-widest text-xs mb-3"
+              style={{ color: "#C9A96E", fontFamily: "Jost, sans-serif", letterSpacing: "0.2em" }}
+            >
+              Frequently Asked Questions
+            </p>
+            <h2
+              className="mb-3"
+              style={{
+                fontFamily: "var(--font-gilda-display), serif",
+                fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
+                fontWeight: 600,
+                color: "#222222",
+                lineHeight: 1.2,
+              }}
+            >
+              Policy Questions Answered
+            </h2>
+            <p
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222", opacity: 0.7, fontSize: "0.95rem" }}
+            >
+              Still have questions? These are the most common policy-related
+              inquiries from our guests before and during their stay.
+            </p>
+          </div>
+          <PoliciesClient faqs={faqData} />
+        </div>
+      </section>
 
       {/* Book Now CTA */}
       <section
         className="relative overflow-hidden"
-        style={{ backgroundColor: "#2D4A35" }}
+        style={{ backgroundColor: "#222222" }}
         aria-labelledby="cta-heading"
       >
         <img
@@ -451,10 +457,10 @@ export default function PoliciesPage() {
             id="cta-heading"
             className="mb-5"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(2rem, 5vw, 3.2rem)",
               fontWeight: 600,
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               lineHeight: 1.15,
             }}
           >
@@ -464,7 +470,7 @@ export default function PoliciesPage() {
             className="mb-10 max-w-xl mx-auto leading-relaxed"
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.8)",
+              color: "rgba(248,245,240,0.8)",
               fontSize: "1rem",
             }}
           >
@@ -477,7 +483,7 @@ export default function PoliciesPage() {
             className="inline-block uppercase tracking-widest font-semibold"
             style={{
               backgroundColor: "#C9A96E",
-              color: "#1C1C1C",
+              color: "#222222",
               fontFamily: "Jost, sans-serif",
               fontSize: "0.75rem",
               letterSpacing: "0.22em",
@@ -495,7 +501,7 @@ export default function PoliciesPage() {
               href="/rooms-and-rates"
               className="inline-block uppercase tracking-widest text-xs"
               style={{
-                color: "rgba(245,240,232,0.65)",
+                color: "rgba(248,245,240,0.65)",
                 fontFamily: "Jost, sans-serif",
                 letterSpacing: "0.15em",
                 textDecoration: "underline",
@@ -509,13 +515,14 @@ export default function PoliciesPage() {
         </div>
       </section>
 
+      <VisitUs />
       <Footer />
 
       <style>{`
         .policy-note {
           font-family: 'Jost', sans-serif;
           font-size: 0.875rem;
-          color: #1C1C1C;
+          color: #222222;
           opacity: 0.65;
           line-height: 1.75;
           margin-top: 1rem;
@@ -533,7 +540,7 @@ export default function PoliciesPage() {
         .policy-list li {
           font-family: 'Jost', sans-serif;
           font-size: 0.9rem;
-          color: #1C1C1C;
+          color: #222222;
           line-height: 1.7;
           padding-left: 1.25rem;
           position: relative;
@@ -550,7 +557,7 @@ export default function PoliciesPage() {
           background-color: #C9A96E;
         }
         .policy-list li strong {
-          color: #1C1C1C;
+          color: #222222;
           opacity: 1;
           font-weight: 600;
         }
@@ -576,24 +583,24 @@ function PolicyCard({
       className="rounded-sm overflow-hidden"
       style={{
         backgroundColor: "#FFFFFF",
-        boxShadow: "0 2px 16px rgba(28,28,28,0.07)",
+        boxShadow: "0 2px 16px rgba(34,34,34,0.07)",
         border: "1px solid rgba(201,169,110,0.18)",
       }}
     >
       <div
         className="flex items-center gap-3 px-6 py-4"
         style={{
-          backgroundColor: "#2D4A35",
+          backgroundColor: "#222222",
           borderBottom: "2px solid #C9A96E",
         }}
       >
         <span aria-hidden="true">{icon}</span>
         <h2
           style={{
-            fontFamily: "Cormorant Garamond, serif",
+            fontFamily: "var(--font-gilda-display), serif",
             fontSize: "1.35rem",
             fontWeight: 600,
-            color: "#F5F0E8",
+            color: "#F8F5F0",
             margin: 0,
             letterSpacing: "0.03em",
           }}
@@ -630,7 +637,7 @@ function PolicyTable({ rows }: { rows: [string, string][] }) {
                 style={{
                   fontSize: "0.8rem",
                   fontWeight: 600,
-                  color: "#2D4A35",
+                  color: "#222222",
                   letterSpacing: "0.06em",
                   textTransform: "uppercase",
                   width: "38%",
@@ -644,7 +651,7 @@ function PolicyTable({ rows }: { rows: [string, string][] }) {
                 className="py-3 align-top"
                 style={{
                   fontSize: "0.9rem",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   lineHeight: 1.65,
                   opacity: 0.85,
                 }}

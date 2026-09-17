@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Section from "@/components/Section";
 import Link from "next/link";
@@ -108,10 +109,10 @@ const galleryLabelStyle: React.CSSProperties = {
 };
 
 const sectionHeadingStyle: React.CSSProperties = {
-  fontFamily: "Cormorant Garamond, serif",
+  fontFamily: "var(--font-gilda-display), serif",
   fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
   fontWeight: 600,
-  color: "#2D4A35",
+  color: "#222222",
   letterSpacing: "0.03em",
   margin: 0,
 };
@@ -156,7 +157,7 @@ export default function GalleryPage() {
       />
       <Header />
 
-      <div style={{ backgroundColor: "#F5F0E8" }}>
+      <div style={{ backgroundColor: "#F8F5F0" }}>
         <div className="max-w-6xl mx-auto px-4 pt-6">
           <Breadcrumbs
             items={[
@@ -172,10 +173,10 @@ export default function GalleryPage() {
             <span style={galleryLabelStyle}>Scottish Inns · Unadilla, Georgia</span>
             <h1
               style={{
-                fontFamily: "Cormorant Garamond, serif",
+                fontFamily: "var(--font-gilda-display), serif",
                 fontSize: "clamp(2.4rem, 5vw, 3.8rem)",
                 fontWeight: 600,
-                color: "#2D4A35",
+                color: "#222222",
                 letterSpacing: "0.04em",
                 margin: "0.75rem 0 0",
                 lineHeight: 1.15,
@@ -194,7 +195,7 @@ export default function GalleryPage() {
             <p
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontSize: "1.05rem",
                 lineHeight: 1.75,
                 maxWidth: "640px",
@@ -281,7 +282,7 @@ export default function GalleryPage() {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.68rem",
                 fontWeight: 700,
@@ -338,7 +339,7 @@ export default function GalleryPage() {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.68rem",
                 fontWeight: 700,
@@ -395,7 +396,7 @@ export default function GalleryPage() {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.68rem",
                 fontWeight: 700,
@@ -451,7 +452,7 @@ export default function GalleryPage() {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.68rem",
                 fontWeight: 700,
@@ -471,21 +472,11 @@ export default function GalleryPage() {
         {/* ── Booking CTA Strip ── */}
         <section
           style={{
-            backgroundColor: "#2D4A35",
+            backgroundColor: "#222222",
             position: "relative",
             overflow: "hidden",
           }}
         >
-          {/* decorative gold line top */}
-          <div
-            style={{
-              height: "3px",
-              background:
-                "linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)",
-              opacity: 0.7,
-            }}
-          />
-
           <div
             style={{
               maxWidth: "1152px",
@@ -512,10 +503,10 @@ export default function GalleryPage() {
             </span>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
+                fontFamily: "var(--font-gilda-display), serif",
                 fontSize: "clamp(1.9rem, 3.5vw, 2.8rem)",
                 fontWeight: 600,
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 letterSpacing: "0.03em",
                 margin: 0,
                 lineHeight: 1.2,
@@ -526,7 +517,7 @@ export default function GalleryPage() {
             <p
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 opacity: 0.7,
                 fontSize: "0.95rem",
                 lineHeight: 1.7,
@@ -543,7 +534,7 @@ export default function GalleryPage() {
                 style={{
                   display: "inline-block",
                   backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontFamily: "Jost, sans-serif",
                   fontSize: "0.7rem",
                   fontWeight: 700,
@@ -580,18 +571,10 @@ export default function GalleryPage() {
             </div>
           </div>
 
-          {/* decorative gold line bottom */}
-          <div
-            style={{
-              height: "3px",
-              background:
-                "linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)",
-              opacity: 0.7,
-            }}
-          />
         </section>
       </div>
 
+      <VisitUs />
       <Footer />
     </>
   );

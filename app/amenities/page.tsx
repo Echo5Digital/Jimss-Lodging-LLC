@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
@@ -143,7 +144,7 @@ export default function AmenitiesPage() {
 
       {/* Quick Answer Block */}
       <div
-        style={{ backgroundColor: "#2D4A35" }}
+        style={{ backgroundColor: "#222222" }}
         className="w-full"
         role="note"
         aria-label="Quick answer about Scottish Inns amenities"
@@ -156,7 +157,7 @@ export default function AmenitiesPage() {
             <p
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 fontSize: "0.88rem",
                 lineHeight: 1.75,
                 margin: 0,
@@ -186,7 +187,7 @@ export default function AmenitiesPage() {
       </div>
 
       {/* Page Hero */}
-      <section className="relative overflow-hidden" style={{ backgroundColor: "#1C1C1C" }}>
+      <section className="relative overflow-hidden" style={{ backgroundColor: "#222222" }}>
         <img
           src="https://images.pexels.com/photos/32418082/pexels-photo-32418082.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
           alt="Comfortable room interior at Scottish Inns, Unadilla, Georgia"
@@ -197,7 +198,7 @@ export default function AmenitiesPage() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(135deg, rgba(45,74,53,0.6) 0%, rgba(28,28,28,0.5) 100%)",
+              "linear-gradient(135deg, rgba(34,34,34,0.6) 0%, rgba(34,34,34,0.5) 100%)",
           }}
           aria-hidden="true"
         />
@@ -217,8 +218,8 @@ export default function AmenitiesPage() {
           </p>
           <h1
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2.4rem, 6vw, 4rem)",
               fontWeight: 600,
               letterSpacing: "0.03em",
@@ -231,7 +232,7 @@ export default function AmenitiesPage() {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.8)",
+              color: "rgba(248,245,240,0.8)",
               fontSize: "1.05rem",
               lineHeight: 1.8,
               maxWidth: "600px",
@@ -243,15 +244,6 @@ export default function AmenitiesPage() {
             overnight stay along the I-75 corridor genuinely restorative.
           </p>
         </div>
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)",
-            opacity: 0.5,
-          }}
-          aria-hidden="true"
-        />
       </section>
 
       {/* Full Amenities Grid */}
@@ -272,8 +264,8 @@ export default function AmenitiesPage() {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -306,8 +298,8 @@ export default function AmenitiesPage() {
             >
               <h3
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
-                  color: "#2D4A35",
+                  fontFamily: "var(--font-gilda-display), serif",
+                  color: "#222222",
                   fontSize: "1.5rem",
                   fontWeight: 600,
                   letterSpacing: "0.04em",
@@ -322,7 +314,7 @@ export default function AmenitiesPage() {
                 <li key={label} className="flex items-center gap-3">
                   <span
                     style={{
-                      backgroundColor: "#F5F0E8",
+                      backgroundColor: "#F8F5F0",
                       border: "1px solid rgba(201,169,110,0.3)",
                       borderRadius: "0.25rem",
                       width: "2.5rem",
@@ -339,7 +331,7 @@ export default function AmenitiesPage() {
                   <span
                     style={{
                       fontFamily: "Jost, sans-serif",
-                      color: "#1C1C1C",
+                      color: "#222222",
                       fontSize: "0.95rem",
                       fontWeight: 400,
                     }}
@@ -359,8 +351,8 @@ export default function AmenitiesPage() {
             >
               <h3
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
-                  color: "#2D4A35",
+                  fontFamily: "var(--font-gilda-display), serif",
+                  color: "#222222",
                   fontSize: "1.5rem",
                   fontWeight: 600,
                   letterSpacing: "0.04em",
@@ -375,7 +367,7 @@ export default function AmenitiesPage() {
                 <li key={label} className="flex items-center gap-3">
                   <span
                     style={{
-                      backgroundColor: "#F5F0E8",
+                      backgroundColor: "#F8F5F0",
                       border: "1px solid rgba(201,169,110,0.3)",
                       borderRadius: "0.25rem",
                       width: "2.5rem",
@@ -392,7 +384,7 @@ export default function AmenitiesPage() {
                   <span
                     style={{
                       fontFamily: "Jost, sans-serif",
-                      color: "#1C1C1C",
+                      color: "#222222",
                       fontSize: "0.95rem",
                       fontWeight: 400,
                     }}
@@ -418,7 +410,7 @@ export default function AmenitiesPage() {
             />
             <div
               className="absolute inset-0"
-              style={{ background: "rgba(45,74,53,0.25)" }}
+              style={{ background: "rgba(34,34,34,0.25)" }}
               aria-hidden="true"
             />
           </div>
@@ -438,8 +430,8 @@ export default function AmenitiesPage() {
             </p>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#F5F0E8",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#F8F5F0",
                 fontSize: "clamp(1.75rem, 3.5vw, 2.6rem)",
                 fontWeight: 600,
                 letterSpacing: "0.02em",
@@ -452,7 +444,7 @@ export default function AmenitiesPage() {
             <p
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "rgba(245,240,232,0.8)",
+                color: "rgba(248,245,240,0.8)",
                 fontSize: "0.95rem",
                 lineHeight: 1.85,
                 marginBottom: "2rem",
@@ -508,7 +500,7 @@ export default function AmenitiesPage() {
                     <p
                       style={{
                         fontFamily: "Jost, sans-serif",
-                        color: "#F5F0E8",
+                        color: "#F8F5F0",
                         fontSize: "0.9rem",
                         fontWeight: 600,
                         margin: "0 0 0.2rem 0",
@@ -520,7 +512,7 @@ export default function AmenitiesPage() {
                     <p
                       style={{
                         fontFamily: "Jost, sans-serif",
-                        color: "rgba(245,240,232,0.7)",
+                        color: "rgba(248,245,240,0.7)",
                         fontSize: "0.85rem",
                         lineHeight: 1.65,
                         margin: 0,
@@ -541,7 +533,7 @@ export default function AmenitiesPage() {
         <div
           className="rounded-sm px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-3"
           style={{
-            backgroundColor: "#F5F0E8",
+            backgroundColor: "#F8F5F0",
             borderLeft: "4px solid #C9A96E",
           }}
         >
@@ -549,13 +541,13 @@ export default function AmenitiesPage() {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "#1C1C1C",
+              color: "#222222",
               fontSize: "0.92rem",
               lineHeight: 1.75,
               margin: 0,
             }}
           >
-            <strong style={{ color: "#2D4A35" }}>Serving the I-75 Corridor:</strong>{" "}
+            <strong style={{ color: "#222222" }}>Serving the I-75 Corridor:</strong>{" "}
             The amenities at Scottish Inns are tailored to the needs of travelers
             along the I-75 corridor in{" "}
             <strong>Unadilla, Georgia</strong>, providing practical comforts for
@@ -583,8 +575,8 @@ export default function AmenitiesPage() {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -614,20 +606,20 @@ export default function AmenitiesPage() {
             className="rounded-sm overflow-hidden"
             style={{
               backgroundColor: "#fff",
-              boxShadow: "0 4px 24px rgba(28,28,28,0.07)",
+              boxShadow: "0 4px 24px rgba(34,34,34,0.07)",
               border: "1px solid rgba(201,169,110,0.2)",
             }}
           >
             <div
               className="px-6 py-5"
-              style={{ backgroundColor: "#2D4A35" }}
+              style={{ backgroundColor: "#222222" }}
             >
               <div className="flex items-center gap-3">
                 <BedDouble size={22} color="#C9A96E" strokeWidth={1.6} />
                 <h3
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    color: "#F5F0E8",
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: "#F8F5F0",
                     fontSize: "1.5rem",
                     fontWeight: 600,
                     letterSpacing: "0.03em",
@@ -640,7 +632,7 @@ export default function AmenitiesPage() {
               <p
                 style={{
                   fontFamily: "Jost, sans-serif",
-                  color: "rgba(245,240,232,0.7)",
+                  color: "rgba(248,245,240,0.7)",
                   fontSize: "0.8rem",
                   margin: "0.4rem 0 0 0",
                   letterSpacing: "0.04em",
@@ -669,7 +661,7 @@ export default function AmenitiesPage() {
                   <span
                     style={{
                       fontFamily: "Jost, sans-serif",
-                      color: "#1C1C1C",
+                      color: "#222222",
                       fontSize: "0.9rem",
                     }}
                   >
@@ -685,7 +677,7 @@ export default function AmenitiesPage() {
                   display: "block",
                   textAlign: "center",
                   backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontFamily: "Jost, sans-serif",
                   fontSize: "0.7rem",
                   fontWeight: 700,
@@ -707,20 +699,20 @@ export default function AmenitiesPage() {
             className="rounded-sm overflow-hidden"
             style={{
               backgroundColor: "#fff",
-              boxShadow: "0 4px 24px rgba(28,28,28,0.07)",
+              boxShadow: "0 4px 24px rgba(34,34,34,0.07)",
               border: "1px solid rgba(201,169,110,0.2)",
             }}
           >
             <div
               className="px-6 py-5"
-              style={{ backgroundColor: "#2D4A35" }}
+              style={{ backgroundColor: "#222222" }}
             >
               <div className="flex items-center gap-3">
                 <Layers size={22} color="#C9A96E" strokeWidth={1.6} />
                 <h3
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    color: "#F5F0E8",
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: "#F8F5F0",
                     fontSize: "1.5rem",
                     fontWeight: 600,
                     letterSpacing: "0.03em",
@@ -733,7 +725,7 @@ export default function AmenitiesPage() {
               <p
                 style={{
                   fontFamily: "Jost, sans-serif",
-                  color: "rgba(245,240,232,0.7)",
+                  color: "rgba(248,245,240,0.7)",
                   fontSize: "0.8rem",
                   margin: "0.4rem 0 0 0",
                   letterSpacing: "0.04em",
@@ -762,7 +754,7 @@ export default function AmenitiesPage() {
                   <span
                     style={{
                       fontFamily: "Jost, sans-serif",
-                      color: "#1C1C1C",
+                      color: "#222222",
                       fontSize: "0.9rem",
                     }}
                   >
@@ -778,7 +770,7 @@ export default function AmenitiesPage() {
                   display: "block",
                   textAlign: "center",
                   backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontFamily: "Jost, sans-serif",
                   fontSize: "0.7rem",
                   fontWeight: 700,
@@ -815,8 +807,8 @@ export default function AmenitiesPage() {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -830,7 +822,7 @@ export default function AmenitiesPage() {
             <div
               key={idx}
               style={{
-                backgroundColor: "#F5F0E8",
+                backgroundColor: "#F8F5F0",
                 borderLeft: "4px solid #C9A96E",
                 borderRadius: "0.25rem",
                 padding: "1.5rem 1.75rem",
@@ -838,8 +830,8 @@ export default function AmenitiesPage() {
             >
               <h3
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
-                  color: "#2D4A35",
+                  fontFamily: "var(--font-gilda-display), serif",
+                  color: "#222222",
                   fontSize: "1.2rem",
                   fontWeight: 600,
                   marginBottom: "0.625rem",
@@ -851,7 +843,7 @@ export default function AmenitiesPage() {
               <p
                 style={{
                   fontFamily: "Jost, sans-serif",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontSize: "0.92rem",
                   lineHeight: 1.8,
                   margin: 0,
@@ -866,7 +858,7 @@ export default function AmenitiesPage() {
       </Section>
 
       {/* Booking CTA Banner */}
-      <section className="relative overflow-hidden" style={{ backgroundColor: "#1C1C1C" }}>
+      <section className="relative overflow-hidden" style={{ backgroundColor: "#222222" }}>
         <img
           src="https://images.pexels.com/photos/20272830/pexels-photo-20272830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
           alt="Scottish Inns welcoming exterior, ready for road-trip guests in Unadilla, Georgia"
@@ -877,7 +869,7 @@ export default function AmenitiesPage() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(135deg, rgba(45,74,53,0.7) 0%, rgba(28,28,28,0.65) 100%)",
+              "linear-gradient(135deg, rgba(34,34,34,0.7) 0%, rgba(34,34,34,0.65) 100%)",
           }}
           aria-hidden="true"
         />
@@ -897,8 +889,8 @@ export default function AmenitiesPage() {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2rem, 5vw, 3.2rem)",
               fontWeight: 600,
               letterSpacing: "0.03em",
@@ -911,7 +903,7 @@ export default function AmenitiesPage() {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.78)",
+              color: "rgba(248,245,240,0.78)",
               fontSize: "1rem",
               lineHeight: 1.8,
               maxWidth: "520px",
@@ -928,7 +920,7 @@ export default function AmenitiesPage() {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 700,
@@ -948,7 +940,7 @@ export default function AmenitiesPage() {
               style={{
                 display: "inline-block",
                 backgroundColor: "transparent",
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 600,
@@ -957,7 +949,7 @@ export default function AmenitiesPage() {
                 textDecoration: "none",
                 padding: "0.95rem 2rem",
                 borderRadius: "0.25rem",
-                border: "1px solid rgba(245,240,232,0.45)",
+                border: "1px solid rgba(248,245,240,0.45)",
               }}
             >
               View Rooms &amp; Rates
@@ -966,6 +958,7 @@ export default function AmenitiesPage() {
         </div>
       </section>
 
+      <VisitUs />
       <Footer
         businessName="Scottish Inns — Jimss Lodging LLC"
         address="1062 Pine St, Unadilla, GA 31091"

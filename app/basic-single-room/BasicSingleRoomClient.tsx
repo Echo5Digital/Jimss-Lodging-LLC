@@ -80,7 +80,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, rgba(45,74,53,0.75) 0%, rgba(28,28,28,0.55) 100%)",
+              "linear-gradient(135deg, rgba(34,34,34,0.75) 0%, rgba(34,34,34,0.55) 100%)",
           }}
         />
         <div
@@ -102,10 +102,10 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
           </p>
           <h1
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(2.2rem, 5.5vw, 3.6rem)",
               fontWeight: 600,
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               letterSpacing: "0.03em",
               lineHeight: 1.15,
               marginBottom: "1.25rem",
@@ -118,7 +118,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
             style={{
               fontFamily: "Jost, sans-serif",
               fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
-              color: "rgba(245,240,232,0.85)",
+              color: "rgba(248,245,240,0.85)",
               lineHeight: 1.75,
               maxWidth: "560px",
               marginBottom: "2rem",
@@ -155,7 +155,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
             <div
               className="absolute bottom-0 left-0 right-0 px-5 py-4"
               style={{
-                background: "linear-gradient(0deg, rgba(45,74,53,0.88) 0%, transparent 100%)",
+                background: "linear-gradient(0deg, rgba(34,34,34,0.88) 0%, transparent 100%)",
               }}
             >
               <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                   style={{
                     fontFamily: "Jost, sans-serif",
                     fontSize: "0.78rem",
-                    color: "#F5F0E8",
+                    color: "#F8F5F0",
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
                   }}
@@ -192,10 +192,10 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
             </p>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
+                fontFamily: "var(--font-gilda-display), serif",
                 fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
                 fontWeight: 600,
-                color: "#1C1C1C",
+                color: "#222222",
                 letterSpacing: "0.02em",
                 marginBottom: "1.25rem",
                 lineHeight: 1.2,
@@ -243,9 +243,9 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                   </p>
                   <p
                     style={{
-                      fontFamily: "Cormorant Garamond, serif",
+                      fontFamily: "var(--font-gilda-display), serif",
                       fontSize: "1.1rem",
-                      color: "#1C1C1C",
+                      color: "#222222",
                       fontWeight: 600,
                       margin: 0,
                     }}
@@ -277,10 +277,10 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
               fontWeight: 600,
-              color: "#1C1C1C",
+              color: "#222222",
               letterSpacing: "0.02em",
             }}
           >
@@ -292,7 +292,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
             <div
               key={label}
               style={{
-                backgroundColor: "#F5F0E8",
+                backgroundColor: "#F8F5F0",
                 borderRadius: "0.25rem",
                 padding: "1.5rem 1.25rem",
                 borderBottom: "3px solid #C9A96E",
@@ -305,7 +305,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                 style={{
                   width: "2.75rem",
                   height: "2.75rem",
-                  backgroundColor: "#2D4A35",
+                  backgroundColor: "#222222",
                   borderRadius: "0.25rem",
                   display: "flex",
                   alignItems: "center",
@@ -318,10 +318,10 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
               <div>
                 <p
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
+                    fontFamily: "var(--font-gilda-display), serif",
                     fontSize: "1.1rem",
                     fontWeight: 600,
-                    color: "#1C1C1C",
+                    color: "#222222",
                     marginBottom: "0.25rem",
                   }}
                 >
@@ -367,10 +367,10 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
               fontWeight: 600,
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               letterSpacing: "0.03em",
               marginBottom: "1rem",
             }}
@@ -381,7 +381,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
             style={{
               fontFamily: "Jost, sans-serif",
               fontSize: "0.95rem",
-              color: "rgba(245,240,232,0.78)",
+              color: "rgba(248,245,240,0.78)",
               lineHeight: 1.8,
               marginBottom: "2rem",
             }}
@@ -392,7 +392,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
           {/* Rate Display */}
           <div
             style={{
-              backgroundColor: "rgba(245,240,232,0.08)",
+              backgroundColor: "rgba(248,245,240,0.08)",
               border: "1px solid rgba(201,169,110,0.35)",
               borderRadius: "0.25rem",
               padding: "1.75rem 2rem",
@@ -418,10 +418,10 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                 </p>
                 <p
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
+                    fontFamily: "var(--font-gilda-display), serif",
                     fontSize: "2rem",
                     fontWeight: 700,
-                    color: "#F5F0E8",
+                    color: "#F8F5F0",
                     lineHeight: 1.2,
                     marginBottom: "0.25rem",
                   }}
@@ -432,7 +432,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                   style={{
                     fontFamily: "Jost, sans-serif",
                     fontSize: "0.75rem",
-                    color: "rgba(245,240,232,0.5)",
+                    color: "rgba(248,245,240,0.5)",
                     margin: 0,
                   }}
                 >
@@ -449,7 +449,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                   style={{
                     fontFamily: "Jost, sans-serif",
                     fontSize: "0.7rem",
-                    color: "rgba(245,240,232,0.45)",
+                    color: "rgba(248,245,240,0.45)",
                     textAlign: "center",
                     margin: 0,
                   }}
@@ -472,7 +472,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                   style={{
                     fontFamily: "Jost, sans-serif",
                     fontSize: "0.78rem",
-                    color: "rgba(245,240,232,0.7)",
+                    color: "rgba(248,245,240,0.7)",
                     letterSpacing: "0.06em",
                   }}
                 >
@@ -502,10 +502,10 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
               fontWeight: 600,
-              color: "#1C1C1C",
+              color: "#222222",
               letterSpacing: "0.02em",
             }}
           >
@@ -534,7 +534,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                 overflow: "hidden",
                 position: "relative",
                 height: "260px",
-                boxShadow: "0 6px 24px rgba(28,28,28,0.12)",
+                boxShadow: "0 6px 24px rgba(34,34,34,0.12)",
               }}
             >
               <img
@@ -561,7 +561,7 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
                   left: 0,
                   right: 0,
                   height: "60px",
-                  background: "linear-gradient(0deg, rgba(45,74,53,0.55) 0%, transparent 100%)",
+                  background: "linear-gradient(0deg, rgba(34,34,34,0.55) 0%, transparent 100%)",
                   pointerEvents: "none",
                 }}
               />
@@ -578,101 +578,116 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
       </Section>
 
       {/* ── FAQ Section ── */}
-      <Section background="white" paddingSize="lg" maxWidth="lg" withDivider>
-        <div className="text-center mb-8">
-          <p
+      <section className="relative w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src="/hotel/exterior/qndabg.png" alt="" aria-hidden="true" className="w-full h-full object-cover" />
+          <div
+            className="absolute inset-0"
             style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.7rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "#C9A96E",
-              fontWeight: 600,
-              marginBottom: "0.75rem",
+              background:
+                "linear-gradient(90deg, rgba(250,248,244,0.96) 0%, rgba(250,248,244,0.88) 45%, rgba(250,248,244,0.55) 100%)",
             }}
-          >
-            Common Questions
-          </p>
-          <h2
-            style={{
-              fontFamily: "Cormorant Garamond, serif",
-              fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
-              fontWeight: 600,
-              color: "#1C1C1C",
-              letterSpacing: "0.02em",
-            }}
-          >
-            Frequently Asked Questions
-          </h2>
+          />
         </div>
-        <div className="flex flex-col gap-3">
-          {faqData.map((item, idx) => (
-            <div
-              key={idx}
+
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-20 md:py-28">
+          <div className="text-center mb-10">
+            <p
               style={{
-                border: "1px solid #e0d8cc",
-                borderRadius: "0.25rem",
-                overflow: "hidden",
-                backgroundColor: "#FDFAF6",
+                fontFamily: "Jost, sans-serif",
+                fontSize: "0.7rem",
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                color: "#C9A96E",
+                fontWeight: 600,
+                marginBottom: "0.75rem",
               }}
             >
-              <button
-                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                aria-expanded={openFaq === idx}
+              Common Questions
+            </p>
+            <h2
+              style={{
+                fontFamily: "var(--font-gilda-display), serif",
+                fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
+                fontWeight: 600,
+                color: "#222222",
+                letterSpacing: "0.02em",
+              }}
+            >
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <div className="flex flex-col gap-3">
+            {faqData.map((item, idx) => (
+              <div
+                key={idx}
                 style={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "1.1rem 1.25rem",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  textAlign: "left",
-                  gap: "1rem",
+                  border: "1px solid #e0d8cc",
+                  borderRadius: "0.5rem",
+                  overflow: "hidden",
+                  backgroundColor: "rgba(253,250,246,0.92)",
+                  backdropFilter: "blur(6px)",
+                  boxShadow: "0 4px 16px rgba(34,34,34,0.08)",
                 }}
               >
-                <span
+                <button
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  aria-expanded={openFaq === idx}
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    fontSize: "1.15rem",
-                    fontWeight: 600,
-                    color: "#1C1C1C",
-                    lineHeight: 1.35,
+                    width: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "1.1rem 1.25rem",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    textAlign: "left",
+                    gap: "1rem",
                   }}
                 >
-                  {item.question}
-                </span>
-                {openFaq === idx ? (
-                  <ChevronUp size={18} color="#C9A96E" style={{ flexShrink: 0 }} />
-                ) : (
-                  <ChevronDown size={18} color="#C9A96E" style={{ flexShrink: 0 }} />
-                )}
-              </button>
-              {openFaq === idx && (
-                <div
-                  style={{
-                    padding: "0 1.25rem 1.1rem",
-                    borderTop: "1px solid #ede9e0",
-                  }}
-                >
-                  <p
+                  <span
                     style={{
-                      fontFamily: "Jost, sans-serif",
-                      fontSize: "0.92rem",
-                      color: "#4a4a4a",
-                      lineHeight: 1.8,
-                      margin: "0.85rem 0 0",
+                      fontFamily: "var(--font-gilda-display), serif",
+                      fontSize: "1.15rem",
+                      fontWeight: 600,
+                      color: "#222222",
+                      lineHeight: 1.35,
                     }}
                   >
-                    {item.answer}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
+                    {item.question}
+                  </span>
+                  {openFaq === idx ? (
+                    <ChevronUp size={18} color="#C9A96E" style={{ flexShrink: 0 }} />
+                  ) : (
+                    <ChevronDown size={18} color="#C9A96E" style={{ flexShrink: 0 }} />
+                  )}
+                </button>
+                {openFaq === idx && (
+                  <div
+                    style={{
+                      padding: "0 1.25rem 1.1rem",
+                      borderTop: "1px solid #ede9e0",
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontFamily: "Jost, sans-serif",
+                        fontSize: "0.92rem",
+                        color: "#4a4a4a",
+                        lineHeight: 1.8,
+                        margin: "0.85rem 0 0",
+                      }}
+                    >
+                      {item.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* ── Related Room Suggestions ── */}
       <Section background="default" paddingSize="lg" maxWidth="xl" withDivider>
@@ -692,10 +707,10 @@ export default function BasicSingleRoomClient({ faqData }: BasicSingleRoomClient
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
               fontWeight: 600,
-              color: "#1C1C1C",
+              color: "#222222",
               letterSpacing: "0.02em",
             }}
           >

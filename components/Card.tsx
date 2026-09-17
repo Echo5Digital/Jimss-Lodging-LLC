@@ -62,21 +62,21 @@ const Card: React.FC<CardProps> = ({
         backgroundColor: "#FFFFFF",
         borderRadius: "0.25rem",
         overflow: "hidden",
-        boxShadow: "0 4px 24px rgba(28,28,28,0.07), 0 1px 4px rgba(28,28,28,0.04)",
+        boxShadow: "0 4px 24px rgba(34,34,34,0.07), 0 1px 4px rgba(34,34,34,0.04)",
         display: "flex",
         flexDirection: "column",
         transition: "box-shadow 0.25s ease, transform 0.25s ease",
         fontFamily: "'Jost', sans-serif",
-        color: "#1C1C1C",
+        color: "#222222",
       }}
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLDivElement).style.boxShadow =
-          "0 12px 40px rgba(28,28,28,0.13), 0 2px 8px rgba(28,28,28,0.06)";
+          "0 12px 40px rgba(34,34,34,0.13), 0 2px 8px rgba(34,34,34,0.06)";
         (e.currentTarget as HTMLDivElement).style.transform = "translateY(-3px)";
       }}
       onMouseLeave={(e) => {
         (e.currentTarget as HTMLDivElement).style.boxShadow =
-          "0 4px 24px rgba(28,28,28,0.07), 0 1px 4px rgba(28,28,28,0.04)";
+          "0 4px 24px rgba(34,34,34,0.07), 0 1px 4px rgba(34,34,34,0.04)";
         (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
       }}
     >
@@ -115,7 +115,7 @@ const Card: React.FC<CardProps> = ({
                 top: "1rem",
                 left: "1rem",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontSize: "0.65rem",
                 fontWeight: 600,
                 letterSpacing: "0.15em",
@@ -157,7 +157,7 @@ const Card: React.FC<CardProps> = ({
               fontSize: "4rem",
               lineHeight: 1,
               color: "#C9A96E",
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-gilda-display), serif",
               marginBottom: "0.5rem",
               marginTop: "-0.5rem",
               opacity: 0.8,
@@ -176,7 +176,7 @@ const Card: React.FC<CardProps> = ({
               justifyContent: "center",
               width: "3rem",
               height: "3rem",
-              backgroundColor: "#F5F0E8",
+              backgroundColor: "#F8F5F0",
               borderRadius: "0.25rem",
               marginBottom: "1.25rem",
             }}
@@ -214,11 +214,11 @@ const Card: React.FC<CardProps> = ({
         {/* Title */}
         <h3
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "var(--font-gilda-display), serif",
             fontSize: isTestimonial ? "1.05rem" : isBlog ? "1.3rem" : "1.4rem",
             fontWeight: isTestimonial ? 400 : 600,
             lineHeight: 1.3,
-            color: "#1C1C1C",
+            color: "#222222",
             margin: 0,
             marginBottom: description ? "0.75rem" : 0,
             fontStyle: isTestimonial ? "italic" : "normal",
@@ -290,7 +290,7 @@ const Card: React.FC<CardProps> = ({
                     margin: 0,
                     fontWeight: 600,
                     fontSize: "0.875rem",
-                    color: "#1C1C1C",
+                    color: "#222222",
                     letterSpacing: "0.03em",
                   }}
                 >
@@ -322,7 +322,7 @@ const Card: React.FC<CardProps> = ({
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 border: "none",
                 borderRadius: "0.25rem",
                 padding: "0.65rem 1.5rem",

@@ -9,16 +9,15 @@ import {
   BedDouble,
   Heart,
   Wifi,
-  Coffee,
   ParkingSquare,
   Wind,
-  Star,
   ChevronDown,
   ChevronUp,
   Moon,
-  Zap,
   Shield,
   Phone,
+  Star,
+  Quote,
 } from "lucide-react";
 import Section from "@/components/Section";
 import Card from "@/components/Card";
@@ -34,13 +33,103 @@ interface HomeClientProps {
 }
 
 const GOLD = "#C9A96E";
-const GREEN = "#2D4A35";
-const INK = "#1C1C1C";
-const CREAM = "#FAF8F4";
+const GREEN = "#222222";
+const INK = "#222222";
+const CREAM = "#F8F5F0";
 const BODY = "#6b6b64";
 const BORDER = "#ECE6D9";
 
 const HERO_VIDEOS = ["/hero-video-1.mp4", "/hero-video-2.mp4", "/hero-video-3.mp4"];
+
+interface ReviewData {
+  quote: string;
+  author: string;
+  role: string;
+  rating: number;
+}
+
+function getInitials(name: string) {
+  const parts = name.trim().split(/\s+/);
+  const first = parts[0]?.[0] ?? "";
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase();
+}
+
+function ReviewCard({ review }: { review: ReviewData }) {
+  return (
+    <div
+      style={{
+        background: "rgba(34,34,34,0.6)",
+        border: "1px solid rgba(201,169,110,0.28)",
+        borderRadius: "0.5rem",
+        padding: "1.75rem",
+        backdropFilter: "blur(8px)",
+        boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
+      }}
+    >
+      <div className="flex items-start justify-between mb-4">
+        <div className="flex items-center gap-3">
+          <div
+            className="flex items-center justify-center rounded-full flex-shrink-0"
+            style={{
+              width: "2.25rem",
+              height: "2.25rem",
+              border: `1px solid ${GOLD}`,
+              color: GOLD,
+              fontFamily: "Jost, sans-serif",
+              fontSize: "0.75rem",
+              fontWeight: 700,
+            }}
+          >
+            {getInitials(review.author)}
+          </div>
+          <div className="flex items-center gap-0.5">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star
+                key={i}
+                size={13}
+                fill={i < review.rating ? GOLD : "none"}
+                color={GOLD}
+              />
+            ))}
+          </div>
+        </div>
+        <Quote size={22} color={GOLD} style={{ opacity: 0.6, flexShrink: 0 }} aria-hidden="true" />
+      </div>
+      <p
+        className="mb-5"
+        style={{
+          fontFamily: "Jost, sans-serif",
+          color: "rgba(248,245,240,0.82)",
+          fontSize: "0.88rem",
+          lineHeight: 1.7,
+        }}
+      >
+        {review.quote}
+      </p>
+      <p
+        style={{
+          fontFamily: "Jost, sans-serif",
+          color: GOLD,
+          fontSize: "0.9rem",
+          fontWeight: 700,
+        }}
+      >
+        {review.author}
+      </p>
+      <p
+        style={{
+          fontFamily: "Jost, sans-serif",
+          color: "rgba(248,245,240,0.5)",
+          fontSize: "0.75rem",
+          marginTop: "0.1rem",
+        }}
+      >
+        {review.role}
+      </p>
+    </div>
+  );
+}
 
 export default function HomeClient({ faqData }: HomeClientProps) {
   const [checkIn, setCheckIn] = useState("");
@@ -61,6 +150,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
       }
     });
   }, [activeVideo]);
+
 
   const handleCheckAvailability = () => {
     const params = new URLSearchParams({
@@ -126,39 +216,84 @@ export default function HomeClient({ faqData }: HomeClientProps) {
   ];
 
   const amenities = [
-    { icon: Wifi, label: "Free Wi-Fi" },
-    { icon: ParkingSquare, label: "Free Parking" },
-    { icon: Coffee, label: "Morning Coffee" },
-    { icon: Wind, label: "A/C & Heat" },
-    { icon: Moon, label: "24-Hr Front Desk" },
-    { icon: Zap, label: "Fast Check-In" },
-    { icon: Shield, label: "Safe & Secure" },
-    { icon: BedDouble, label: "Fresh Linens" },
+    {
+      icon: ParkingSquare,
+      label: "Free Parking",
+      desc: "Ample on-site parking at no extra charge — pull up right outside your room.",
+    },
+    {
+      icon: Wifi,
+      label: "Free Wi-Fi",
+      desc: "Complimentary wireless internet throughout your stay, in every room.",
+    },
+    {
+      icon: BedDouble,
+      label: "Fresh Linens",
+      desc: "Fresh bed sheets and towels for every guest, refreshed with daily housekeeping.",
+    },
+    {
+      icon: Wind,
+      label: "A/C & Heat",
+      desc: "Individual in-room climate control, so your room is exactly as warm or cool as you like.",
+    },
+    {
+      icon: Moon,
+      label: "24-Hour Front Desk",
+      desc: "Our front desk is staffed around the clock for check-in and any questions.",
+    },
+    {
+      icon: Shield,
+      label: "Safe & Secure",
+      desc: "A well-lit, monitored property along I-75 — rest easy from the moment you arrive.",
+    },
   ];
 
   const reviews = [
     {
       quote:
-        "Exactly what we needed after a long drive down I-75. Clean room, friendly staff, and great price. We'll definitely stop here again on our next trip.",
-      author: "Michael T.",
-      role: "Road Trip Traveler",
+        "Great experience — the manager is on top of everything. We were in one of the newly remodeled rooms, everything was clean, and the bed was comfortable for an affordable price…",
+      author: "Billy Poindexter",
+      role: "Guest Review",
       rating: 5,
     },
     {
       quote:
-        "Super convenient location right off the highway. Checked in quick, slept great, and was back on the road by 7am. Can't ask for more at this price.",
-      author: "Sandra R.",
-      role: "Family Vacationer",
+        "I got in late and rang the doorbell — the manager instantly opened the door. The room was completely remodeled and very clean. I will definitely stay again.",
+      author: "Doug Martin",
+      role: "Guest Review",
       rating: 5,
     },
     {
       quote:
-        "Comfortable beds and a really helpful front desk team. This is a hidden gem on the I-75 stretch through Georgia. Solid value for the money.",
-      author: "James K.",
-      role: "Business Traveler",
-      rating: 4,
+        "I found this place through Expedia and I'm so glad I did. The room is so clean, and the gentleman who runs the place is friendly, professional and accommodating…",
+      author: "Liezl Camacho",
+      role: "Guest Review",
+      rating: 5,
+    },
+    {
+      quote:
+        "We were broken down on the highway about two miles south of the hotel and this happened to be the closest place. Alan was such a gentleman, very patient and helpful! I am so pleased with the room — the renovations have been turning out beautifully…",
+      author: "Veronica Michael",
+      role: "Guest Review",
+      rating: 5,
+    },
+    {
+      quote:
+        "It was very nice, I actually enjoyed the hospitality especially for a last minute stay — they really helped me.",
+      author: "Jeffery Street",
+      role: "Guest Review",
+      rating: 5,
+    },
+    {
+      quote:
+        "The man that runs the motel was awesome! The room was very nice and comfy and clean.",
+      author: "Beverly",
+      role: "Guest Review",
+      rating: 5,
     },
   ];
+
+  const featuredReviews = reviews.slice(0, 3);
 
   const cities = [
     { name: "Atlanta", direction: "North", miles: "~115 mi", note: "Via I-75 N" },
@@ -176,7 +311,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
   };
 
   const headingStyle: React.CSSProperties = {
-    fontFamily: "Cormorant Garamond, serif",
+    fontFamily: "var(--font-gilda-display), serif",
     color: GREEN,
     fontWeight: 600,
   };
@@ -209,7 +344,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(28,28,28,0.55) 0%, rgba(28,28,28,0.35) 40%, rgba(28,28,28,0.75) 100%)",
+                "linear-gradient(180deg, rgba(34,34,34,0.55) 0%, rgba(34,34,34,0.35) 40%, rgba(34,34,34,0.75) 100%)",
             }}
           />
         </div>
@@ -225,9 +360,9 @@ export default function HomeClient({ faqData }: HomeClientProps) {
             style={{
               writingMode: "vertical-rl",
               transform: "rotate(180deg)",
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               textDecoration: "none",
-              fontFamily: "var(--font-barlow-condensed), sans-serif",
+              fontFamily: "var(--font-gilda-display), serif",
             }}
           >
             <span
@@ -247,8 +382,8 @@ export default function HomeClient({ faqData }: HomeClientProps) {
             style={{
               width: "3rem",
               height: "3rem",
-              border: "1px solid rgba(245,240,232,0.5)",
-              color: "#F5F0E8",
+              border: "1px solid rgba(248,245,240,0.5)",
+              color: "#F8F5F0",
             }}
           >
             <Phone size={16} />
@@ -256,11 +391,11 @@ export default function HomeClient({ faqData }: HomeClientProps) {
         </div>
 
         {/* Centered content */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pt-28">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pt-28 pointer-events-none">
           <p
             className="uppercase mb-5"
             style={{
-              fontFamily: "var(--font-barlow-condensed), sans-serif",
+              fontFamily: "var(--font-gilda-display), serif",
               color: GOLD,
               letterSpacing: "0.3em",
               fontSize: "0.85rem",
@@ -273,7 +408,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
             className="leading-tight mb-8 max-w-4xl uppercase"
             style={{
               fontFamily: "var(--font-gilda-display), serif",
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               fontSize: "clamp(2.4rem, 6vw, 3.8rem)",
               letterSpacing: "0.04em",
               fontWeight: 400,
@@ -285,12 +420,12 @@ export default function HomeClient({ faqData }: HomeClientProps) {
           </h1>
           <Link
             href="/rooms-and-rates"
-            className="inline-block uppercase transition-all duration-200"
+            className="inline-block uppercase transition-all duration-200 pointer-events-auto"
             style={{
-              border: "1px solid rgba(245,240,232,0.6)",
-              color: "#F5F0E8",
+              border: "1px solid rgba(248,245,240,0.6)",
+              color: "#F8F5F0",
               padding: "1rem 2.5rem",
-              fontFamily: "var(--font-barlow-condensed), sans-serif",
+              fontFamily: "var(--font-gilda-display), serif",
               letterSpacing: "0.28em",
               fontSize: "0.8rem",
               fontWeight: 500,
@@ -385,20 +520,66 @@ export default function HomeClient({ faqData }: HomeClientProps) {
       </section>
 
       {/* ── WHY STOP HERE ── */}
-      <Section background="custom" customBackground={CREAM} paddingSize="lg" maxWidth="xl" id="why-stop-here">
-        <div className="text-center mb-12">
-          <p className="uppercase tracking-widest text-xs font-semibold mb-3" style={eyebrowStyle}>
-            Why Travelers Choose Us
+      <Section background="white" paddingSize="lg" maxWidth="xl" id="why-stop-here">
+        <div className="mb-10">
+          <p
+            className="uppercase tracking-widest text-xs font-semibold mb-3"
+            style={{ ...eyebrowStyle, letterSpacing: "0.25em" }}
+          >
+            Our Services
           </p>
-          <h2 style={{ ...headingStyle, fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+          <h2 style={{ ...headingStyle, fontSize: "clamp(2rem, 4vw, 2.75rem)" }}>
             Why Stop at Scottish Inns?
           </h2>
-          <div className="mx-auto mt-4" style={{ height: "2px", width: "60px", background: GOLD, borderRadius: "1px" }} />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {trustItems.map((item) => (
-            <Card key={item.title} variant="service" icon={item.icon} title={item.title} description={item.desc} />
+          {trustItems.map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="relative overflow-hidden"
+              style={{
+                background: "#fff",
+                border: `1px solid ${BORDER}`,
+                borderRadius: "0.15rem",
+                padding: "2.25rem 1.75rem",
+              }}
+            >
+              {/* faint watermark icon */}
+              <Icon
+                size={110}
+                color={GOLD}
+                strokeWidth={1}
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  right: "-1.25rem",
+                  bottom: "-1.25rem",
+                  opacity: 0.06,
+                  pointerEvents: "none",
+                }}
+              />
+              <div className="relative">
+                <Icon size={26} color={GOLD} strokeWidth={1.25} className="mb-6" />
+                <h3
+                  style={{
+                    fontFamily: "Cormorant Garamond, serif",
+                    color: INK,
+                    fontSize: "1.4rem",
+                    fontWeight: 600,
+                    marginBottom: "0.65rem",
+                  }}
+                >
+                  {title}
+                </h3>
+                <p
+                  className="text-sm"
+                  style={{ color: BODY, fontFamily: "Jost, sans-serif", lineHeight: 1.7 }}
+                >
+                  {desc}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
       </Section>
@@ -432,7 +613,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
               <div
                 className="absolute inset-0"
                 style={{
-                  background: "linear-gradient(0deg, rgba(28,28,28,0.75) 0%, rgba(28,28,28,0.05) 55%, rgba(28,28,28,0) 100%)",
+                  background: "linear-gradient(0deg, rgba(34,34,34,0.75) 0%, rgba(34,34,34,0.05) 55%, rgba(34,34,34,0) 100%)",
                 }}
               />
 
@@ -441,8 +622,8 @@ export default function HomeClient({ faqData }: HomeClientProps) {
                 href="/book-now"
                 className="absolute top-0 right-6 flex items-center justify-center uppercase transition-colors duration-200"
                 style={{
-                  background: "rgba(28,28,28,0.55)",
-                  color: "#F5F0E8",
+                  background: "rgba(34,34,34,0.55)",
+                  color: "#F8F5F0",
                   writingMode: "vertical-rl",
                   padding: "1rem 0.65rem",
                   fontFamily: "Jost, sans-serif",
@@ -463,11 +644,11 @@ export default function HomeClient({ faqData }: HomeClientProps) {
                   Check Availability for Rate
                 </p>
                 <div className="flex items-end justify-between gap-4">
-                  <h3 style={{ ...headingStyle, color: "#F5F0E8", fontSize: "1.7rem" }}>{room.name}</h3>
+                  <h3 style={{ ...headingStyle, color: "#F8F5F0", fontSize: "1.7rem" }}>{room.name}</h3>
                   <Link
                     href={room.href}
                     className="flex items-center gap-1.5 uppercase whitespace-nowrap pb-1"
-                    style={{ color: "#F5F0E8", fontFamily: "Jost, sans-serif", fontSize: "0.7rem", letterSpacing: "0.15em", fontWeight: 600 }}
+                    style={{ color: "#F8F5F0", fontFamily: "Jost, sans-serif", fontSize: "0.7rem", letterSpacing: "0.15em", fontWeight: 600 }}
                   >
                     Details <span aria-hidden="true">→</span>
                   </Link>
@@ -494,7 +675,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
               />
               <div
                 className="absolute inset-0"
-                style={{ background: "linear-gradient(180deg, rgba(28,28,28,0.15) 0%, rgba(28,28,28,0.45) 100%)" }}
+                style={{ background: "linear-gradient(180deg, rgba(34,34,34,0.15) 0%, rgba(34,34,34,0.45) 100%)" }}
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-0">
                 <div
@@ -597,34 +778,60 @@ export default function HomeClient({ faqData }: HomeClientProps) {
 
       {/* ── AMENITIES STRIP ── */}
       <section style={{ background: "#fff" }} aria-label="Amenities Highlight">
-        <div className="max-w-6xl mx-auto px-6 py-16">
-          <div className="text-center mb-10">
+        <div className="max-w-6xl mx-auto px-6 py-16 md:py-20">
+          <div className="mb-12">
             <p className="uppercase tracking-widest text-xs font-semibold mb-2" style={eyebrowStyle}>
               On-Site Conveniences
             </p>
-            <h2 style={{ ...headingStyle, fontSize: "clamp(1.8rem, 3.5vw, 2.4rem)" }}>
+            <h2 style={{ ...headingStyle, fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)" }}>
               Everything a Traveler Needs
             </h2>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-5">
-            {amenities.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex flex-col items-center gap-2 text-center">
-                <div
-                  className="w-14 h-14 flex items-center justify-center"
-                  style={{ background: CREAM, borderRadius: "0.4rem", border: `1px solid ${BORDER}` }}
-                >
-                  <Icon size={22} color={GOLD} strokeWidth={1.5} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px" style={{ backgroundColor: BORDER }}>
+            {amenities.map(({ icon: Icon, label, desc }) => (
+              <div
+                key={label}
+                className="relative overflow-hidden p-8"
+                style={{ background: "#fff" }}
+              >
+                {/* faint watermark icon */}
+                <Icon
+                  size={128}
+                  color={GOLD}
+                  strokeWidth={1}
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    right: "-1.25rem",
+                    bottom: "-1.25rem",
+                    opacity: 0.06,
+                    pointerEvents: "none",
+                  }}
+                />
+                <div className="relative">
+                  <Icon size={26} color={GOLD} strokeWidth={1.5} className="mb-5" />
+                  <h3
+                    style={{
+                      fontFamily: "var(--font-gilda-display), serif",
+                      color: GREEN,
+                      fontSize: "1.3rem",
+                      fontWeight: 600,
+                      marginBottom: "0.6rem",
+                    }}
+                  >
+                    {label}
+                  </h3>
+                  <p
+                    className="text-sm"
+                    style={{ color: BODY, fontFamily: "Jost, sans-serif", lineHeight: 1.65 }}
+                  >
+                    {desc}
+                  </p>
                 </div>
-                <span
-                  className="text-xs font-semibold uppercase tracking-wider"
-                  style={{ color: GREEN, fontFamily: "Jost, sans-serif" }}
-                >
-                  {label}
-                </span>
               </div>
             ))}
           </div>
-          <div className="text-center mt-10">
+          <div className="text-center mt-12">
             <Link
               href="/amenities"
               className="inline-block uppercase tracking-widest text-xs font-bold px-8 py-3.5 transition-all duration-200"
@@ -637,46 +844,147 @@ export default function HomeClient({ faqData }: HomeClientProps) {
       </section>
 
       {/* ── GUEST REVIEWS ── */}
-      <Section background="custom" customBackground={CREAM} paddingSize="lg" maxWidth="xl" id="reviews">
-        <div className="text-center mb-12">
-          <p className="uppercase tracking-widest text-xs font-semibold mb-3" style={eyebrowStyle}>
-            Guest Reviews
-          </p>
-          <h2 style={{ ...headingStyle, fontSize: "clamp(2rem, 4vw, 3rem)" }}>What Travelers Are Saying</h2>
-          <div className="mx-auto mt-4 mb-3" style={{ height: "2px", width: "60px", background: GOLD, borderRadius: "1px" }} />
-          <div className="flex items-center justify-center gap-2 mt-4">
-            {[1, 2, 3, 4, 5].map((s) => (
-              <Star key={s} size={20} fill={GOLD} color={GOLD} />
-            ))}
-            <span className="ml-2 text-sm font-semibold" style={{ color: GREEN, fontFamily: "Jost, sans-serif" }}>
-              4.7 / 5.0 Average Rating
+      <section
+        className={`${gildaDisplay.variable} relative overflow-hidden`}
+        aria-label="Guest Reviews"
+        style={{ minHeight: "100vh" }}
+        id="reviews"
+      >
+        {/* Background photo */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/hotel/exterior/reviewbg.png"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(20,20,20,0.88) 0%, rgba(20,20,20,0.72) 45%, rgba(20,20,20,0.45) 100%)",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 md:py-28">
+          {/* Eyebrow + heading */}
+          {/* <div className="flex items-center gap-4 mb-6">
+            <span
+              className="uppercase"
+              style={{
+                fontFamily: "Jost, sans-serif",
+                color: GOLD,
+                letterSpacing: "0.25em",
+                fontSize: "0.75rem",
+                fontWeight: 600,
+              }}
+            >
+              Real Guests. Real Experiences.
             </span>
+          </div> */}
+          <h2
+            className="mb-6 max-w-2xl"
+            style={{
+              fontFamily: "var(--font-gilda-display), serif",
+              fontStyle: "italic",
+              color: "#F8F5F0",
+              fontSize: "clamp(2.4rem, 5.5vw, 3.75rem)",
+              lineHeight: 1.1,
+              fontWeight: 400,
+            }}
+          >
+            What Travelers
+            <br />
+            <span style={{ color: GOLD }}>Are Saying</span>
+          </h2>
+          <p
+            className="max-w-xl mb-12"
+            style={{
+              fontFamily: "Jost, sans-serif",
+              color: "rgba(248,245,240,0.8)",
+              fontSize: "0.95rem",
+              lineHeight: 1.75,
+            }}
+          >
+            Our guests love the clean rooms, friendly staff, and convenient
+            location. Here&apos;s what a few of them had to say about their
+            stay at Scottish Inns Unadilla.
+          </p>
+
+          {/* Review cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            {featuredReviews.map((review) => (
+              <ReviewCard key={review.author} review={review} />
+            ))}
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map((review) => (
-            <Card
-              key={review.author}
-              variant="testimonial"
-              title={review.quote}
-              author={review.author}
-              authorRole={review.role}
-              rating={review.rating}
+          {/* Stats strip */}
+          <div className="flex flex-wrap items-center gap-8 md:gap-10 mb-12">
+            <div className="flex items-center gap-3">
+              <BedDouble size={28} color={GOLD} strokeWidth={1.5} />
+            </div>
+            <div
+              className="hidden sm:block"
+              style={{ width: "1px", height: "36px", background: "rgba(248,245,240,0.25)" }}
             />
-          ))}
-        </div>
+            <div>
+              <p style={{ fontFamily: "var(--font-gilda-display), serif", color: "#F8F5F0", fontSize: "1.9rem", fontWeight: 700, lineHeight: 1 }}>
+                5.0 <span style={{ fontFamily: "Jost, sans-serif", color: "rgba(248,245,240,0.5)", fontSize: "1rem", fontWeight: 400 }}>/ 5.0</span>
+              </p>
+              <p
+                className="uppercase"
+                style={{ fontFamily: "Jost, sans-serif", color: "rgba(248,245,240,0.6)", fontSize: "0.72rem", letterSpacing: "0.1em", marginTop: "0.3rem" }}
+              >
+                Average Rating
+              </p>
+            </div>
+            <div
+              className="hidden sm:block"
+              style={{ width: "1px", height: "36px", background: "rgba(248,245,240,0.25)" }}
+            />
+            <a
+              href="https://maps.app.goo.gl/tLHhrdd3L2PFbFKP7"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 no-underline"
+              aria-label="Read our reviews on Google (opens in a new tab)"
+            >
+              <div
+                className="flex items-center justify-center rounded-full flex-shrink-0"
+                style={{ width: "2rem", height: "2rem", background: GOLD, color: INK, fontFamily: "Jost, sans-serif", fontWeight: 700, fontSize: "1.1rem" }}
+              >
+                G
+              </div>
+              <div>
+                <p style={{ fontFamily: "var(--font-gilda-display), serif", color: "#F8F5F0", fontSize: "1.9rem", fontWeight: 700, lineHeight: 1 }}>
+                  100<span style={{ color: GOLD }}>+</span>
+                </p>
+                <p
+                  className="uppercase"
+                  style={{ fontFamily: "Jost, sans-serif", color: "rgba(248,245,240,0.6)", fontSize: "0.72rem", letterSpacing: "0.1em", marginTop: "0.3rem" }}
+                >
+                  Google Reviews
+                </p>
+              </div>
+            </a>
+          </div>
 
-        <div className="text-center mt-10">
           <Link
             href="/reviews"
-            className="inline-block uppercase tracking-widest text-xs font-bold px-8 py-3.5 transition-all duration-200"
-            style={{ backgroundColor: GREEN, color: "#fff", borderRadius: "0.25rem", fontFamily: "Jost, sans-serif", letterSpacing: "0.2em" }}
+            className="inline-flex items-center gap-2 uppercase tracking-widest text-xs font-bold px-8 py-3.5 transition-all duration-200"
+            style={{
+              backgroundColor: GOLD,
+              color: INK,
+              borderRadius: "0.25rem",
+              fontFamily: "Jost, sans-serif",
+              letterSpacing: "0.2em",
+            }}
           >
-            Read All Reviews
+            Read All Reviews <span aria-hidden="true">→</span>
           </Link>
         </div>
-      </Section>
+      </section>
 
       {/* ── NEARBY CITIES JOURNEY TIMELINE ── */}
       <Section background="white" paddingSize="lg" maxWidth="lg" id="nearby-cities" centered>
@@ -717,7 +1025,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
                   >
                     <p
                       className="font-semibold text-base"
-                      style={{ fontFamily: "Cormorant Garamond, serif", color: isHere ? GOLD : GREEN, fontSize: "1.15rem" }}
+                      style={{ fontFamily: "var(--font-gilda-display), serif", color: isHere ? GOLD : GREEN, fontSize: "1.15rem" }}
                     >
                       {city.name}
                       {isHere && (
@@ -781,7 +1089,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
         />
         <div
           className="absolute inset-0"
-          style={{ background: "linear-gradient(135deg, rgba(45,74,53,0.92) 0%, rgba(28,28,28,0.88) 100%)" }}
+          style={{ background: "linear-gradient(135deg, rgba(34,34,34,0.92) 0%, rgba(34,34,34,0.88) 100%)" }}
         />
         <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 text-center">
           <p className="uppercase tracking-widest text-xs font-semibold mb-4" style={{ color: GOLD, fontFamily: "Jost, sans-serif" }}>
@@ -789,13 +1097,13 @@ export default function HomeClient({ faqData }: HomeClientProps) {
           </p>
           <h2
             className="mb-5"
-            style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "clamp(2.2rem, 5vw, 3.5rem)", color: "#F5F0E8", fontWeight: 600 }}
+            style={{ fontFamily: "var(--font-gilda-display), serif", fontSize: "clamp(2.2rem, 5vw, 3.5rem)", color: "#F8F5F0", fontWeight: 600 }}
           >
             Ready to Rest?
             <br />
             <span style={{ color: GOLD }}>Book Your Stay at Scottish Inns</span>
           </h2>
-          <p className="text-sm leading-relaxed mb-10 max-w-xl mx-auto" style={{ color: "rgba(245,240,232,0.78)", fontFamily: "Jost, sans-serif" }}>
+          <p className="text-sm leading-relaxed mb-10 max-w-xl mx-auto" style={{ color: "rgba(248,245,240,0.78)", fontFamily: "Jost, sans-serif" }}>
             Don&apos;t let another exit pass you by. Affordable rooms, I-75 convenience, and Southern
             hospitality are waiting for you in Unadilla, Georgia. Your most comfortable stop on
             I-75 is just a click away.
@@ -811,7 +1119,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
             <Link
               href="/rooms-and-rates"
               className="inline-block uppercase tracking-widest text-xs font-semibold px-10 py-4 transition-all duration-200"
-              style={{ border: "1px solid rgba(245,240,232,0.4)", color: "#F5F0E8", borderRadius: "0.25rem", fontFamily: "Jost, sans-serif", letterSpacing: "0.22em" }}
+              style={{ border: "1px solid rgba(248,245,240,0.4)", color: "#F8F5F0", borderRadius: "0.25rem", fontFamily: "Jost, sans-serif", letterSpacing: "0.22em" }}
             >
               View Rates
             </Link>
@@ -822,7 +1130,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
       {/* ── LOCAL RELEVANCE ── */}
       <section style={{ background: "#fff", borderTop: `1px solid ${BORDER}` }} aria-label="Serving the I-75 corridor in Unadilla, Georgia">
         <div className="max-w-4xl mx-auto px-6 py-10 text-center">
-          <h2 className="mb-3" style={{ fontFamily: "Cormorant Garamond, serif", fontSize: "1.6rem", color: GREEN, fontWeight: 600 }}>
+          <h2 className="mb-3" style={{ fontFamily: "var(--font-gilda-display), serif", fontSize: "1.6rem", color: GREEN, fontWeight: 600 }}>
             Serving the I-75 Corridor in Unadilla, Georgia
           </h2>
           <p className="text-sm leading-relaxed" style={{ color: BODY, fontFamily: "Jost, sans-serif" }}>
@@ -835,44 +1143,73 @@ export default function HomeClient({ faqData }: HomeClientProps) {
       </section>
 
       {/* ── FAQ ── */}
-      <Section background="custom" customBackground={CREAM} paddingSize="md" maxWidth="lg" id="faq">
-        <div className="text-center mb-10">
-          <p className="uppercase tracking-widest text-xs font-semibold mb-3" style={eyebrowStyle}>
-            Common Questions
-          </p>
-          <h2 style={{ ...headingStyle, fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)" }}>Frequently Asked Questions</h2>
-          <div className="mx-auto mt-4" style={{ height: "2px", width: "60px", background: GOLD, borderRadius: "1px" }} />
+      <section id="faq" className="relative w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/hotel/exterior/qndabg.png"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(250,248,244,0.96) 0%, rgba(250,248,244,0.88) 45%, rgba(250,248,244,0.55) 100%)",
+            }}
+          />
         </div>
 
-        <div className="flex flex-col gap-3">
-          {faqData.map((item, idx) => (
-            <div key={idx} style={{ border: `1px solid ${BORDER}`, borderRadius: "0.25rem", overflow: "hidden", background: "#fff" }}>
-              <button
-                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full flex items-center justify-between px-6 py-5 text-left transition-colors duration-200"
-                style={{ background: openFaq === idx ? "rgba(201,169,110,0.06)" : "#fff", cursor: "pointer", border: "none" }}
-                aria-expanded={openFaq === idx}
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-20 md:py-28">
+          <div className="text-center mb-10">
+            <p className="uppercase tracking-widest text-xs font-semibold mb-3" style={eyebrowStyle}>
+              Common Questions
+            </p>
+            <h2 style={{ ...headingStyle, fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)" }}>
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {faqData.map((item, idx) => (
+              <div
+                key={idx}
+                style={{
+                  border: `1px solid ${BORDER}`,
+                  borderRadius: "0.5rem",
+                  overflow: "hidden",
+                  background: "rgba(255,255,255,0.9)",
+                  backdropFilter: "blur(6px)",
+                  boxShadow: "0 4px 16px rgba(34,34,34,0.08)",
+                }}
               >
-                <span className="font-semibold text-sm" style={{ color: GREEN, fontFamily: "Jost, sans-serif" }}>
-                  {item.question}
-                </span>
-                {openFaq === idx ? (
-                  <ChevronUp size={18} color={GOLD} className="flex-shrink-0 ml-4" />
-                ) : (
-                  <ChevronDown size={18} color={GOLD} className="flex-shrink-0 ml-4" />
+                <button
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  className="w-full flex items-center justify-between px-6 py-5 text-left transition-colors duration-200"
+                  style={{ background: openFaq === idx ? "rgba(201,169,110,0.1)" : "transparent", cursor: "pointer", border: "none" }}
+                  aria-expanded={openFaq === idx}
+                >
+                  <span className="font-semibold text-sm" style={{ color: GREEN, fontFamily: "Jost, sans-serif" }}>
+                    {item.question}
+                  </span>
+                  {openFaq === idx ? (
+                    <ChevronUp size={18} color={GOLD} className="flex-shrink-0 ml-4" />
+                  ) : (
+                    <ChevronDown size={18} color={GOLD} className="flex-shrink-0 ml-4" />
+                  )}
+                </button>
+                {openFaq === idx && (
+                  <div className="px-6 pb-5" style={{ background: "rgba(201,169,110,0.06)", borderTop: `1px solid ${BORDER}` }}>
+                    <p className="text-sm leading-relaxed pt-4" style={{ color: BODY, fontFamily: "Jost, sans-serif" }}>
+                      {item.answer}
+                    </p>
+                  </div>
                 )}
-              </button>
-              {openFaq === idx && (
-                <div className="px-6 pb-5" style={{ background: "rgba(201,169,110,0.04)", borderTop: `1px solid ${BORDER}` }}>
-                  <p className="text-sm leading-relaxed pt-4" style={{ color: BODY, fontFamily: "Jost, sans-serif" }}>
-                    {item.answer}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
+              </div>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

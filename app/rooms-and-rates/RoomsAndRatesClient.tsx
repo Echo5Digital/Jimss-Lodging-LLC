@@ -142,7 +142,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
       {/* ── Page Hero ─────────────────────────────────────────────── */}
       <section
         className="relative overflow-hidden"
-        style={{ backgroundColor: "#2D4A35" }}
+        style={{ backgroundColor: "#222222" }}
         aria-labelledby="rooms-hero-heading"
       >
         <img
@@ -155,7 +155,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(45,74,53,0.5) 0%, rgba(45,74,53,0.92) 100%)",
+              "linear-gradient(180deg, rgba(34,34,34,0.5) 0%, rgba(34,34,34,0.92) 100%)",
           }}
           aria-hidden="true"
         />
@@ -169,7 +169,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
           <h1
             id="rooms-hero-heading"
             className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight mb-6"
-            style={{ fontFamily: "Cormorant Garamond, serif", color: "#F5F0E8" }}
+            style={{ fontFamily: "var(--font-gilda-display), serif", color: "#F8F5F0" }}
           >
             Rooms &amp; Rates
           </h1>
@@ -181,7 +181,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
           <p
             className="text-sm md:text-base leading-relaxed max-w-2xl mx-auto"
             style={{
-              color: "rgba(245,240,232,0.82)",
+              color: "rgba(248,245,240,0.82)",
               fontFamily: "Jost, sans-serif",
             }}
           >
@@ -193,7 +193,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               className="inline-block px-10 py-4 text-xs uppercase tracking-widest font-bold rounded-[0.25rem] transition-all duration-200"
               style={{
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 boxShadow: "0 4px 16px rgba(201,169,110,0.4)",
               }}
@@ -247,8 +247,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
           <h2
             className="text-3xl md:text-4xl font-semibold mb-4"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
             }}
           >
             Four Room Types, Built for Every Traveler
@@ -268,7 +268,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               className={`flex flex-col ${idx % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"} gap-0 rounded-[0.25rem] overflow-hidden`}
               style={{
                 boxShadow:
-                  "0 8px 40px rgba(28,28,28,0.10), 0 2px 8px rgba(28,28,28,0.06)",
+                  "0 8px 40px rgba(34,34,34,0.10), 0 2px 8px rgba(34,34,34,0.06)",
                 backgroundColor: "#fff",
               }}
               aria-label={`${room.type} details`}
@@ -285,7 +285,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
                     className="absolute top-4 left-4 px-3 py-1.5 text-xs font-bold uppercase tracking-widest rounded-[0.25rem]"
                     style={{
                       backgroundColor: "#C9A96E",
-                      color: "#1C1C1C",
+                      color: "#222222",
                       fontFamily: "Jost, sans-serif",
                     }}
                     aria-label="Most Popular room type"
@@ -308,8 +308,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
                   <h3
                     className="text-2xl md:text-3xl font-semibold mb-2"
                     style={{
-                      fontFamily: "Cormorant Garamond, serif",
-                      color: "#1C1C1C",
+                      fontFamily: "var(--font-gilda-display), serif",
+                      color: "#222222",
                     }}
                   >
                     {room.type}
@@ -330,7 +330,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
                     />
                     <span
                       className="text-xs uppercase tracking-wider font-medium"
-                      style={{ color: "#2D4A35", fontFamily: "Jost, sans-serif" }}
+                      style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
                     >
                       {room.occupancy}
                     </span>
@@ -342,7 +342,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
                     />
                     <span
                       className="text-xs uppercase tracking-wider font-medium"
-                      style={{ color: "#2D4A35", fontFamily: "Jost, sans-serif" }}
+                      style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
                     >
                       {room.beds}
                     </span>
@@ -389,8 +389,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
                     <p
                       className="text-xl font-semibold"
                       style={{
-                        fontFamily: "Cormorant Garamond, serif",
-                        color: "#2D4A35",
+                        fontFamily: "var(--font-gilda-display), serif",
+                        color: "#222222",
                       }}
                     >
                       {room.rate}
@@ -408,13 +408,13 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
                       className="inline-block px-6 py-3 text-xs uppercase tracking-widest font-bold rounded-[0.25rem] border transition-all duration-200 text-center"
                       style={{
                         backgroundColor: "transparent",
-                        color: "#2D4A35",
-                        borderColor: "#2D4A35",
+                        color: "#222222",
+                        borderColor: "#222222",
                         fontFamily: "Jost, sans-serif",
                       }}
                       onMouseEnter={(e) => {
                         const el = e.currentTarget as HTMLAnchorElement;
-                        el.style.backgroundColor = "rgba(45,74,53,0.08)";
+                        el.style.backgroundColor = "rgba(34,34,34,0.08)";
                       }}
                       onMouseLeave={(e) => {
                         const el = e.currentTarget as HTMLAnchorElement;
@@ -428,7 +428,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
                       className="inline-block px-6 py-3 text-xs uppercase tracking-widest font-bold rounded-[0.25rem] transition-all duration-200 text-center"
                       style={{
                         backgroundColor: "#C9A96E",
-                        color: "#1C1C1C",
+                        color: "#222222",
                         fontFamily: "Jost, sans-serif",
                         boxShadow: "0 3px 12px rgba(201,169,110,0.35)",
                       }}
@@ -464,8 +464,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
             <h2
               className="text-2xl md:text-3xl font-semibold mb-4 leading-snug"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#1C1C1C",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
               }}
             >
               Straightforward Rates, No Surprises
@@ -493,8 +493,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
             <h3
               className="text-lg font-semibold mb-4"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#1C1C1C",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
               }}
             >
               What's Included in Your Rate
@@ -527,13 +527,13 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
             <div
               className="rounded-[0.25rem] p-5 border-l-4"
               style={{
-                backgroundColor: "#F5F0E8",
+                backgroundColor: "#F8F5F0",
                 borderLeftColor: "#C9A96E",
               }}
             >
               <h4
                 className="text-sm font-semibold mb-2 uppercase tracking-wider"
-                style={{ color: "#2D4A35", fontFamily: "Jost, sans-serif" }}
+                style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
               >
                 Essential Policies
               </h4>
@@ -571,8 +571,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
           <h2
             className="text-3xl md:text-4xl font-semibold mb-3"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
             }}
           >
             Property &amp; Room Amenities
@@ -593,17 +593,17 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               style={{
                 backgroundColor: "#fff",
                 boxShadow:
-                  "0 4px 20px rgba(28,28,28,0.07), 0 1px 4px rgba(28,28,28,0.04)",
+                  "0 4px 20px rgba(34,34,34,0.07), 0 1px 4px rgba(34,34,34,0.04)",
               }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLDivElement).style.boxShadow =
-                  "0 8px 32px rgba(28,28,28,0.12), 0 2px 6px rgba(28,28,28,0.06)";
+                  "0 8px 32px rgba(34,34,34,0.12), 0 2px 6px rgba(34,34,34,0.06)";
                 (e.currentTarget as HTMLDivElement).style.transform =
                   "translateY(-2px)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.boxShadow =
-                  "0 4px 20px rgba(28,28,28,0.07), 0 1px 4px rgba(28,28,28,0.04)";
+                  "0 4px 20px rgba(34,34,34,0.07), 0 1px 4px rgba(34,34,34,0.04)";
                 (e.currentTarget as HTMLDivElement).style.transform =
                   "translateY(0)";
               }}
@@ -617,7 +617,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               </div>
               <p
                 className="text-sm font-semibold mb-1"
-                style={{ color: "#1C1C1C", fontFamily: "Jost, sans-serif" }}
+                style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
               >
                 {label}
               </p>
@@ -633,97 +633,115 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
       </Section>
 
       {/* ── FAQ Section ──────────────────────────────────────────── */}
-      <Section background="white" paddingSize="md" maxWidth="lg" withDivider>
-        <div className="text-center mb-10">
-          <p
-            className="text-xs uppercase tracking-widest mb-3 font-medium"
-            style={{ color: "#C9A96E", fontFamily: "Jost, sans-serif" }}
-          >
-            Common Questions
-          </p>
-          <h2
-            className="text-3xl md:text-4xl font-semibold"
+      <section className="relative w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src="/hotel/exterior/qndabg.png" alt="" aria-hidden="true" className="w-full h-full object-cover" />
+          <div
+            className="absolute inset-0"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
+              background:
+                "linear-gradient(90deg, rgba(248,245,240,0.96) 0%, rgba(248,245,240,0.88) 45%, rgba(248,245,240,0.55) 100%)",
             }}
-          >
-            Rooms &amp; Rates FAQ
-          </h2>
+          />
         </div>
 
-        <div className="space-y-3" role="list">
-          {faqData.map((item, idx) => (
-            <div
-              key={idx}
-              role="listitem"
-              className="rounded-[0.25rem] border overflow-hidden"
-              style={{ borderColor: "#e8e0d0", backgroundColor: "#fff" }}
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-16 md:py-24">
+          <div className="text-center mb-10">
+            <p
+              className="text-xs uppercase tracking-widest mb-3 font-medium"
+              style={{ color: "#C9A96E", fontFamily: "Jost, sans-serif" }}
             >
-              <button
-                onClick={() => toggleFaq(idx)}
-                className="w-full flex items-center justify-between px-6 py-5 text-left transition-colors duration-200"
-                aria-expanded={openFaq === idx}
-                aria-controls={`faq-answer-${idx}`}
-                id={`faq-question-${idx}`}
+              Common Questions
+            </p>
+            <h2
+              className="text-3xl md:text-4xl font-semibold"
+              style={{
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
+              }}
+            >
+              Rooms &amp; Rates FAQ
+            </h2>
+          </div>
+
+          <div className="space-y-3" role="list">
+            {faqData.map((item, idx) => (
+              <div
+                key={idx}
+                role="listitem"
+                className="rounded-lg border overflow-hidden"
                 style={{
-                  backgroundColor:
-                    openFaq === idx ? "rgba(201,169,110,0.06)" : "transparent",
+                  borderColor: "#e8e0d0",
+                  backgroundColor: "rgba(255,255,255,0.92)",
+                  backdropFilter: "blur(6px)",
+                  boxShadow: "0 4px 16px rgba(34,34,34,0.08)",
                 }}
               >
-                <span
-                  className="text-sm font-semibold pr-4 leading-snug"
+                <button
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full flex items-center justify-between px-6 py-5 text-left transition-colors duration-200"
+                  aria-expanded={openFaq === idx}
+                  aria-controls={`faq-answer-${idx}`}
+                  id={`faq-question-${idx}`}
                   style={{
-                    color: "#1C1C1C",
-                    fontFamily: "Jost, sans-serif",
+                    backgroundColor:
+                      openFaq === idx ? "rgba(201,169,110,0.1)" : "transparent",
                   }}
                 >
-                  {item.question}
-                </span>
-                {openFaq === idx ? (
-                  <ChevronUp
-                    size={18}
-                    style={{ color: "#C9A96E", flexShrink: 0 }}
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <ChevronDown
-                    size={18}
-                    style={{ color: "#C9A96E", flexShrink: 0 }}
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
-              {openFaq === idx && (
-                <div
-                  id={`faq-answer-${idx}`}
-                  role="region"
-                  aria-labelledby={`faq-question-${idx}`}
-                  className="px-6 pb-5"
-                >
-                  <div
-                    className="w-full h-px mb-4"
-                    style={{ backgroundColor: "#e8e0d0" }}
-                    aria-hidden="true"
-                  />
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "#5a5a5a", fontFamily: "Jost, sans-serif" }}
+                  <span
+                    className="text-sm font-semibold pr-4 leading-snug"
+                    style={{
+                      color: "#222222",
+                      fontFamily: "Jost, sans-serif",
+                    }}
                   >
-                    {item.answer}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
+                    {item.question}
+                  </span>
+                  {openFaq === idx ? (
+                    <ChevronUp
+                      size={18}
+                      style={{ color: "#C9A96E", flexShrink: 0 }}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <ChevronDown
+                      size={18}
+                      style={{ color: "#C9A96E", flexShrink: 0 }}
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+                {openFaq === idx && (
+                  <div
+                    id={`faq-answer-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-question-${idx}`}
+                    className="px-6 pb-5"
+                  >
+                    <div
+                      className="w-full h-px mb-4"
+                      style={{ backgroundColor: "#e8e0d0" }}
+                      aria-hidden="true"
+                    />
+                    <p
+                      className="text-sm leading-relaxed"
+                      style={{ color: "#5a5a5a", fontFamily: "Jost, sans-serif" }}
+                    >
+                      {item.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* ── Booking CTA Banner ────────────────────────────────────── */}
       <section
         className="relative overflow-hidden"
         aria-labelledby="cta-heading"
-        style={{ backgroundColor: "#2D4A35" }}
+        style={{ backgroundColor: "#222222" }}
       >
         <img
           src="https://images.pexels.com/photos/2815175/pexels-photo-2815175.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
@@ -735,18 +753,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(135deg, rgba(45,74,53,0.88) 0%, rgba(28,28,28,0.7) 100%)",
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Decorative top line */}
-        <div
-          className="absolute top-0 left-0 right-0 h-1"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)",
-            opacity: 0.7,
+              "linear-gradient(135deg, rgba(34,34,34,0.88) 0%, rgba(34,34,34,0.7) 100%)",
           }}
           aria-hidden="true"
         />
@@ -762,8 +769,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
             id="cta-heading"
             className="text-3xl md:text-5xl font-semibold mb-5 leading-tight"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
             }}
           >
             Check Availability &amp; Book Your Room
@@ -776,7 +783,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
           <p
             className="text-sm md:text-base leading-relaxed max-w-xl mx-auto mb-10"
             style={{
-              color: "rgba(245,240,232,0.78)",
+              color: "rgba(248,245,240,0.78)",
               fontFamily: "Jost, sans-serif",
             }}
           >
@@ -788,7 +795,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               className="inline-block px-12 py-4 text-xs uppercase tracking-widest font-bold rounded-[0.25rem] transition-all duration-200"
               style={{
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 boxShadow: "0 6px 20px rgba(201,169,110,0.45)",
               }}
@@ -810,8 +817,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               className="inline-block px-12 py-4 text-xs uppercase tracking-widest font-bold rounded-[0.25rem] border transition-all duration-200"
               style={{
                 backgroundColor: "transparent",
-                color: "#F5F0E8",
-                borderColor: "rgba(245,240,232,0.5)",
+                color: "#F8F5F0",
+                borderColor: "rgba(248,245,240,0.5)",
                 fontFamily: "Jost, sans-serif",
               }}
               onMouseEnter={(e) => {
@@ -821,8 +828,8 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
               }}
               onMouseLeave={(e) => {
                 const el = e.currentTarget as HTMLAnchorElement;
-                el.style.borderColor = "rgba(245,240,232,0.5)";
-                el.style.color = "#F5F0E8";
+                el.style.borderColor = "rgba(248,245,240,0.5)";
+                el.style.color = "#F8F5F0";
               }}
             >
               Contact Us
@@ -830,16 +837,6 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
           </div>
         </div>
 
-        {/* Decorative bottom line */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)",
-            opacity: 0.7,
-          }}
-          aria-hidden="true"
-        />
       </section>
     </>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ReviewsClient from "./ReviewsClient";
@@ -13,6 +14,33 @@ export const metadata: Metadata = {
     canonical: "/reviews",
   },
 };
+
+const realReviews = [
+  {
+    author: "Veronica Michael",
+    text: "We were broken down on the highway about two miles south of the hotel... Alan was such a gentleman, very patient (especially with my 3 rugrats!), very hospitable, and helpful! I am so pleased with the room — the renovations have been turning out beautifully. The beds are so comfortable, the room very clean and tidy, AMAZING AC!!! 10 out of 10 ABSOLUTELY staying here again!",
+  },
+  {
+    author: "Liezl Camacho",
+    text: "I found this place through Expedia and I'm so glad I did. The room is so clean. The gentleman who runs the place is friendly, professional and accommodating. The room I reserved wasn't available, however I was given a free upgrade and I am very grateful. Definitely worth the stay!",
+  },
+  {
+    author: "Billy Poindexter",
+    text: "Booked a room for the Angel City Bike Rally. Great experience — the manager Allen is on top of everything. We were in one of the newly remodeled rooms, everything was clean, and the bed was comfortable for an affordable price.",
+  },
+  {
+    author: "Doug Martin",
+    text: "I got in late and rang the doorbell and the Manager instantly opened the door. The room was completely remodeled and very clean. I'm glad and enjoyed the stay. I will definitely stay again.",
+  },
+  {
+    author: "Jeffery Street",
+    text: "It was very nice, I actually enjoyed the hospitality especially for a last minute stay — they really helped me.",
+  },
+  {
+    author: "Beverly",
+    text: "The man that runs the motel was awesome and very cool with awesome tattoos! The room was very nice and comfy and clean.",
+  },
+];
 
 const lodgingBusinessSchema = {
   "@context": "https://schema.org",
@@ -31,6 +59,24 @@ const lodgingBusinessSchema = {
     addressCountry: "US",
   },
   areaServed: "I-75 corridor, Unadilla, Georgia",
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: String(realReviews.length),
+  },
+  review: realReviews.map((r) => ({
+    "@type": "Review",
+    author: {
+      "@type": "Person",
+      name: r.author,
+    },
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: "5",
+      bestRating: "5",
+    },
+    reviewBody: r.text,
+  })),
 };
 
 export default function ReviewsPage() {
@@ -54,7 +100,7 @@ export default function ReviewsPage() {
         role="note"
         aria-label="Quick Answer"
         style={{
-          backgroundColor: "#2D4A35",
+          backgroundColor: "#222222",
           borderLeft: "4px solid #C9A96E",
           fontFamily: "Jost, sans-serif",
         }}
@@ -67,7 +113,7 @@ export default function ReviewsPage() {
           >
             Quick Answer
           </p>
-          <p className="text-sm leading-relaxed" style={{ color: "#F5F0E8" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#F8F5F0" }}>
             Scottish Inns — Jimss Lodging LLC in Unadilla, Georgia welcomes
             guest reviews that reflect traveler experiences along the I-75
             corridor. The reviews page highlights feedback on comfort, value,
@@ -91,8 +137,8 @@ export default function ReviewsPage() {
           <h2
             className="text-2xl md:text-3xl font-semibold mb-4"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               letterSpacing: "0.03em",
             }}
           >
@@ -100,7 +146,7 @@ export default function ReviewsPage() {
           </h2>
           <p
             className="text-sm leading-relaxed max-w-2xl mx-auto"
-            style={{ color: "rgba(245,240,232,0.8)", fontFamily: "Jost, sans-serif" }}
+            style={{ color: "rgba(248,245,240,0.8)", fontFamily: "Jost, sans-serif" }}
           >
             Travelers passing through Unadilla, Georgia on I-75 often rely on
             peer reviews when choosing a quick overnight stop. The Scottish Inns
@@ -117,6 +163,7 @@ export default function ReviewsPage() {
         </div>
       </Section>
 
+      <VisitUs />
       <Footer />
     </>
   );

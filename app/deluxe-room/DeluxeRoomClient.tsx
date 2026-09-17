@@ -82,7 +82,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(to right, rgba(28,28,28,0.78) 0%, rgba(28,28,28,0.45) 60%, rgba(28,28,28,0.2) 100%)",
+                "linear-gradient(to right, rgba(34,34,34,0.78) 0%, rgba(34,34,34,0.45) 60%, rgba(34,34,34,0.2) 100%)",
             }}
           />
           <div
@@ -113,8 +113,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             </p>
             <h1
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#F5F0E8",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#F8F5F0",
                 fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
                 fontWeight: 600,
                 lineHeight: 1.15,
@@ -127,7 +127,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             </h1>
             <p
               style={{
-                color: "rgba(245,240,232,0.85)",
+                color: "rgba(248,245,240,0.85)",
                 fontSize: "clamp(0.95rem, 1.5vw, 1.1rem)",
                 lineHeight: 1.75,
                 maxWidth: "480px",
@@ -145,7 +145,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                 style={{
                   display: "inline-block",
                   backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontSize: "0.7rem",
                   fontWeight: 700,
                   letterSpacing: "0.2em",
@@ -165,7 +165,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                 style={{
                   display: "inline-block",
                   backgroundColor: "transparent",
-                  color: "#F5F0E8",
+                  color: "#F8F5F0",
                   fontSize: "0.7rem",
                   fontWeight: 600,
                   letterSpacing: "0.18em",
@@ -173,7 +173,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                   textDecoration: "none",
                   padding: "0.85rem 2rem",
                   borderRadius: "0.25rem",
-                  border: "1px solid rgba(245,240,232,0.5)",
+                  border: "1px solid rgba(248,245,240,0.5)",
                   fontFamily: "Jost, sans-serif",
                 }}
               >
@@ -204,8 +204,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             </p>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#1C1C1C",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
                 fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
                 fontWeight: 600,
                 letterSpacing: "0.02em",
@@ -265,8 +265,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "0.5rem",
-                    backgroundColor: "#2D4A35",
-                    color: "#F5F0E8",
+                    backgroundColor: "#222222",
+                    color: "#F8F5F0",
                     fontSize: "0.75rem",
                     fontFamily: "Jost, sans-serif",
                     letterSpacing: "0.06em",
@@ -287,7 +287,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               position: "relative",
               borderRadius: "0.25rem",
               overflow: "hidden",
-              boxShadow: "0 8px 40px rgba(28,28,28,0.12)",
+              boxShadow: "0 8px 40px rgba(34,34,34,0.12)",
             }}
           >
             <img
@@ -321,7 +321,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               position: "relative",
               borderRadius: "0.25rem",
               overflow: "hidden",
-              boxShadow: "0 8px 40px rgba(28,28,28,0.12)",
+              boxShadow: "0 8px 40px rgba(34,34,34,0.12)",
             }}
             className="order-2 md:order-1"
           >
@@ -364,8 +364,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             </p>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#1C1C1C",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
                 fontSize: "clamp(1.6rem, 2.5vw, 2.3rem)",
                 fontWeight: 600,
                 letterSpacing: "0.02em",
@@ -429,7 +429,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
       {/* ── Amenities Included ─────────────────────────────────────────── */}
       <Section
         background="custom"
-        customBackground="#2D4A35"
+        customBackground="#222222"
         paddingSize="lg"
         maxWidth="xl"
         centered
@@ -449,8 +449,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
         </p>
         <h2
           style={{
-            fontFamily: "Cormorant Garamond, serif",
-            color: "#F5F0E8",
+            fontFamily: "var(--font-gilda-display), serif",
+            color: "#F8F5F0",
             fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
             fontWeight: 600,
             letterSpacing: "0.02em",
@@ -472,7 +472,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             <div
               key={label}
               style={{
-                backgroundColor: "rgba(245,240,232,0.07)",
+                backgroundColor: "rgba(248,245,240,0.07)",
                 border: "1px solid rgba(201,169,110,0.25)",
                 borderRadius: "0.25rem",
                 padding: "1.5rem 1rem",
@@ -490,7 +490,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLDivElement).style.backgroundColor =
-                  "rgba(245,240,232,0.07)";
+                  "rgba(248,245,240,0.07)";
                 (e.currentTarget as HTMLDivElement).style.borderColor =
                   "rgba(201,169,110,0.25)";
               }}
@@ -498,7 +498,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               <Icon size={26} color="#C9A96E" strokeWidth={1.5} />
               <span
                 style={{
-                  color: "#F5F0E8",
+                  color: "#F8F5F0",
                   fontSize: "0.8rem",
                   fontFamily: "Jost, sans-serif",
                   letterSpacing: "0.04em",
@@ -530,8 +530,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
         </p>
         <h2
           style={{
-            fontFamily: "Cormorant Garamond, serif",
-            color: "#1C1C1C",
+            fontFamily: "var(--font-gilda-display), serif",
+            color: "#222222",
             fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
             fontWeight: 600,
             letterSpacing: "0.02em",
@@ -551,16 +551,16 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
 
         <div
           style={{
-            backgroundColor: "#F5F0E8",
+            backgroundColor: "#F8F5F0",
             borderRadius: "0.25rem",
             border: "1px solid rgba(201,169,110,0.3)",
-            boxShadow: "0 8px 32px rgba(28,28,28,0.08)",
+            boxShadow: "0 8px 32px rgba(34,34,34,0.08)",
             overflow: "hidden",
           }}
         >
           <div
             style={{
-              backgroundColor: "#2D4A35",
+              backgroundColor: "#222222",
               padding: "2rem 2.5rem",
               display: "flex",
               flexWrap: "wrap",
@@ -572,7 +572,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             <div>
               <p
                 style={{
-                  color: "rgba(245,240,232,0.65)",
+                  color: "rgba(248,245,240,0.65)",
                   fontSize: "0.75rem",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
@@ -585,7 +585,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               <div style={{ display: "flex", alignItems: "baseline", gap: "0.4rem" }}>
                 <span
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
+                    fontFamily: "var(--font-gilda-display), serif",
                     color: "#C9A96E",
                     fontSize: "clamp(1.5rem, 3.5vw, 2.2rem)",
                     fontWeight: 600,
@@ -597,7 +597,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               </div>
               <p
                 style={{
-                  color: "rgba(245,240,232,0.55)",
+                  color: "rgba(248,245,240,0.55)",
                   fontSize: "0.78rem",
                   fontFamily: "Jost, sans-serif",
                   marginTop: "0.4rem",
@@ -620,7 +620,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                     <CheckCircle2 size={15} color="#C9A96E" />
                     <span
                       style={{
-                        color: "#F5F0E8",
+                        color: "#F8F5F0",
                         fontSize: "0.85rem",
                         fontFamily: "Jost, sans-serif",
                       }}
@@ -654,7 +654,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                 style={{
                   display: "inline-block",
                   backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontSize: "0.7rem",
                   fontWeight: 700,
                   letterSpacing: "0.2em",
@@ -675,7 +675,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                 style={{
                   display: "inline-block",
                   backgroundColor: "transparent",
-                  color: "#2D4A35",
+                  color: "#222222",
                   fontSize: "0.7rem",
                   fontWeight: 600,
                   letterSpacing: "0.18em",
@@ -683,7 +683,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                   textDecoration: "none",
                   padding: "0.95rem 2.5rem",
                   borderRadius: "0.25rem",
-                  border: "1px solid #2D4A35",
+                  border: "1px solid #222222",
                   fontFamily: "Jost, sans-serif",
                   textAlign: "center",
                 }}
@@ -713,8 +713,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -739,7 +739,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                 position: "relative",
                 borderRadius: "0.25rem",
                 overflow: "hidden",
-                boxShadow: "0 4px 16px rgba(28,28,28,0.1)",
+                boxShadow: "0 4px 16px rgba(34,34,34,0.1)",
                 aspectRatio: "4/3",
               }}
             >
@@ -771,7 +771,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             style={{
               display: "inline-block",
               backgroundColor: "transparent",
-              color: "#2D4A35",
+              color: "#222222",
               fontSize: "0.7rem",
               fontWeight: 600,
               letterSpacing: "0.18em",
@@ -779,7 +779,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               textDecoration: "none",
               padding: "0.85rem 2rem",
               borderRadius: "0.25rem",
-              border: "1px solid #2D4A35",
+              border: "1px solid #222222",
               fontFamily: "Jost, sans-serif",
             }}
           >
@@ -789,111 +789,118 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
       </Section>
 
       {/* ── FAQ Section ───────────────────────────────────────────────── */}
-      <Section background="white" paddingSize="lg" maxWidth="lg">
-        <div className="text-center mb-10">
-          <p
-            style={{
-              color: "#C9A96E",
-              fontSize: "0.65rem",
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              fontFamily: "Jost, sans-serif",
-              fontWeight: 600,
-              marginBottom: "0.75rem",
-            }}
-          >
-            Common Questions
-          </p>
-          <h2
-            style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
-              fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
-              fontWeight: 600,
-              letterSpacing: "0.02em",
-            }}
-          >
-            Deluxe Room FAQ
-          </h2>
+      <section className="relative w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src="/hotel/exterior/qndabg.png" alt="" aria-hidden="true" className="w-full h-full object-cover" />
           <div
+            className="absolute inset-0"
             style={{
-              width: "48px",
-              height: "2px",
-              backgroundColor: "#C9A96E",
-              margin: "0.75rem auto 0",
+              background:
+                "linear-gradient(90deg, rgba(250,248,244,0.96) 0%, rgba(250,248,244,0.88) 45%, rgba(250,248,244,0.55) 100%)",
             }}
           />
         </div>
-        <div
-          style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
-        >
-          {faqItems.map((item, idx) => (
-            <div
-              key={idx}
+
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-20 md:py-28">
+          <div className="text-center mb-10">
+            <p
               style={{
-                border: "1px solid rgba(201,169,110,0.3)",
-                borderRadius: "0.25rem",
-                overflow: "hidden",
-                backgroundColor: "#F5F0E8",
+                color: "#C9A96E",
+                fontSize: "0.65rem",
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                fontFamily: "Jost, sans-serif",
+                fontWeight: 600,
+                marginBottom: "0.75rem",
               }}
             >
-              <button
-                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                aria-expanded={openFaq === idx}
+              Common Questions
+            </p>
+            <h2
+              style={{
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
+                fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
+                fontWeight: 600,
+                letterSpacing: "0.02em",
+              }}
+            >
+              Deluxe Room FAQ
+            </h2>
+          </div>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
+          >
+            {faqItems.map((item, idx) => (
+              <div
+                key={idx}
                 style={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "1rem",
-                  padding: "1.25rem 1.5rem",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  textAlign: "left",
+                  border: "1px solid rgba(201,169,110,0.3)",
+                  borderRadius: "0.5rem",
+                  overflow: "hidden",
+                  backgroundColor: "rgba(248,245,240,0.9)",
+                  backdropFilter: "blur(6px)",
+                  boxShadow: "0 4px 16px rgba(34,34,34,0.08)",
                 }}
               >
-                <span
+                <button
+                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  aria-expanded={openFaq === idx}
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    color: "#1C1C1C",
-                    fontSize: "1.1rem",
-                    fontWeight: 600,
-                    lineHeight: 1.35,
+                    width: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "1rem",
+                    padding: "1.25rem 1.5rem",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    textAlign: "left",
                   }}
                 >
-                  {item.question}
-                </span>
-                {openFaq === idx ? (
-                  <ChevronUp size={18} color="#C9A96E" style={{ flexShrink: 0 }} />
-                ) : (
-                  <ChevronDown size={18} color="#C9A96E" style={{ flexShrink: 0 }} />
-                )}
-              </button>
-              {openFaq === idx && (
-                <div
-                  style={{
-                    padding: "0 1.5rem 1.25rem",
-                    borderTop: "1px solid rgba(201,169,110,0.2)",
-                  }}
-                >
-                  <p
+                  <span
                     style={{
-                      color: "#4a4a4a",
-                      fontSize: "0.9rem",
-                      lineHeight: 1.75,
-                      fontFamily: "Jost, sans-serif",
-                      margin: "1rem 0 0",
+                      fontFamily: "var(--font-gilda-display), serif",
+                      color: "#222222",
+                      fontSize: "1.1rem",
+                      fontWeight: 600,
+                      lineHeight: 1.35,
                     }}
                   >
-                    {item.answer}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
+                    {item.question}
+                  </span>
+                  {openFaq === idx ? (
+                    <ChevronUp size={18} color="#C9A96E" style={{ flexShrink: 0 }} />
+                  ) : (
+                    <ChevronDown size={18} color="#C9A96E" style={{ flexShrink: 0 }} />
+                  )}
+                </button>
+                {openFaq === idx && (
+                  <div
+                    style={{
+                      padding: "0 1.5rem 1.25rem",
+                      borderTop: "1px solid rgba(201,169,110,0.2)",
+                    }}
+                  >
+                    <p
+                      style={{
+                        color: "#4a4a4a",
+                        fontSize: "0.9rem",
+                        lineHeight: 1.75,
+                        fontFamily: "Jost, sans-serif",
+                        margin: "1rem 0 0",
+                      }}
+                    >
+                      {item.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* ── Related Room Suggestions ───────────────────────────────────── */}
       <Section background="default" paddingSize="lg" maxWidth="xl" withDivider>
@@ -913,8 +920,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#1C1C1C",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -965,7 +972,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                 backgroundColor: "#fff",
                 borderRadius: "0.25rem",
                 overflow: "hidden",
-                boxShadow: "0 8px 32px rgba(28,28,28,0.1)",
+                boxShadow: "0 8px 32px rgba(34,34,34,0.1)",
                 border: "1px solid rgba(201,169,110,0.2)",
               }}
             >
@@ -986,8 +993,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               <div style={{ padding: "1.5rem" }}>
                 <h3
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    color: "#1C1C1C",
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: "#222222",
                     fontSize: "1.35rem",
                     fontWeight: 600,
                     marginBottom: "0.6rem",
@@ -1019,14 +1026,14 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                     <span
                       key={tag}
                       style={{
-                        backgroundColor: "#F5F0E8",
-                        color: "#2D4A35",
+                        backgroundColor: "#F8F5F0",
+                        color: "#222222",
                         fontSize: "0.68rem",
                         fontFamily: "Jost, sans-serif",
                         letterSpacing: "0.05em",
                         padding: "0.3rem 0.65rem",
                         borderRadius: "0.25rem",
-                        border: "1px solid rgba(45,74,53,0.2)",
+                        border: "1px solid rgba(34,34,34,0.2)",
                       }}
                     >
                       {tag}
@@ -1038,7 +1045,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                   style={{
                     display: "inline-block",
                     backgroundColor: "#C9A96E",
-                    color: "#1C1C1C",
+                    color: "#222222",
                     fontSize: "0.65rem",
                     fontWeight: 700,
                     letterSpacing: "0.16em",

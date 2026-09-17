@@ -22,7 +22,7 @@ const nearbyCity = [
     distance: "~47 miles",
     driveTime: "~45 min",
     via: "I-75 N",
-    color: "#2D4A35",
+    color: "#222222",
   },
   {
     city: "Perry, GA",
@@ -106,7 +106,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(135deg, rgba(45,74,53,0.88) 0%, rgba(28,28,28,0.70) 60%, rgba(45,74,53,0.55) 100%)",
+              "linear-gradient(135deg, rgba(34,34,34,0.88) 0%, rgba(34,34,34,0.70) 60%, rgba(34,34,34,0.55) 100%)",
           }}
         />
         <div
@@ -128,8 +128,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </p>
           <h1
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2.4rem, 6vw, 4.2rem)",
               fontWeight: 600,
               lineHeight: 1.1,
@@ -143,7 +143,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </h1>
           <p
             style={{
-              color: "rgba(245,240,232,0.85)",
+              color: "rgba(248,245,240,0.85)",
               fontSize: "1.05rem",
               lineHeight: 1.75,
               maxWidth: "600px",
@@ -160,7 +160,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.7rem",
                 fontWeight: 700,
@@ -179,7 +179,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
               style={{
                 display: "inline-block",
                 backgroundColor: "transparent",
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.7rem",
                 fontWeight: 600,
@@ -188,7 +188,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 textDecoration: "none",
                 padding: "0.9rem 2rem",
                 borderRadius: "0.25rem",
-                border: "1px solid rgba(245,240,232,0.55)",
+                border: "1px solid rgba(248,245,240,0.55)",
               }}
             >
               View Rooms & Rates
@@ -216,8 +216,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
             </p>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#2D4A35",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 fontWeight: 600,
                 lineHeight: 1.15,
@@ -229,7 +229,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
             <div
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontSize: "0.95rem",
                 lineHeight: 1.8,
               }}
@@ -269,8 +269,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 position: "absolute",
                 bottom: "-1rem",
                 left: "-1rem",
-                backgroundColor: "#2D4A35",
-                color: "#F5F0E8",
+                backgroundColor: "#222222",
+                color: "#F8F5F0",
                 fontFamily: "Jost, sans-serif",
                 padding: "1.25rem 1.5rem",
                 borderRadius: "0.25rem",
@@ -291,7 +291,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
               </p>
               <p
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
+                  fontFamily: "var(--font-gilda-display), serif",
                   fontSize: "1.3rem",
                   fontWeight: 600,
                   margin: 0,
@@ -325,8 +325,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -338,7 +338,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.78)",
+              color: "rgba(248,245,240,0.78)",
               fontSize: "0.95rem",
               lineHeight: 1.75,
               maxWidth: "620px",
@@ -387,7 +387,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
             <div
               key={item.title}
               style={{
-                backgroundColor: "rgba(245,240,232,0.08)",
+                backgroundColor: "rgba(248,245,240,0.08)",
                 border: "1px solid rgba(201,169,110,0.25)",
                 borderRadius: "0.25rem",
                 padding: "1.75rem",
@@ -397,7 +397,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
               <div style={{ fontSize: "2rem", marginBottom: "0.75rem" }}>{item.icon}</div>
               <h3
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
+                  fontFamily: "var(--font-gilda-display), serif",
                   color: "#C9A96E",
                   fontSize: "1.35rem",
                   fontWeight: 600,
@@ -406,7 +406,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
               >
                 {item.title}
               </h3>
-              <p style={{ color: "rgba(245,240,232,0.78)", fontSize: "0.9rem", lineHeight: 1.75, margin: 0 }}>
+              <p style={{ color: "rgba(248,245,240,0.78)", fontSize: "0.9rem", lineHeight: 1.75, margin: 0 }}>
                 {item.body}
               </p>
             </div>
@@ -430,7 +430,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 top: "-1rem",
                 right: "-1rem",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 padding: "1rem 1.5rem",
                 borderRadius: "0.25rem",
@@ -451,7 +451,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
               </p>
               <p
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
+                  fontFamily: "var(--font-gilda-display), serif",
                   fontSize: "1.2rem",
                   fontWeight: 700,
                   margin: 0,
@@ -477,8 +477,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
             </p>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#2D4A35",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 fontWeight: 600,
                 lineHeight: 1.15,
@@ -490,7 +490,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
             <div
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontSize: "0.95rem",
                 lineHeight: 1.8,
               }}
@@ -522,7 +522,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 style={{
                   display: "inline-block",
                   backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontFamily: "Jost, sans-serif",
                   fontSize: "0.7rem",
                   fontWeight: 700,
@@ -541,7 +541,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 style={{
                   display: "inline-block",
                   backgroundColor: "transparent",
-                  color: "#2D4A35",
+                  color: "#222222",
                   fontFamily: "Jost, sans-serif",
                   fontSize: "0.7rem",
                   fontWeight: 600,
@@ -550,7 +550,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                   textDecoration: "none",
                   padding: "0.85rem 1.75rem",
                   borderRadius: "0.25rem",
-                  border: "1px solid #2D4A35",
+                  border: "1px solid #222222",
                 }}
               >
                 See Rooms & Rates
@@ -561,7 +561,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
       </Section>
 
       {/* I-75 INTERACTIVE LOCATION SECTION */}
-      <Section background="custom" customBackground="#1C1C1C" paddingSize="lg" id="i75-location">
+      <Section background="custom" customBackground="#222222" paddingSize="lg" id="i75-location">
         <div className="text-center mb-12">
           <p
             style={{
@@ -578,8 +578,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -591,7 +591,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.65)",
+              color: "rgba(248,245,240,0.65)",
               fontSize: "0.9rem",
               lineHeight: 1.75,
               maxWidth: "560px",
@@ -610,7 +610,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
             <span
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "rgba(245,240,232,0.4)",
+                color: "rgba(248,245,240,0.4)",
                 fontSize: "0.7rem",
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
@@ -632,10 +632,10 @@ export default function UnadillaGaClient({ faqData }: Props) {
               <div
                 style={{
                   width: city.highlight ? "200px" : "160px",
-                  backgroundColor: city.highlight ? "#C9A96E" : "rgba(245,240,232,0.08)",
+                  backgroundColor: city.highlight ? "#C9A96E" : "rgba(248,245,240,0.08)",
                   border: city.highlight
                     ? "2px solid #C9A96E"
-                    : "1px solid rgba(245,240,232,0.2)",
+                    : "1px solid rgba(248,245,240,0.2)",
                   borderRadius: "0.25rem",
                   padding: city.highlight ? "1rem 1.5rem" : "0.75rem 1.25rem",
                   textAlign: "center",
@@ -647,8 +647,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
               >
                 <p
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    color: city.highlight ? "#1C1C1C" : "#F5F0E8",
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: city.highlight ? "#222222" : "#F8F5F0",
                     fontSize: city.highlight ? "1.25rem" : "1rem",
                     fontWeight: 600,
                     margin: 0,
@@ -659,7 +659,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 <p
                   style={{
                     fontFamily: "Jost, sans-serif",
-                    color: city.highlight ? "rgba(28,28,28,0.75)" : "rgba(245,240,232,0.55)",
+                    color: city.highlight ? "rgba(34,34,34,0.75)" : "rgba(248,245,240,0.55)",
                     fontSize: "0.72rem",
                     letterSpacing: "0.1em",
                     textTransform: "uppercase",
@@ -688,7 +688,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
             <span
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "rgba(245,240,232,0.4)",
+                color: "rgba(248,245,240,0.4)",
                 fontSize: "0.7rem",
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
@@ -745,8 +745,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -785,14 +785,14 @@ export default function UnadillaGaClient({ faqData }: Props) {
         <div
           className="mt-10 p-6 md:p-8 rounded-sm"
           style={{
-            backgroundColor: "#F5F0E8",
+            backgroundColor: "#F8F5F0",
             borderLeft: "4px solid #C9A96E",
           }}
         >
           <h3
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "1.5rem",
               fontWeight: 600,
               marginBottom: "0.75rem",
@@ -803,7 +803,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
           <ul
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "#1C1C1C",
+              color: "#222222",
               fontSize: "0.92rem",
               lineHeight: 1.8,
               paddingLeft: "1.25rem",
@@ -853,8 +853,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               fontWeight: 600,
               letterSpacing: "0.02em",
@@ -901,7 +901,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                         height: "12px",
                         borderRadius: "50%",
                         backgroundColor: "#C9A96E",
-                        border: "2px solid #F5F0E8",
+                        border: "2px solid #F8F5F0",
                         boxShadow: "0 0 0 3px rgba(201,169,110,0.3)",
                         marginTop: "1.25rem",
                         flexShrink: 0,
@@ -914,7 +914,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                     className="flex-1 p-5 rounded-sm"
                     style={{
                       backgroundColor: "#fff",
-                      boxShadow: "0 2px 12px rgba(28,28,28,0.07)",
+                      boxShadow: "0 2px 12px rgba(34,34,34,0.07)",
                       border: "1px solid rgba(201,169,110,0.15)",
                       fontFamily: "Jost, sans-serif",
                     }}
@@ -923,8 +923,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
                       <div>
                         <h3
                           style={{
-                            fontFamily: "Cormorant Garamond, serif",
-                            color: "#2D4A35",
+                            fontFamily: "var(--font-gilda-display), serif",
+                            color: "#222222",
                             fontSize: "1.4rem",
                             fontWeight: 600,
                             marginBottom: "0.3rem",
@@ -946,7 +946,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                       <div className="flex gap-4">
                         <div
                           style={{
-                            backgroundColor: "#F5F0E8",
+                            backgroundColor: "#F8F5F0",
                             borderRadius: "0.25rem",
                             padding: "0.6rem 1rem",
                             textAlign: "center",
@@ -968,8 +968,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
                           </div>
                           <p
                             style={{
-                              fontFamily: "Cormorant Garamond, serif",
-                              color: "#2D4A35",
+                              fontFamily: "var(--font-gilda-display), serif",
+                              color: "#222222",
                               fontSize: "1.1rem",
                               fontWeight: 700,
                               margin: 0,
@@ -980,7 +980,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                         </div>
                         <div
                           style={{
-                            backgroundColor: "#F5F0E8",
+                            backgroundColor: "#F8F5F0",
                             borderRadius: "0.25rem",
                             padding: "0.6rem 1rem",
                             textAlign: "center",
@@ -1002,8 +1002,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
                           </div>
                           <p
                             style={{
-                              fontFamily: "Cormorant Garamond, serif",
-                              color: "#2D4A35",
+                              fontFamily: "var(--font-gilda-display), serif",
+                              color: "#222222",
                               fontSize: "1.1rem",
                               fontWeight: 700,
                               margin: 0,
@@ -1035,8 +1035,19 @@ export default function UnadillaGaClient({ faqData }: Props) {
       </Section>
 
       {/* FAQ SECTION */}
-      <Section background="white" paddingSize="lg" id="faq">
-        <div className="max-w-2xl mx-auto">
+      <section id="faq" className="relative w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src="/hotel/exterior/qndabg.png" alt="" aria-hidden="true" className="w-full h-full object-cover" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(250,248,244,0.96) 0%, rgba(250,248,244,0.88) 45%, rgba(250,248,244,0.55) 100%)",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-20 md:py-28">
           <div className="text-center mb-10">
             <p
               style={{
@@ -1053,8 +1064,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
             </p>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#2D4A35",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 fontWeight: 600,
                 letterSpacing: "0.02em",
@@ -1069,11 +1080,12 @@ export default function UnadillaGaClient({ faqData }: Props) {
               <div
                 key={idx}
                 style={{
-                  backgroundColor: "#fff",
+                  backgroundColor: "rgba(255,255,255,0.9)",
+                  backdropFilter: "blur(6px)",
                   border: "1px solid rgba(201,169,110,0.25)",
-                  borderRadius: "0.25rem",
+                  borderRadius: "0.5rem",
                   overflow: "hidden",
-                  boxShadow: "0 2px 8px rgba(28,28,28,0.05)",
+                  boxShadow: "0 4px 16px rgba(34,34,34,0.08)",
                 }}
               >
                 <button
@@ -1089,8 +1101,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 >
                   <span
                     style={{
-                      fontFamily: "Cormorant Garamond, serif",
-                      color: "#2D4A35",
+                      fontFamily: "var(--font-gilda-display), serif",
+                      color: "#222222",
                       fontSize: "1.1rem",
                       fontWeight: 600,
                       lineHeight: 1.35,
@@ -1111,7 +1123,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                     style={{
                       borderTop: "1px solid rgba(201,169,110,0.15)",
                       padding: "1.25rem 1.5rem",
-                      backgroundColor: "#FDFCFA",
+                      backgroundColor: "rgba(253,252,250,0.6)",
                     }}
                   >
                     <p
@@ -1131,7 +1143,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
             ))}
           </div>
         </div>
-      </Section>
+      </section>
 
       {/* BOOK NOW CTA */}
       <section
@@ -1154,7 +1166,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
           style={{
             position: "absolute",
             inset: 0,
-            backgroundColor: "rgba(45,74,53,0.91)",
+            backgroundColor: "rgba(34,34,34,0.91)",
           }}
         />
         <div
@@ -1175,8 +1187,8 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
               fontWeight: 600,
               lineHeight: 1.1,
@@ -1188,7 +1200,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </h2>
           <p
             style={{
-              color: "rgba(245,240,232,0.82)",
+              color: "rgba(248,245,240,0.82)",
               fontSize: "1rem",
               lineHeight: 1.75,
               maxWidth: "580px",
@@ -1206,7 +1218,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 700,
@@ -1225,7 +1237,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
               style={{
                 display: "inline-block",
                 backgroundColor: "transparent",
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 600,
@@ -1234,7 +1246,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 textDecoration: "none",
                 padding: "1rem 2.5rem",
                 borderRadius: "0.25rem",
-                border: "1px solid rgba(245,240,232,0.5)",
+                border: "1px solid rgba(248,245,240,0.5)",
               }}
             >
               View Rooms & Rates
@@ -1245,7 +1257,7 @@ export default function UnadillaGaClient({ faqData }: Props) {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.5)",
+              color: "rgba(248,245,240,0.5)",
               fontSize: "0.8rem",
               letterSpacing: "0.08em",
               marginTop: "2.5rem",

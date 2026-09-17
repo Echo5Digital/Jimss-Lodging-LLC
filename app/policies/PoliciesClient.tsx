@@ -21,7 +21,6 @@ export default function PoliciesClient({ faqs }: PoliciesClientProps) {
 
   return (
     <div
-      className="max-w-3xl mx-auto"
       role="list"
       aria-label="Frequently asked questions about hotel policies"
     >
@@ -31,12 +30,13 @@ export default function PoliciesClient({ faqs }: PoliciesClientProps) {
           <div
             key={idx}
             role="listitem"
-            className="mb-3 rounded-sm overflow-hidden"
+            className="mb-3 rounded-lg overflow-hidden"
             style={{
               border: "1px solid rgba(201,169,110,0.25)",
               boxShadow: isOpen
-                ? "0 4px 16px rgba(28,28,28,0.08)"
-                : "0 1px 4px rgba(28,28,28,0.04)",
+                ? "0 4px 16px rgba(34,34,34,0.08)"
+                : "0 1px 4px rgba(34,34,34,0.04)",
+              backdropFilter: "blur(6px)",
               transition: "box-shadow 0.2s ease",
             }}
           >
@@ -47,7 +47,7 @@ export default function PoliciesClient({ faqs }: PoliciesClientProps) {
               id={`faq-question-${idx}`}
               className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left"
               style={{
-                backgroundColor: isOpen ? "#2D4A35" : "#FFFFFF",
+                backgroundColor: isOpen ? "rgba(34,34,34,0.92)" : "rgba(255,255,255,0.9)",
                 cursor: "pointer",
                 border: "none",
                 transition: "background-color 0.2s ease",
@@ -55,10 +55,10 @@ export default function PoliciesClient({ faqs }: PoliciesClientProps) {
             >
               <span
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
+                  fontFamily: "var(--font-gilda-display), serif",
                   fontSize: "1.1rem",
                   fontWeight: 600,
-                  color: isOpen ? "#F5F0E8" : "#1C1C1C",
+                  color: isOpen ? "#F8F5F0" : "#222222",
                   lineHeight: 1.35,
                   transition: "color 0.2s ease",
                 }}
@@ -97,7 +97,7 @@ export default function PoliciesClient({ faqs }: PoliciesClientProps) {
               <div
                 className="px-6 py-5"
                 style={{
-                  backgroundColor: "#FDFAF5",
+                  backgroundColor: "rgba(253,250,245,0.85)",
                   borderTop: "1px solid rgba(201,169,110,0.18)",
                 }}
               >
@@ -105,7 +105,7 @@ export default function PoliciesClient({ faqs }: PoliciesClientProps) {
                   style={{
                     fontFamily: "Jost, sans-serif",
                     fontSize: "0.92rem",
-                    color: "#1C1C1C",
+                    color: "#222222",
                     lineHeight: 1.8,
                     opacity: 0.82,
                     margin: 0,

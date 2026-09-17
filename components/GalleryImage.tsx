@@ -10,7 +10,7 @@ export default function GalleryImage({ src, alt }: { src: string; alt: string })
         overflow: "hidden",
         borderRadius: "0.25rem",
         backgroundColor: "#E8E1D5",
-        boxShadow: "0 4px 16px rgba(28,28,28,0.08)",
+        boxShadow: "0 4px 16px rgba(34,34,34,0.08)",
       }}
     >
       <img

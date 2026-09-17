@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import UnadillaGaClient from "./UnadillaGaClient";
@@ -91,7 +92,7 @@ export default function UnadillaGaPage() {
       {/* Quick Answer Block */}
       <div
         style={{
-          backgroundColor: "#2D4A35",
+          backgroundColor: "#222222",
           borderTop: "3px solid #C9A96E",
           borderBottom: "3px solid #C9A96E",
         }}
@@ -100,7 +101,7 @@ export default function UnadillaGaPage() {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               fontSize: "0.95rem",
               lineHeight: 1.75,
               margin: 0,
@@ -144,8 +145,8 @@ export default function UnadillaGaPage() {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
               fontWeight: 600,
               letterSpacing: "0.03em",
@@ -157,7 +158,7 @@ export default function UnadillaGaPage() {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.8)",
+              color: "rgba(248,245,240,0.8)",
               fontSize: "0.95rem",
               lineHeight: 1.75,
               maxWidth: "680px",
@@ -174,7 +175,7 @@ export default function UnadillaGaPage() {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.65)",
+              color: "rgba(248,245,240,0.65)",
               fontSize: "0.85rem",
               marginTop: "1rem",
             }}
@@ -184,6 +185,7 @@ export default function UnadillaGaPage() {
         </div>
       </Section>
 
+      <VisitUs />
       <Footer />
     </>
   );

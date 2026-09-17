@@ -14,7 +14,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const variantStyles: Record<ButtonVariant, string> = {
   primary: [
     "bg-[#C9A96E]",
-    "text-[#1C1C1C]",
+    "text-[#222222]",
     "border border-[#C9A96E]",
     "shadow-[0_4px_12px_rgba(201,169,110,0.35)]",
     "hover:bg-[#b8924f]",
@@ -25,14 +25,14 @@ const variantStyles: Record<ButtonVariant, string> = {
   ].join(" "),
 
   secondary: [
-    "bg-[#2D4A35]",
-    "text-[#F5F0E8]",
-    "border border-[#2D4A35]",
-    "shadow-[0_4px_12px_rgba(45,74,53,0.3)]",
+    "bg-[#222222]",
+    "text-[#F8F5F0]",
+    "border border-[#222222]",
+    "shadow-[0_4px_12px_rgba(34,34,34,0.3)]",
     "hover:bg-[#1f3426]",
     "hover:border-[#1f3426]",
-    "hover:shadow-[0_6px_18px_rgba(45,74,53,0.4)]",
-    "active:shadow-[0_2px_6px_rgba(45,74,53,0.25)]",
+    "hover:shadow-[0_6px_18px_rgba(34,34,34,0.4)]",
+    "active:shadow-[0_2px_6px_rgba(34,34,34,0.25)]",
     "active:translate-y-[1px]",
   ].join(" "),
 
@@ -42,7 +42,7 @@ const variantStyles: Record<ButtonVariant, string> = {
     "border border-[#C9A96E]",
     "shadow-none",
     "hover:bg-[#C9A96E]",
-    "hover:text-[#1C1C1C]",
+    "hover:text-[#222222]",
     "hover:shadow-[0_4px_12px_rgba(201,169,110,0.3)]",
     "active:translate-y-[1px]",
   ].join(" "),
@@ -80,7 +80,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       "cursor-pointer",
       "select-none",
       "focus:outline-none",
-      "focus-visible:ring-2 focus-visible:ring-[#C9A96E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F0E8]",
+      "focus-visible:ring-2 focus-visible:ring-[#C9A96E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F5F0]",
       fullWidth ? "w-full" : "w-auto",
       disabled
         ? "opacity-40 cursor-not-allowed pointer-events-none shadow-none"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import BookNowClient from "./BookNowClient";
@@ -86,7 +87,7 @@ export default function BookNowPage() {
       {/* Quick Answer Block */}
       <div
         style={{
-          backgroundColor: "#2D4A35",
+          backgroundColor: "#222222",
           borderBottom: "2px solid #C9A96E",
           fontFamily: "Jost, sans-serif",
         }}
@@ -98,7 +99,7 @@ export default function BookNowPage() {
             <span
               style={{
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontSize: "0.6rem",
                 fontWeight: 700,
                 letterSpacing: "0.18em",
@@ -113,7 +114,7 @@ export default function BookNowPage() {
             </span>
             <p
               style={{
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 fontSize: "0.875rem",
                 lineHeight: 1.6,
                 margin: 0,
@@ -131,6 +132,7 @@ export default function BookNowPage() {
 
       <BookNowClient faqData={faqData} />
 
+      <VisitUs />
       <Footer />
     </>
   );

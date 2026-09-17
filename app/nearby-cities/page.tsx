@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Link from "next/link";
@@ -68,7 +69,7 @@ const cities = [
     description:
       "Perry is a well-known I-75 waypoint in Houston County, famous for the Georgia National Fairgrounds. A frequent stop for road-trip travelers navigating middle Georgia.",
     highlight: "Georgia National Fairgrounds & Agricenter",
-    color: "#2D4A35",
+    color: "#222222",
     imageSrc: "https://images.pexels.com/photos/35464084/pexels-photo-35464084.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     imageAlt: "Downtown Perry, Georgia near I-75 highway",
   },
@@ -80,7 +81,7 @@ const cities = [
     description:
       "Cordele sits just south of Unadilla on I-75 and is known as the Watermelon Capital of the World. A neighboring city easily reachable from Scottish Inns.",
     highlight: "Watermelon Capital of the World",
-    color: "#2D4A35",
+    color: "#222222",
     imageSrc: "https://images.pexels.com/photos/2815175/pexels-photo-2815175.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     imageAlt: "Cordele, Georgia along the I-75 corridor",
   },
@@ -92,7 +93,7 @@ const cities = [
     description:
       "Macon is a major Georgia city north of Unadilla on I-75, known for its rich music history, cherry blossoms, and Allman Brothers Band heritage. A vibrant destination for cultural travelers.",
     highlight: "Music Heritage & Cherry Blossom Festival",
-    color: "#2D4A35",
+    color: "#222222",
     imageSrc: "https://images.pexels.com/photos/37191083/pexels-photo-37191083.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     imageAlt: "Macon, Georgia downtown skyline along I-75 north corridor",
   },
@@ -104,7 +105,7 @@ const cities = [
     description:
       "Valdosta anchors the southern end of Georgia's I-75 corridor and serves as a major hub near the Florida state line. Unadilla provides an ideal midpoint rest stop for travelers heading to or from Valdosta.",
     highlight: "Southern Gateway Near Florida Border",
-    color: "#2D4A35",
+    color: "#222222",
     imageSrc:
       "https://images.pexels.com/photos/33133753/pexels-photo-33133753.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     imageAlt:
@@ -186,7 +187,7 @@ export default function NearbyCitiesPage() {
       {/* ── Hero ── */}
       <section
         className="relative overflow-hidden"
-        style={{ backgroundColor: "#2D4A35", minHeight: "520px" }}
+        style={{ backgroundColor: "#222222", minHeight: "520px" }}
         aria-label="Nearby Cities Hero"
       >
         <img
@@ -226,10 +227,10 @@ export default function NearbyCitiesPage() {
           <h1
             className="mb-6 leading-tight"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(2.4rem, 6vw, 4.2rem)",
               fontWeight: 600,
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               letterSpacing: "0.02em",
             }}
           >
@@ -241,7 +242,7 @@ export default function NearbyCitiesPage() {
             className="mx-auto max-w-2xl text-base md:text-lg leading-relaxed mb-10"
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.82)",
+              color: "rgba(248,245,240,0.82)",
             }}
           >
             Positioned at the heart of Georgia's I-75 corridor, Unadilla is
@@ -255,7 +256,7 @@ export default function NearbyCitiesPage() {
               className="inline-block uppercase tracking-widest font-bold text-xs px-10 py-4 transition-all duration-200 hover:opacity-90"
               style={{
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 borderRadius: "0.25rem",
                 fontFamily: "Jost, sans-serif",
                 boxShadow: "0 4px 18px rgba(201,169,110,0.4)",
@@ -278,21 +279,12 @@ export default function NearbyCitiesPage() {
           </div>
         </div>
 
-        {/* Bottom decorative rule */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)",
-            opacity: 0.5,
-          }}
-        />
       </section>
 
       {/* ── Quick Answer ── */}
       <section
         aria-label="Quick Answer"
-        style={{ backgroundColor: "#F5F0E8" }}
+        style={{ backgroundColor: "#F8F5F0" }}
         className="border-b"
       >
         <div
@@ -305,7 +297,7 @@ export default function NearbyCitiesPage() {
               backgroundColor: "#fff",
               borderLeft: "4px solid #C9A96E",
               borderRadius: "0.25rem",
-              boxShadow: "0 2px 12px rgba(28,28,28,0.06)",
+              boxShadow: "0 2px 12px rgba(34,34,34,0.06)",
             }}
           >
             <MapPin
@@ -325,7 +317,7 @@ export default function NearbyCitiesPage() {
               </p>
               <p
                 className="text-sm md:text-base leading-relaxed"
-                style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+                style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
               >
                 Unadilla, Georgia is centrally positioned on the I-75 corridor
                 between major Georgia cities including Macon, Perry, Cordele,
@@ -352,17 +344,17 @@ export default function NearbyCitiesPage() {
             <h2
               className="mb-5 leading-tight"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
+                fontFamily: "var(--font-gilda-display), serif",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 fontWeight: 600,
-                color: "#2D4A35",
+                color: "#222222",
               }}
             >
               Georgia's I-75: A Road-Tripper's Highway
             </h2>
             <p
               className="text-sm md:text-base leading-relaxed mb-4"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Interstate 75 is one of the most traveled highways in the American
               South, slicing through the heart of Georgia from the Tennessee
@@ -373,7 +365,7 @@ export default function NearbyCitiesPage() {
             </p>
             <p
               className="text-sm md:text-base leading-relaxed mb-4"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Unadilla sits at a strategically central position on this corridor
               — roughly equidistant between several key middle Georgia cities.
@@ -383,7 +375,7 @@ export default function NearbyCitiesPage() {
             </p>
             <p
               className="text-sm md:text-base leading-relaxed"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Scottish Inns — Jimss Lodging LLC is positioned to serve exactly
               these travelers: those moving through middle Georgia on I-75 who
@@ -398,16 +390,16 @@ export default function NearbyCitiesPage() {
               className="w-full rounded object-cover"
               style={{
                 borderRadius: "0.25rem",
-                boxShadow: "0 8px 32px rgba(28,28,28,0.12)",
+                boxShadow: "0 8px 32px rgba(34,34,34,0.12)",
                 maxHeight: "380px",
               }}
             />
             <div
               className="absolute -bottom-4 -left-4 px-5 py-4 hidden md:block"
               style={{
-                backgroundColor: "#2D4A35",
+                backgroundColor: "#222222",
                 borderRadius: "0.25rem",
-                boxShadow: "0 4px 16px rgba(28,28,28,0.18)",
+                boxShadow: "0 4px 16px rgba(34,34,34,0.18)",
               }}
             >
               <p
@@ -419,8 +411,8 @@ export default function NearbyCitiesPage() {
               <p
                 className="font-semibold text-base"
                 style={{
-                  color: "#F5F0E8",
-                  fontFamily: "Cormorant Garamond, serif",
+                  color: "#F8F5F0",
+                  fontFamily: "var(--font-gilda-display), serif",
                 }}
               >
                 Heart of the Corridor
@@ -448,17 +440,17 @@ export default function NearbyCitiesPage() {
           <h2
             className="mb-4"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               fontWeight: 600,
-              color: "#2D4A35",
+              color: "#222222",
             }}
           >
             Nearby Cities Journey Timeline
           </h2>
           <p
             className="mx-auto max-w-xl text-sm leading-relaxed"
-            style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+            style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
           >
             Approximate driving distances from Unadilla, GA to key cities along
             the I-75 corridor to help you plan your Georgia road trip.
@@ -493,8 +485,8 @@ export default function NearbyCitiesPage() {
                     <p
                       className="font-semibold text-base md:text-lg"
                       style={{
-                        fontFamily: "Cormorant Garamond, serif",
-                        color: isCenter ? "#C9A96E" : "#2D4A35",
+                        fontFamily: "var(--font-gilda-display), serif",
+                        color: isCenter ? "#C9A96E" : "#222222",
                       }}
                     >
                       {city.name}
@@ -518,9 +510,9 @@ export default function NearbyCitiesPage() {
                       width: isCenter ? "2.5rem" : "1.6rem",
                       height: isCenter ? "2.5rem" : "1.6rem",
                       borderRadius: "50%",
-                      backgroundColor: isCenter ? "#C9A96E" : "#2D4A35",
+                      backgroundColor: isCenter ? "#C9A96E" : "#222222",
                       border: isCenter
-                        ? "3px solid #F5F0E8"
+                        ? "3px solid #F8F5F0"
                         : "2px solid #C9A96E",
                       boxShadow: isCenter
                         ? "0 0 0 3px rgba(201,169,110,0.4)"
@@ -528,7 +520,7 @@ export default function NearbyCitiesPage() {
                     }}
                   >
                     {isCenter ? (
-                      <MapPin size={14} color="#1C1C1C" />
+                      <MapPin size={14} color="#222222" />
                     ) : (
                       <span
                         style={{
@@ -573,7 +565,7 @@ export default function NearbyCitiesPage() {
               style={{
                 borderRadius: "0.25rem",
                 maxHeight: "360px",
-                boxShadow: "0 6px 28px rgba(28,28,28,0.12)",
+                boxShadow: "0 6px 28px rgba(34,34,34,0.12)",
               }}
             />
             <div
@@ -585,7 +577,7 @@ export default function NearbyCitiesPage() {
             >
               <span
                 className="text-xs font-bold uppercase tracking-widest"
-                style={{ color: "#1C1C1C", fontFamily: "Jost, sans-serif" }}
+                style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
               >
                 ~55 mi North
               </span>
@@ -601,17 +593,17 @@ export default function NearbyCitiesPage() {
             <h2
               className="mb-4"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
+                fontFamily: "var(--font-gilda-display), serif",
                 fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
                 fontWeight: 600,
-                color: "#2D4A35",
+                color: "#222222",
               }}
             >
               Macon, Georgia
             </h2>
             <p
               className="text-sm leading-relaxed mb-4"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Macon is one of Georgia's most culturally rich cities, located
               approximately 55 miles north of Unadilla via I-75. Known as the
@@ -621,7 +613,7 @@ export default function NearbyCitiesPage() {
             </p>
             <p
               className="text-sm leading-relaxed mb-4"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               For I-75 travelers departing from Macon heading south, Unadilla
               is a natural first stop. Likewise, northbound travelers can use
@@ -630,7 +622,7 @@ export default function NearbyCitiesPage() {
             </p>
             <div
               className="flex items-center gap-2 text-sm font-medium"
-              style={{ color: "#2D4A35", fontFamily: "Jost, sans-serif" }}
+              style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
             >
               <Clock size={15} style={{ color: "#C9A96E" }} />
               <span>Approx. 50 min drive via I-75 N</span>
@@ -652,17 +644,17 @@ export default function NearbyCitiesPage() {
             <h2
               className="mb-4"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
+                fontFamily: "var(--font-gilda-display), serif",
                 fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
                 fontWeight: 600,
-                color: "#2D4A35",
+                color: "#222222",
               }}
             >
               Perry, Georgia
             </h2>
             <p
               className="text-sm leading-relaxed mb-4"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Perry, Georgia is one of the most recognizable names on the I-75
               corridor in middle Georgia, located approximately 20 miles north
@@ -672,7 +664,7 @@ export default function NearbyCitiesPage() {
             </p>
             <p
               className="text-sm leading-relaxed mb-5"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Many travelers stopping in Perry use the city as a reference point
               when navigating middle Georgia. Unadilla is just a short hop south
@@ -682,7 +674,7 @@ export default function NearbyCitiesPage() {
             </p>
             <div
               className="flex items-center gap-2 text-sm font-medium"
-              style={{ color: "#2D4A35", fontFamily: "Jost, sans-serif" }}
+              style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
             >
               <Clock size={15} style={{ color: "#C9A96E" }} />
               <span>Approx. 22 min drive via I-75 N</span>
@@ -696,7 +688,7 @@ export default function NearbyCitiesPage() {
               style={{
                 borderRadius: "0.25rem",
                 maxHeight: "360px",
-                boxShadow: "0 6px 28px rgba(28,28,28,0.12)",
+                boxShadow: "0 6px 28px rgba(34,34,34,0.12)",
               }}
             />
             <div
@@ -708,7 +700,7 @@ export default function NearbyCitiesPage() {
             >
               <span
                 className="text-xs font-bold uppercase tracking-widest"
-                style={{ color: "#1C1C1C", fontFamily: "Jost, sans-serif" }}
+                style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
               >
                 ~20 mi North
               </span>
@@ -728,7 +720,7 @@ export default function NearbyCitiesPage() {
               style={{
                 borderRadius: "0.25rem",
                 maxHeight: "360px",
-                boxShadow: "0 6px 28px rgba(28,28,28,0.12)",
+                boxShadow: "0 6px 28px rgba(34,34,34,0.12)",
               }}
             />
             <div
@@ -740,7 +732,7 @@ export default function NearbyCitiesPage() {
             >
               <span
                 className="text-xs font-bold uppercase tracking-widest"
-                style={{ color: "#1C1C1C", fontFamily: "Jost, sans-serif" }}
+                style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
               >
                 ~20 mi South
               </span>
@@ -756,17 +748,17 @@ export default function NearbyCitiesPage() {
             <h2
               className="mb-4"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
+                fontFamily: "var(--font-gilda-display), serif",
                 fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
                 fontWeight: 600,
-                color: "#2D4A35",
+                color: "#222222",
               }}
             >
               Cordele, Georgia
             </h2>
             <p
               className="text-sm leading-relaxed mb-4"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Cordele is Unadilla's closest major neighbor to the south on I-75,
               located approximately 20 miles away. Dubbed the Watermelon Capital
@@ -775,7 +767,7 @@ export default function NearbyCitiesPage() {
             </p>
             <p
               className="text-sm leading-relaxed mb-5"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Travelers moving between Cordele and cities to the north regularly
               pass through Unadilla on I-75. Scottish Inns is an excellent
@@ -784,7 +776,7 @@ export default function NearbyCitiesPage() {
             </p>
             <div
               className="flex items-center gap-2 text-sm font-medium"
-              style={{ color: "#2D4A35", fontFamily: "Jost, sans-serif" }}
+              style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
             >
               <Clock size={15} style={{ color: "#C9A96E" }} />
               <span>Approx. 22 min drive via I-75 S</span>
@@ -806,17 +798,17 @@ export default function NearbyCitiesPage() {
             <h2
               className="mb-4"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
+                fontFamily: "var(--font-gilda-display), serif",
                 fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
                 fontWeight: 600,
-                color: "#2D4A35",
+                color: "#222222",
               }}
             >
               Valdosta, Georgia
             </h2>
             <p
               className="text-sm leading-relaxed mb-4"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               Valdosta anchors the southern end of Georgia's I-75 highway and
               is one of the state's most significant cities for travelers
@@ -826,7 +818,7 @@ export default function NearbyCitiesPage() {
             </p>
             <p
               className="text-sm leading-relaxed mb-5"
-              style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+              style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
             >
               For travelers making the full run down I-75 from Atlanta or
               northern Georgia toward Valdosta and beyond, Unadilla represents
@@ -837,7 +829,7 @@ export default function NearbyCitiesPage() {
             </p>
             <div
               className="flex items-center gap-2 text-sm font-medium"
-              style={{ color: "#2D4A35", fontFamily: "Jost, sans-serif" }}
+              style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
             >
               <Clock size={15} style={{ color: "#C9A96E" }} />
               <span>Approx. 2 hrs drive via I-75 S</span>
@@ -851,7 +843,7 @@ export default function NearbyCitiesPage() {
               style={{
                 borderRadius: "0.25rem",
                 maxHeight: "360px",
-                boxShadow: "0 6px 28px rgba(28,28,28,0.12)",
+                boxShadow: "0 6px 28px rgba(34,34,34,0.12)",
               }}
             />
             <div
@@ -863,7 +855,7 @@ export default function NearbyCitiesPage() {
             >
               <span
                 className="text-xs font-bold uppercase tracking-widest"
-                style={{ color: "#1C1C1C", fontFamily: "Jost, sans-serif" }}
+                style={{ color: "#222222", fontFamily: "Jost, sans-serif" }}
               >
                 ~130 mi South
               </span>
@@ -875,7 +867,7 @@ export default function NearbyCitiesPage() {
       {/* ── Route Line Graphics & Location Markers ── */}
       <Section
         background="custom"
-        customBackground="#2D4A35"
+        customBackground="#222222"
         paddingSize="lg"
         maxWidth="2xl"
       >
@@ -889,10 +881,10 @@ export default function NearbyCitiesPage() {
           <h2
             className="mb-3"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
               fontWeight: 600,
-              color: "#F5F0E8",
+              color: "#F8F5F0",
             }}
           >
             Unadilla's Position on the I-75 Highway
@@ -901,7 +893,7 @@ export default function NearbyCitiesPage() {
             className="mx-auto max-w-xl text-sm leading-relaxed"
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.72)",
+              color: "rgba(248,245,240,0.72)",
             }}
           >
             A visual reference showing Scottish Inns' central location relative
@@ -930,18 +922,18 @@ export default function NearbyCitiesPage() {
           <div className="relative flex flex-col items-center">
             {/* Highway line */}
             <div
-              className="relative w-24 flex flex-col items-center"
+              className="relative w-full flex flex-col items-center"
               style={{ gap: 0 }}
             >
               {/* City markers stacked vertically */}
               {[
-                { name: "Macon, GA", miles: "~55 mi", color: "#F5F0E8", bg: "rgba(245,240,232,0.1)", isMain: false },
-                { name: "Perry, GA", miles: "~20 mi", color: "#F5F0E8", bg: "rgba(245,240,232,0.1)", isMain: false },
-                { name: "Unadilla, GA", miles: "Scottish Inns", color: "#1C1C1C", bg: "#C9A96E", isMain: true },
-                { name: "Cordele, GA", miles: "~20 mi", color: "#F5F0E8", bg: "rgba(245,240,232,0.1)", isMain: false },
-                { name: "Valdosta, GA", miles: "~130 mi", color: "#F5F0E8", bg: "rgba(245,240,232,0.1)", isMain: false },
+                { name: "Macon, GA", miles: "~55 mi", color: "#F8F5F0", bg: "rgba(248,245,240,0.1)", isMain: false },
+                { name: "Perry, GA", miles: "~20 mi", color: "#F8F5F0", bg: "rgba(248,245,240,0.1)", isMain: false },
+                { name: "Unadilla, GA", miles: "Scottish Inns", color: "#222222", bg: "#C9A96E", isMain: true },
+                { name: "Cordele, GA", miles: "~20 mi", color: "#F8F5F0", bg: "rgba(248,245,240,0.1)", isMain: false },
+                { name: "Valdosta, GA", miles: "~130 mi", color: "#F8F5F0", bg: "rgba(248,245,240,0.1)", isMain: false },
               ].map((marker, idx, arr) => (
-                <div key={marker.name} className="flex items-center w-full" style={{ width: "640px" }}>
+                <div key={marker.name} className="flex items-center w-full" style={{ maxWidth: "640px" }}>
                   {/* Left label (even indices) */}
                   <div className="flex-1 flex justify-end pr-6">
                     {idx % 2 === 0 && !marker.isMain && (
@@ -949,8 +941,8 @@ export default function NearbyCitiesPage() {
                         <p
                           className="font-semibold text-sm"
                           style={{
-                            fontFamily: "Cormorant Garamond, serif",
-                            color: "#F5F0E8",
+                            fontFamily: "var(--font-gilda-display), serif",
+                            color: "#F8F5F0",
                           }}
                         >
                           {marker.name}
@@ -971,7 +963,7 @@ export default function NearbyCitiesPage() {
                         <p
                           className="font-bold text-base"
                           style={{
-                            fontFamily: "Cormorant Garamond, serif",
+                            fontFamily: "var(--font-gilda-display), serif",
                             color: "#C9A96E",
                           }}
                         >
@@ -1008,7 +1000,7 @@ export default function NearbyCitiesPage() {
                         height: marker.isMain ? "2rem" : "1.2rem",
                         borderRadius: "50%",
                         backgroundColor: marker.isMain ? "#C9A96E" : "rgba(201,169,110,0.3)",
-                        border: `2px solid ${marker.isMain ? "#F5F0E8" : "#C9A96E"}`,
+                        border: `2px solid ${marker.isMain ? "#F8F5F0" : "#C9A96E"}`,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -1017,7 +1009,7 @@ export default function NearbyCitiesPage() {
                         zIndex: 2,
                       }}
                     >
-                      {marker.isMain && <MapPin size={12} color="#1C1C1C" />}
+                      {marker.isMain && <MapPin size={12} color="#222222" />}
                     </div>
                     {idx < arr.length - 1 && (
                       <div
@@ -1038,8 +1030,8 @@ export default function NearbyCitiesPage() {
                         <p
                           className="font-semibold text-sm"
                           style={{
-                            fontFamily: "Cormorant Garamond, serif",
-                            color: "#F5F0E8",
+                            fontFamily: "var(--font-gilda-display), serif",
+                            color: "#F8F5F0",
                           }}
                         >
                           {marker.name}
@@ -1089,7 +1081,7 @@ export default function NearbyCitiesPage() {
                 height: "2.5rem",
                 backgroundColor: "#C9A96E",
                 borderRadius: "0.25rem",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
               }}
             >
@@ -1099,7 +1091,7 @@ export default function NearbyCitiesPage() {
               className="text-sm"
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "rgba(245,240,232,0.8)",
+                color: "rgba(248,245,240,0.8)",
               }}
             >
               Interstate 75 · Middle Georgia Corridor
@@ -1120,17 +1112,17 @@ export default function NearbyCitiesPage() {
           <h2
             className="mb-4"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(1.8rem, 4vw, 3rem)",
               fontWeight: 600,
-              color: "#2D4A35",
+              color: "#222222",
             }}
           >
             Why Stay in Unadilla Instead?
           </h2>
           <p
             className="mx-auto max-w-2xl text-sm leading-relaxed"
-            style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+            style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
           >
             Larger cities like Macon and Valdosta offer plenty — but for
             highway travelers who simply need a quality overnight stop, Scottish
@@ -1147,10 +1139,10 @@ export default function NearbyCitiesPage() {
                 key={reason.title}
                 className="flex flex-col p-6"
                 style={{
-                  backgroundColor: "#F5F0E8",
+                  backgroundColor: "#F8F5F0",
                   borderRadius: "0.25rem",
                   borderTop: "3px solid #C9A96E",
-                  boxShadow: "0 2px 12px rgba(28,28,28,0.06)",
+                  boxShadow: "0 2px 12px rgba(34,34,34,0.06)",
                 }}
               >
                 <div
@@ -1158,7 +1150,7 @@ export default function NearbyCitiesPage() {
                   style={{
                     width: "3rem",
                     height: "3rem",
-                    backgroundColor: "#2D4A35",
+                    backgroundColor: "#222222",
                     borderRadius: "0.25rem",
                   }}
                 >
@@ -1167,8 +1159,8 @@ export default function NearbyCitiesPage() {
                 <h3
                   className="mb-3 text-lg"
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    color: "#2D4A35",
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: "#222222",
                     fontWeight: 600,
                   }}
                 >
@@ -1176,7 +1168,7 @@ export default function NearbyCitiesPage() {
                 </h3>
                 <p
                   className="text-sm leading-relaxed"
-                  style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+                  style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
                 >
                   {reason.body}
                 </p>
@@ -1189,16 +1181,16 @@ export default function NearbyCitiesPage() {
         <div
           className="mt-12 p-6 md:p-8"
           style={{
-            backgroundColor: "#F5F0E8",
+            backgroundColor: "#F8F5F0",
             borderRadius: "0.25rem",
-            borderLeft: "4px solid #2D4A35",
+            borderLeft: "4px solid #222222",
           }}
         >
           <h3
             className="mb-3 text-xl"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontWeight: 600,
             }}
           >
@@ -1206,7 +1198,7 @@ export default function NearbyCitiesPage() {
           </h3>
           <p
             className="text-sm leading-relaxed"
-            style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+            style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
           >
             Scottish Inns serves I-75 corridor travelers whose trips connect
             cities across middle and south Georgia, including Macon, Perry,
@@ -1238,10 +1230,10 @@ export default function NearbyCitiesPage() {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
               fontWeight: 600,
-              color: "#2D4A35",
+              color: "#222222",
             }}
           >
             Cities Near Unadilla on I-75 — FAQ
@@ -1256,22 +1248,22 @@ export default function NearbyCitiesPage() {
               style={{
                 backgroundColor: "#fff",
                 borderRadius: "0.25rem",
-                boxShadow: "0 2px 10px rgba(28,28,28,0.06)",
+                boxShadow: "0 2px 10px rgba(34,34,34,0.06)",
                 borderLeft: "3px solid #C9A96E",
               }}
             >
               <h3
                 className="mb-3 text-lg font-semibold"
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
-                  color: "#2D4A35",
+                  fontFamily: "var(--font-gilda-display), serif",
+                  color: "#222222",
                 }}
               >
                 {item.question}
               </h3>
               <p
                 className="text-sm leading-relaxed"
-                style={{ fontFamily: "Jost, sans-serif", color: "#1C1C1C" }}
+                style={{ fontFamily: "Jost, sans-serif", color: "#222222" }}
               >
                 {item.answer}
               </p>
@@ -1283,7 +1275,7 @@ export default function NearbyCitiesPage() {
       {/* ── Book Now CTA ── */}
       <section
         className="relative overflow-hidden"
-        style={{ backgroundColor: "#2D4A35" }}
+        style={{ backgroundColor: "#222222" }}
         aria-label="Book Now Call to Action"
       >
         <img
@@ -1321,10 +1313,10 @@ export default function NearbyCitiesPage() {
           <h2
             className="mb-5 leading-tight"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "clamp(2rem, 5vw, 3.4rem)",
               fontWeight: 600,
-              color: "#F5F0E8",
+              color: "#F8F5F0",
             }}
           >
             Ready to Plan Your Georgia Road Trip?
@@ -1334,7 +1326,7 @@ export default function NearbyCitiesPage() {
             className="mx-auto max-w-xl text-base leading-relaxed mb-10"
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.80)",
+              color: "rgba(248,245,240,0.80)",
             }}
           >
             Secure your room at Scottish Inns in Unadilla, GA before you hit
@@ -1348,7 +1340,7 @@ export default function NearbyCitiesPage() {
               className="inline-block uppercase tracking-widest font-bold text-xs px-12 py-4 transition-all duration-200 hover:opacity-90"
               style={{
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 borderRadius: "0.25rem",
                 fontFamily: "Jost, sans-serif",
                 boxShadow: "0 4px 20px rgba(201,169,110,0.45)",
@@ -1375,7 +1367,7 @@ export default function NearbyCitiesPage() {
             className="mt-8 text-xs"
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.45)",
+              color: "rgba(248,245,240,0.45)",
             }}
           >
             Scottish Inns — Jimss Lodging LLC · Unadilla, Georgia · I-75
@@ -1383,16 +1375,9 @@ export default function NearbyCitiesPage() {
           </p>
         </div>
 
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)",
-            opacity: 0.5,
-          }}
-        />
       </section>
 
+      <VisitUs />
       <Footer />
     </>
   );

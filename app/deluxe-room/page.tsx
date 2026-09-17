@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import DeluxeRoomClient from "./DeluxeRoomClient";
@@ -87,7 +88,7 @@ export default function DeluxeRoomPage() {
       {/* Quick Answer Block */}
       <div
         style={{
-          backgroundColor: "#2D4A35",
+          backgroundColor: "#222222",
           borderTop: "2px solid #C9A96E",
           borderBottom: "2px solid #C9A96E",
           fontFamily: "Jost, sans-serif",
@@ -99,7 +100,7 @@ export default function DeluxeRoomPage() {
           <div
             style={{
               backgroundColor: "#C9A96E",
-              color: "#1C1C1C",
+              color: "#222222",
               fontSize: "0.6rem",
               letterSpacing: "0.18em",
               fontWeight: 700,
@@ -116,7 +117,7 @@ export default function DeluxeRoomPage() {
           </div>
           <p
             style={{
-              color: "#F5F0E8",
+              color: "#F8F5F0",
               fontSize: "0.9rem",
               lineHeight: 1.7,
               margin: 0,
@@ -152,8 +153,8 @@ export default function DeluxeRoomPage() {
           </p>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
               fontWeight: 600,
               marginBottom: "1rem",
@@ -164,7 +165,7 @@ export default function DeluxeRoomPage() {
           </h2>
           <p
             style={{
-              color: "rgba(245,240,232,0.8)",
+              color: "rgba(248,245,240,0.8)",
               fontSize: "0.95rem",
               lineHeight: 1.75,
               maxWidth: "680px",
@@ -190,6 +191,7 @@ export default function DeluxeRoomPage() {
         </div>
       </Section>
 
+      <VisitUs />
       <Footer />
     </>
   );

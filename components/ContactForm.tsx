@@ -102,7 +102,7 @@ export default function ContactForm({
     return (
       <div
         style={{
-          backgroundColor: '#F5F0E8',
+          backgroundColor: '#F8F5F0',
           fontFamily: 'Jost, sans-serif',
           borderRadius: '0.25rem',
         }}
@@ -113,8 +113,8 @@ export default function ContactForm({
         </div>
         <h3
           style={{
-            fontFamily: 'Cormorant Garamond, serif',
-            color: '#2D4A35',
+            fontFamily: 'var(--font-gilda-display), serif',
+            color: '#222222',
             fontSize: '2rem',
             letterSpacing: '0.02em',
           }}
@@ -122,7 +122,7 @@ export default function ContactForm({
         >
           Thank You
         </h3>
-        <p style={{ color: '#1C1C1C' }} className="text-sm leading-relaxed opacity-75">
+        <p style={{ color: '#222222' }} className="text-sm leading-relaxed opacity-75">
           Your enquiry has been received. A member of our concierge team will be in touch with you shortly.
         </p>
         <button
@@ -134,7 +134,7 @@ export default function ContactForm({
           }}
           style={{
             backgroundColor: '#C9A96E',
-            color: '#1C1C1C',
+            color: '#222222',
             borderRadius: '0.25rem',
             fontFamily: 'Jost, sans-serif',
             letterSpacing: '0.15em',
@@ -150,7 +150,7 @@ export default function ContactForm({
   return (
     <div
       style={{
-        backgroundColor: '#F5F0E8',
+        backgroundColor: '#F8F5F0',
         fontFamily: 'Jost, sans-serif',
         borderRadius: '0.25rem',
       }}
@@ -181,8 +181,8 @@ export default function ContactForm({
         </div>
         <h2
           style={{
-            fontFamily: 'Cormorant Garamond, serif',
-            color: '#2D4A35',
+            fontFamily: 'var(--font-gilda-display), serif',
+            color: '#222222',
             fontSize: '2.1rem',
             letterSpacing: '0.02em',
           }}
@@ -192,7 +192,7 @@ export default function ContactForm({
         </h2>
         {subheading && (
           <p
-            style={{ color: '#1C1C1C', fontSize: '0.85rem' }}
+            style={{ color: '#222222', fontSize: '0.85rem' }}
             className="opacity-65 leading-relaxed"
           >
             {subheading}
@@ -211,7 +211,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="cf-name"
-            style={{ color: '#2D4A35', fontSize: '0.72rem', letterSpacing: '0.12em' }}
+            style={{ color: '#222222', fontSize: '0.72rem', letterSpacing: '0.12em' }}
             className="block uppercase font-semibold mb-1.5"
           >
             Full Name <span style={{ color: '#C9A96E' }}>*</span>
@@ -231,7 +231,7 @@ export default function ContactForm({
               onBlur={() => handleBlur('name')}
               aria-describedby={errors.name ? 'cf-name-error' : undefined}
               className={`${inputBase} ${errors.name ? inputError : inputNormal}`}
-              style={{ borderRadius: '0.25rem', color: '#1C1C1C' }}
+              style={{ borderRadius: '0.25rem', color: '#222222' }}
             />
           </div>
           {errors.name && touched.name && (
@@ -245,7 +245,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="cf-email"
-            style={{ color: '#2D4A35', fontSize: '0.72rem', letterSpacing: '0.12em' }}
+            style={{ color: '#222222', fontSize: '0.72rem', letterSpacing: '0.12em' }}
             className="block uppercase font-semibold mb-1.5"
           >
             Email Address <span style={{ color: '#C9A96E' }}>*</span>
@@ -265,7 +265,7 @@ export default function ContactForm({
               onBlur={() => handleBlur('email')}
               aria-describedby={errors.email ? 'cf-email-error' : undefined}
               className={`${inputBase} ${errors.email ? inputError : inputNormal}`}
-              style={{ borderRadius: '0.25rem', color: '#1C1C1C' }}
+              style={{ borderRadius: '0.25rem', color: '#222222' }}
             />
           </div>
           {errors.email && touched.email && (
@@ -279,10 +279,10 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="cf-phone"
-            style={{ color: '#2D4A35', fontSize: '0.72rem', letterSpacing: '0.12em' }}
+            style={{ color: '#222222', fontSize: '0.72rem', letterSpacing: '0.12em' }}
             className="block uppercase font-semibold mb-1.5"
           >
-            Phone Number <span style={{ color: '#1C1C1C', opacity: 0.4, fontWeight: 400 }}>(Optional)</span>
+            Phone Number <span style={{ color: '#222222', opacity: 0.4, fontWeight: 400 }}>(Optional)</span>
           </label>
           <div className="relative">
             <Phone
@@ -299,7 +299,7 @@ export default function ContactForm({
               onBlur={() => handleBlur('phone')}
               aria-describedby={errors.phone ? 'cf-phone-error' : undefined}
               className={`${inputBase} ${errors.phone ? inputError : inputNormal}`}
-              style={{ borderRadius: '0.25rem', color: '#1C1C1C' }}
+              style={{ borderRadius: '0.25rem', color: '#222222' }}
             />
           </div>
           {errors.phone && touched.phone && (
@@ -313,7 +313,7 @@ export default function ContactForm({
         <div>
           <label
             htmlFor="cf-message"
-            style={{ color: '#2D4A35', fontSize: '0.72rem', letterSpacing: '0.12em' }}
+            style={{ color: '#222222', fontSize: '0.72rem', letterSpacing: '0.12em' }}
             className="block uppercase font-semibold mb-1.5"
           >
             Message / Request <span style={{ color: '#C9A96E' }}>*</span>
@@ -333,7 +333,7 @@ export default function ContactForm({
               onBlur={() => handleBlur('message')}
               aria-describedby={errors.message ? 'cf-message-error' : undefined}
               className={`${inputBase} resize-none ${errors.message ? inputError : inputNormal}`}
-              style={{ borderRadius: '0.25rem', color: '#1C1C1C', paddingTop: '0.75rem' }}
+              style={{ borderRadius: '0.25rem', color: '#222222', paddingTop: '0.75rem' }}
             />
           </div>
           {errors.message && touched.message && (
@@ -347,7 +347,7 @@ export default function ContactForm({
         {showAppointmentNote && (
           <p
             style={{
-              color: '#1C1C1C',
+              color: '#222222',
               fontSize: '0.75rem',
               borderLeft: '2px solid #C9A96E',
               paddingLeft: '0.75rem',
@@ -364,7 +364,7 @@ export default function ContactForm({
           disabled={isSubmitting}
           style={{
             backgroundColor: isSubmitting ? '#d4bc8f' : '#C9A96E',
-            color: '#1C1C1C',
+            color: '#222222',
             borderRadius: '0.25rem',
             fontFamily: 'Jost, sans-serif',
             letterSpacing: '0.18em',

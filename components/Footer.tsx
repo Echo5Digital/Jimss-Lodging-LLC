@@ -15,6 +15,7 @@ interface FooterProps {
   address?: string;
   phone?: string;
   email?: string;
+  logoSrc?: string;
   footerLinks?: FooterLink[];
   socialLinks?: {
     facebook?: string;
@@ -48,6 +49,7 @@ const Footer: React.FC<FooterProps> = ({
   address = "1062 Pine St, Unadilla, GA 31091",
   phone = "+1 (478) 783-0000",
   email = "jimsslodging@gmail.com",
+  logoSrc = "/hotel/exterior/brand-scottish-inns.png",
   footerLinks = defaultLinks,
   socialLinks = {},
   copyrightYear = new Date().getFullYear(),
@@ -59,19 +61,11 @@ const Footer: React.FC<FooterProps> = ({
   return (
     <footer
       style={{
-        backgroundColor: "#2D4A35",
-        color: "#F5F0E8",
+        backgroundColor: "#222222",
+        color: "#F8F5F0",
         fontFamily: "Jost, sans-serif",
       }}
     >
-      {/* Top decorative border */}
-      <div
-        style={{
-          height: "4px",
-          background: "linear-gradient(90deg, #C9A96E 0%, #e2c99a 50%, #C9A96E 100%)",
-        }}
-      />
-
       {/* Hero strip with background image */}
       <div
         style={{
@@ -95,28 +89,44 @@ const Footer: React.FC<FooterProps> = ({
           }}
         />
         <div style={{ position: "relative", zIndex: 1 }}>
-          <p
-            style={{
-              fontFamily: "Cormorant Garamond, serif",
-              fontSize: "clamp(1.6rem, 4vw, 2.4rem)",
-              fontWeight: 600,
-              letterSpacing: "0.04em",
-              margin: "0 0 0.5rem 0",
-              color: "#F5F0E8",
-            }}
-          >
-            {businessName}
-          </p>
-          <p
-            style={{
-              fontSize: "0.95rem",
-              color: "#C9A96E",
-              letterSpacing: "0.08em",
-              margin: 0,
-            }}
-          >
-            {tagline}
-          </p>
+          {logoSrc ? (
+            <img
+              src={logoSrc}
+              alt={`${businessName} logo`}
+              style={{
+                height: "72px",
+                width: "auto",
+                objectFit: "contain",
+                margin: "0 auto 0.75rem",
+                display: "block",
+              }}
+            />
+          ) : (
+            <>
+              <p
+                style={{
+                  fontFamily: "var(--font-gilda-display), serif",
+                  fontSize: "clamp(1.6rem, 4vw, 2.4rem)",
+                  fontWeight: 600,
+                  letterSpacing: "0.04em",
+                  margin: "0 0 0.5rem 0",
+                  color: "#F8F5F0",
+                }}
+              >
+                {businessName}
+              </p>
+              <p
+                style={{
+                  fontSize: "0.95rem",
+                  color: "#C9A96E",
+                  letterSpacing: "0.08em",
+                  margin: 0,
+                }}
+              >
+                {tagline}
+              </p>
+            </>
+          )}
         </div>
       </div>
 
@@ -135,7 +145,7 @@ const Footer: React.FC<FooterProps> = ({
         <div>
           <h4
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "1.25rem",
               fontWeight: 600,
               color: "#C9A96E",
@@ -280,7 +290,7 @@ const Footer: React.FC<FooterProps> = ({
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 700,
@@ -335,7 +345,7 @@ const Footer: React.FC<FooterProps> = ({
           style={{
             margin: 0,
             fontSize: "0.78rem",
-            color: "rgba(245,240,232,0.5)",
+            color: "rgba(248,245,240,0.5)",
             letterSpacing: "0.04em",
           }}
         >
@@ -348,13 +358,13 @@ const Footer: React.FC<FooterProps> = ({
               href={item.route}
               style={{
                 fontSize: "0.78rem",
-                color: "rgba(245,240,232,0.5)",
+                color: "rgba(248,245,240,0.5)",
                 textDecoration: "none",
                 letterSpacing: "0.04em",
                 transition: "color 0.2s ease",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "#C9A96E")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(245,240,232,0.5)")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(248,245,240,0.5)")}
             >
               {item.label}
             </Link>
@@ -369,7 +379,7 @@ const Footer: React.FC<FooterProps> = ({
 };
 
 const columnHeadingStyle: React.CSSProperties = {
-  fontFamily: "Cormorant Garamond, serif",
+  fontFamily: "var(--font-gilda-display), serif",
   fontSize: "1.25rem",
   fontWeight: 600,
   color: "#C9A96E",

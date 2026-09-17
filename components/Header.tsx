@@ -2,11 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 
 interface NavLink {
   label: string;
   route: string;
+  children?: NavLink[];
 }
 
 interface HeaderProps {
@@ -25,11 +26,30 @@ interface HeaderProps {
 
 const defaultNavLinks: NavLink[] = [
   { label: 'Home', route: '/' },
-  { label: 'Rooms & Rates', route: '/rooms-and-rates' },
+  {
+    label: 'Rooms & Rates',
+    route: '/rooms-and-rates',
+    children: [
+      { label: 'All Rooms & Rates', route: '/rooms-and-rates' },
+      { label: 'Luxury Room', route: '/luxury-room' },
+      { label: 'Deluxe Room', route: '/deluxe-room' },
+      { label: 'Basic Single Room', route: '/basic-single-room' },
+      { label: 'Basic Double Room', route: '/basic-double-room' },
+    ],
+  },
   { label: 'Amenities', route: '/amenities' },
   { label: 'Gallery', route: '/gallery' },
-  { label: 'Explore', route: '/unadilla-ga' },
+  {
+    label: 'Explore',
+    route: '/unadilla-ga',
+    children: [
+      { label: 'Unadilla, GA', route: '/unadilla-ga' },
+      { label: 'Nearby Cities', route: '/nearby-cities' },
+      { label: 'I-75 Road Trip Guide', route: '/i-75-road-trip-guide' },
+    ],
+  },
   { label: 'Reviews', route: '/reviews' },
+  { label: 'Policies', route: '/policies' },
   { label: 'Contact', route: '/contact-and-location' },
   { label: 'Book Now', route: '/book-now' },
 ];
@@ -39,13 +59,15 @@ export default function Header({
   tagline = "Jimss Lodging LLC",
   phoneNumber = '+1 (478) 783-0000',
   navLinks = defaultNavLinks,
-  logoSrc,
+  logoSrc = '/hotel/exterior/brand-scottish-inns.png',
   transparentOverlay = false,
   className,
-  navFontFamily = 'Jost, sans-serif',
+  navFontFamily = 'var(--font-barlow-condensed), sans-serif',
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -65,13 +87,18 @@ export default function Header({
   const mainLinks = navLinks.filter((l) => l.label !== 'Book Now');
   const ctaLink = navLinks.find((l) => l.label === 'Book Now');
   const overlayActive = transparentOverlay && !scrolled;
+  // While floating transparently over a hero image, text must read light (with a
+  // dark drop-shadow for legibility over bright photos); once the bar solidifies
+  // to its #F8F5F0 background, text switches to dark.
+  const navTextColor = overlayActive ? '#F8F5F0' : '#222222';
+  const navTextShadow = overlayActive ? '0 1px 6px rgba(0,0,0,0.45)' : 'none';
 
   return (
     <>
       <header
         className={className}
         style={{
-          backgroundColor: overlayActive ? 'transparent' : scrolled ? 'rgba(45,74,53,0.98)' : '#2D4A35',
+          backgroundColor: overlayActive ? 'transparent' : scrolled ? 'rgba(248,245,240,0.98)' : '#F8F5F0',
           transition: 'background-color 0.3s ease, box-shadow 0.3s ease',
           boxShadow: overlayActive ? 'none' : scrolled ? '0 4px 24px rgba(0,0,0,0.18)' : '0 2px 8px rgba(0,0,0,0.10)',
           fontFamily: navFontFamily,
@@ -91,7 +118,7 @@ export default function Header({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            height: '72px',
+            height: '88px',
           }}
         >
           {/* Logo / Brand */}
@@ -100,7 +127,7 @@ export default function Header({
               <img
                 src={logoSrc}
                 alt={`${businessName} logo`}
-                style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
+                style={{ height: '64px', width: 'auto', objectFit: 'contain' }}
               />
             ) : (
               <div
@@ -118,8 +145,8 @@ export default function Header({
               >
                 <span
                   style={{
-                    fontFamily: 'Cormorant Garamond, serif',
-                    color: '#2D4A35',
+                    fontFamily: 'var(--font-barlow-condensed), sans-serif',
+                    color: '#222222',
                     fontWeight: 700,
                     fontSize: '1.15rem',
                     lineHeight: 1,
@@ -129,32 +156,36 @@ export default function Header({
                 </span>
               </div>
             )}
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span
-                style={{
-                  fontFamily: 'Cormorant Garamond, serif',
-                  color: '#F5F0E8',
-                  fontSize: '1.35rem',
-                  fontWeight: 600,
-                  lineHeight: 1.1,
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {businessName}
-              </span>
-              <span
-                style={{
-                  color: '#C9A96E',
-                  fontSize: '0.6rem',
-                  letterSpacing: '0.18em',
-                  fontWeight: 400,
-                  textTransform: 'uppercase',
-                  marginTop: '0.1rem',
-                }}
-              >
-                {tagline}
-              </span>
-            </div>
+            {!logoSrc && (
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-barlow-condensed), sans-serif',
+                    color: navTextColor,
+                    textShadow: navTextShadow,
+                    fontSize: '1.35rem',
+                    fontWeight: 600,
+                    lineHeight: 1.1,
+                    letterSpacing: '0.04em',
+                    transition: 'color 0.3s ease',
+                  }}
+                >
+                  {businessName}
+                </span>
+                <span
+                  style={{
+                    color: '#C9A96E',
+                    fontSize: '0.6rem',
+                    letterSpacing: '0.18em',
+                    fontWeight: 400,
+                    textTransform: 'uppercase',
+                    marginTop: '0.1rem',
+                  }}
+                >
+                  {tagline}
+                </span>
+              </div>
+            )}
           </Link>
 
           {/* Desktop Nav */}
@@ -167,34 +198,119 @@ export default function Header({
             aria-label="Main navigation"
             className="desktop-nav"
           >
-            {mainLinks.map((link) => (
-              <Link
-                key={link.route}
-                href={link.route}
-                style={{
-                  color: '#F5F0E8',
-                  textDecoration: 'none',
-                  fontSize: '0.88rem',
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  fontWeight: 500,
-                  padding: '0.45rem 0.65rem',
-                  borderRadius: '0.25rem',
-                  transition: 'color 0.2s ease, background-color 0.2s ease',
-                  whiteSpace: 'nowrap',
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = '#C9A96E';
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'rgba(201,169,110,0.1)';
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.color = '#F5F0E8';
-                  (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
-                }}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {mainLinks.map((link) =>
+              link.children ? (
+                <div
+                  key={link.route}
+                  style={{ position: 'relative' }}
+                  onMouseEnter={() => setOpenDropdown(link.route)}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                >
+                  <Link
+                    href={link.route}
+                    style={{
+                      color: navTextColor,
+                      textShadow: navTextShadow,
+                      textDecoration: 'none',
+                      fontSize: '0.88rem',
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      fontWeight: 500,
+                      padding: '0.45rem 0.65rem',
+                      borderRadius: '0.25rem',
+                      transition: 'color 0.2s ease, background-color 0.2s ease',
+                      whiteSpace: 'nowrap',
+                      display: 'inline-block',
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLAnchorElement).style.color = '#C9A96E';
+                      (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'rgba(201,169,110,0.1)';
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLAnchorElement).style.color = navTextColor;
+                      (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
+                    }}
+                  >
+                    {link.label}
+                  </Link>
+                  {openDropdown === link.route && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '100%',
+                        left: 0,
+                        minWidth: '220px',
+                        backgroundColor: '#F8F5F0',
+                        border: '1px solid rgba(201,169,110,0.3)',
+                        borderRadius: '0.25rem',
+                        boxShadow: '0 12px 32px rgba(0,0,0,0.18)',
+                        padding: '0.4rem',
+                        marginTop: '0.25rem',
+                        zIndex: 1100,
+                      }}
+                    >
+                      {link.children.map((child) => (
+                        <Link
+                          key={child.route}
+                          href={child.route}
+                          style={{
+                            display: 'block',
+                            color: '#222222',
+                            textDecoration: 'none',
+                            fontSize: '0.8rem',
+                            letterSpacing: '0.08em',
+                            textTransform: 'uppercase',
+                            fontWeight: 500,
+                            padding: '0.6rem 0.75rem',
+                            borderRadius: '0.2rem',
+                            whiteSpace: 'nowrap',
+                            transition: 'color 0.2s ease, background-color 0.2s ease',
+                          }}
+                          onMouseEnter={(e) => {
+                            (e.currentTarget as HTMLAnchorElement).style.color = '#C9A96E';
+                            (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'rgba(201,169,110,0.12)';
+                          }}
+                          onMouseLeave={(e) => {
+                            (e.currentTarget as HTMLAnchorElement).style.color = '#222222';
+                            (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
+                          }}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={link.route}
+                  href={link.route}
+                  style={{
+                    color: navTextColor,
+                    textShadow: navTextShadow,
+                    textDecoration: 'none',
+                    fontSize: '0.88rem',
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    fontWeight: 500,
+                    padding: '0.45rem 0.65rem',
+                    borderRadius: '0.25rem',
+                    transition: 'color 0.2s ease, background-color 0.2s ease',
+                    whiteSpace: 'nowrap',
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = '#C9A96E';
+                    (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'rgba(201,169,110,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = navTextColor;
+                    (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
+                  }}
+                >
+                  {link.label}
+                </Link>
+              )
+            )}
 
             {ctaLink && (
               <Link
@@ -202,7 +318,7 @@ export default function Header({
                 style={{
                   marginLeft: '0.5rem',
                   backgroundColor: '#C9A96E',
-                  color: '#1C1C1C',
+                  color: '#222222',
                   textDecoration: 'none',
                   fontSize: '0.85rem',
                   letterSpacing: '0.18em',
@@ -251,16 +367,6 @@ export default function Header({
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-
-        {/* Decorative gold line */}
-        <div
-          style={{
-            display: overlayActive ? 'none' : 'block',
-            height: '2px',
-            background: 'linear-gradient(90deg, transparent 0%, #C9A96E 30%, #C9A96E 70%, transparent 100%)',
-            opacity: 0.6,
-          }}
-        />
       </header>
 
       {/* Mobile Drawer Overlay */}
@@ -285,14 +391,14 @@ export default function Header({
           right: 0,
           height: '100vh',
           width: '290px',
-          backgroundColor: '#2D4A35',
+          backgroundColor: '#F8F5F0',
           zIndex: 1001,
           transform: mobileOpen ? 'translateX(0)' : 'translateX(100%)',
           transition: 'transform 0.32s cubic-bezier(0.4,0,0.2,1)',
           display: 'flex',
           flexDirection: 'column',
           overflowY: 'auto',
-          boxShadow: '-4px 0 24px rgba(0,0,0,0.3)',
+          boxShadow: '-4px 0 24px rgba(0,0,0,0.18)',
         }}
         role="dialog"
         aria-modal="true"
@@ -309,28 +415,38 @@ export default function Header({
           }}
         >
           <div>
-            <div
-              style={{
-                fontFamily: 'Cormorant Garamond, serif',
-                color: '#F5F0E8',
-                fontSize: '1.2rem',
-                fontWeight: 600,
-                letterSpacing: '0.04em',
-              }}
-            >
-              {businessName}
-            </div>
-            <div
-              style={{
-                color: '#C9A96E',
-                fontSize: '0.58rem',
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                marginTop: '0.15rem',
-              }}
-            >
-              {tagline}
-            </div>
+            {logoSrc ? (
+              <img
+                src={logoSrc}
+                alt={`${businessName} logo`}
+                style={{ height: '52px', width: 'auto', objectFit: 'contain', display: 'block' }}
+              />
+            ) : (
+              <>
+                <div
+                  style={{
+                    fontFamily: 'var(--font-barlow-condensed), sans-serif',
+                    color: '#222222',
+                    fontSize: '1.2rem',
+                    fontWeight: 600,
+                    letterSpacing: '0.04em',
+                  }}
+                >
+                  {businessName}
+                </div>
+                <div
+                  style={{
+                    color: '#C9A96E',
+                    fontSize: '0.58rem',
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    marginTop: '0.3rem',
+                  }}
+                >
+                  {tagline}
+                </div>
+              </>
+            )}
           </div>
           <button
             onClick={() => setMobileOpen(false)}
@@ -360,33 +476,87 @@ export default function Header({
           aria-label="Mobile navigation"
         >
           {mainLinks.map((link, idx) => (
-            <Link
+            <div
               key={link.route}
-              href={link.route}
-              onClick={() => setMobileOpen(false)}
-              style={{
-                color: '#F5F0E8',
-                textDecoration: 'none',
-                fontSize: '0.8rem',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                fontWeight: 500,
-                padding: '0.875rem 1.5rem',
-                borderBottom: idx < mainLinks.length - 1 ? '1px solid rgba(201,169,110,0.1)' : 'none',
-                transition: 'color 0.2s ease, background-color 0.2s ease',
-                display: 'block',
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = '#C9A96E';
-                (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'rgba(201,169,110,0.08)';
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.color = '#F5F0E8';
-                (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
-              }}
+              style={{ borderBottom: idx < mainLinks.length - 1 ? '1px solid rgba(201,169,110,0.1)' : 'none' }}
             >
-              {link.label}
-            </Link>
+              <div style={{ display: 'flex', alignItems: 'stretch' }}>
+                <Link
+                  href={link.route}
+                  onClick={() => setMobileOpen(false)}
+                  style={{
+                    flex: 1,
+                    color: '#222222',
+                    textDecoration: 'none',
+                    fontSize: '0.8rem',
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    fontWeight: 500,
+                    padding: '0.875rem 1.5rem',
+                    transition: 'color 0.2s ease, background-color 0.2s ease',
+                    display: 'block',
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = '#C9A96E';
+                    (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'rgba(201,169,110,0.08)';
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.color = '#222222';
+                    (e.currentTarget as HTMLAnchorElement).style.backgroundColor = 'transparent';
+                  }}
+                >
+                  {link.label}
+                </Link>
+                {link.children && (
+                  <button
+                    onClick={() =>
+                      setOpenMobileSubmenu(openMobileSubmenu === link.route ? null : link.route)
+                    }
+                    aria-label={`Toggle ${link.label} submenu`}
+                    aria-expanded={openMobileSubmenu === link.route}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#C9A96E',
+                      padding: '0 1.25rem',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      transform: openMobileSubmenu === link.route ? 'rotate(180deg)' : 'none',
+                      transition: 'transform 0.2s ease',
+                    }}
+                  >
+                    <ChevronDown size={16} />
+                  </button>
+                )}
+              </div>
+              {link.children && openMobileSubmenu === link.route && (
+                <div style={{ backgroundColor: 'rgba(34,34,34,0.05)', padding: '0.25rem 0 0.5rem' }}>
+                  {link.children.map((child) => (
+                    <Link
+                      key={child.route}
+                      href={child.route}
+                      onClick={() => setMobileOpen(false)}
+                      style={{
+                        color: 'rgba(34,34,34,0.75)',
+                        textDecoration: 'none',
+                        fontSize: '0.72rem',
+                        letterSpacing: '0.1em',
+                        textTransform: 'uppercase',
+                        fontWeight: 500,
+                        padding: '0.65rem 2.25rem',
+                        display: 'block',
+                        transition: 'color 0.2s ease',
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = '#C9A96E')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(34,34,34,0.75)')}
+                    >
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </nav>
 
@@ -400,7 +570,7 @@ export default function Header({
                 display: 'block',
                 textAlign: 'center',
                 backgroundColor: '#C9A96E',
-                color: '#1C1C1C',
+                color: '#222222',
                 textDecoration: 'none',
                 fontSize: '0.72rem',
                 letterSpacing: '0.18em',

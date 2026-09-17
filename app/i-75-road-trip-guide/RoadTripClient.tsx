@@ -135,7 +135,7 @@ export default function RoadTripClient({ faqData }: Props) {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(160deg, rgba(28,28,28,0.78) 0%, rgba(45,74,53,0.65) 55%, rgba(28,28,28,0.82) 100%)",
+              "linear-gradient(160deg, rgba(34,34,34,0.78) 0%, rgba(34,34,34,0.65) 55%, rgba(34,34,34,0.82) 100%)",
             zIndex: 1,
           }}
         />
@@ -173,8 +173,8 @@ export default function RoadTripClient({ faqData }: Props) {
 
           <h1
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2.8rem, 7vw, 5.5rem)",
               fontWeight: 700,
               lineHeight: 1.1,
@@ -191,7 +191,7 @@ export default function RoadTripClient({ faqData }: Props) {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.88)",
+              color: "rgba(248,245,240,0.88)",
               fontSize: "clamp(1rem, 2vw, 1.25rem)",
               maxWidth: "660px",
               lineHeight: 1.75,
@@ -208,7 +208,7 @@ export default function RoadTripClient({ faqData }: Props) {
               href="/book-now"
               style={{
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 700,
@@ -226,14 +226,14 @@ export default function RoadTripClient({ faqData }: Props) {
             <a
               href="#guide-intro"
               style={{
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 600,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
                 textDecoration: "none",
-                border: "1px solid rgba(245,240,232,0.45)",
+                border: "1px solid rgba(248,245,240,0.45)",
                 padding: "0.9rem 2.25rem",
                 borderRadius: "0.25rem",
                 display: "inline-block",
@@ -254,7 +254,7 @@ export default function RoadTripClient({ faqData }: Props) {
               <div
                 key={city.label}
                 style={{
-                  backgroundColor: "rgba(245,240,232,0.1)",
+                  backgroundColor: "rgba(248,245,240,0.1)",
                   border: "1px solid rgba(201,169,110,0.35)",
                   borderRadius: "0.25rem",
                   padding: "0.6rem 1.2rem",
@@ -264,7 +264,7 @@ export default function RoadTripClient({ faqData }: Props) {
               >
                 <div
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
+                    fontFamily: "var(--font-gilda-display), serif",
                     color: "#C9A96E",
                     fontSize: "1rem",
                     fontWeight: 600,
@@ -275,7 +275,7 @@ export default function RoadTripClient({ faqData }: Props) {
                 <div
                   style={{
                     fontFamily: "Jost, sans-serif",
-                    color: "rgba(245,240,232,0.75)",
+                    color: "rgba(248,245,240,0.75)",
                     fontSize: "0.65rem",
                     letterSpacing: "0.14em",
                     textTransform: "uppercase",
@@ -305,7 +305,7 @@ export default function RoadTripClient({ faqData }: Props) {
             <div>
               <h2
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
+                  fontFamily: "var(--font-gilda-display), serif",
                   color: "#C9A96E",
                   fontSize: "1.5rem",
                   fontWeight: 600,
@@ -318,7 +318,7 @@ export default function RoadTripClient({ faqData }: Props) {
               <p
                 style={{
                   fontFamily: "Jost, sans-serif",
-                  color: "rgba(245,240,232,0.88)",
+                  color: "rgba(248,245,240,0.88)",
                   fontSize: "0.97rem",
                   lineHeight: 1.85,
                   margin: 0,
@@ -352,8 +352,8 @@ export default function RoadTripClient({ faqData }: Props) {
             </div>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#2D4A35",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 fontWeight: 700,
                 lineHeight: 1.2,
@@ -365,7 +365,7 @@ export default function RoadTripClient({ faqData }: Props) {
             <div
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontSize: "0.97rem",
                 lineHeight: 1.85,
                 display: "flex",
@@ -396,7 +396,7 @@ export default function RoadTripClient({ faqData }: Props) {
                 position: "absolute",
                 bottom: "-1.5rem",
                 left: "-1.5rem",
-                backgroundColor: "#2D4A35",
+                backgroundColor: "#222222",
                 borderRadius: "0.25rem",
                 padding: "1.25rem 1.75rem",
                 boxShadow: "0 8px 24px rgba(0,0,0,0.2)",
@@ -404,7 +404,7 @@ export default function RoadTripClient({ faqData }: Props) {
             >
               <div
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
+                  fontFamily: "var(--font-gilda-display), serif",
                   color: "#C9A96E",
                   fontSize: "2.5rem",
                   fontWeight: 700,
@@ -416,7 +416,7 @@ export default function RoadTripClient({ faqData }: Props) {
               <div
                 style={{
                   fontFamily: "Jost, sans-serif",
-                  color: "rgba(245,240,232,0.8)",
+                  color: "rgba(248,245,240,0.8)",
                   fontSize: "0.7rem",
                   letterSpacing: "0.14em",
                   textTransform: "uppercase",
@@ -451,8 +451,8 @@ export default function RoadTripClient({ faqData }: Props) {
           </div>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(1.9rem, 4vw, 2.9rem)",
               fontWeight: 700,
               lineHeight: 1.2,
@@ -464,7 +464,7 @@ export default function RoadTripClient({ faqData }: Props) {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.75)",
+              color: "rgba(248,245,240,0.75)",
               fontSize: "0.97rem",
               maxWidth: "560px",
               margin: "0 auto",
@@ -487,7 +487,7 @@ export default function RoadTripClient({ faqData }: Props) {
             { city: "Atlanta", state: "GA", note: "I-75 North Start", color: "#C9A96E" },
             { city: "Macon", state: "GA", note: "~50 mi south", color: "#C9A96E" },
             { city: "Perry", state: "GA", note: "~70 mi south", color: "#C9A96E" },
-            { city: "Unadilla", state: "GA", note: "★ Your Rest Stop", color: "#2D4A35", highlight: true },
+            { city: "Unadilla", state: "GA", note: "★ Your Rest Stop", color: "#222222", highlight: true },
             { city: "Cordele", state: "GA", note: "~160 mi south", color: "#C9A96E" },
             { city: "Valdosta", state: "GA", note: "~260 mi south", color: "#C9A96E" },
           ].map((stop, idx) => (
@@ -513,14 +513,14 @@ export default function RoadTripClient({ faqData }: Props) {
               >
                 <MapPin
                   size={stop.highlight ? 22 : 16}
-                  color={stop.highlight ? "#2D4A35" : "#C9A96E"}
+                  color={stop.highlight ? "#222222" : "#C9A96E"}
                   strokeWidth={2}
                 />
               </div>
               <div
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
-                  color: stop.highlight ? "#C9A96E" : "#F5F0E8",
+                  fontFamily: "var(--font-gilda-display), serif",
+                  color: stop.highlight ? "#C9A96E" : "#F8F5F0",
                   fontSize: stop.highlight ? "1.15rem" : "1rem",
                   fontWeight: 700,
                   lineHeight: 1.1,
@@ -531,7 +531,7 @@ export default function RoadTripClient({ faqData }: Props) {
               <div
                 style={{
                   fontFamily: "Jost, sans-serif",
-                  color: "rgba(245,240,232,0.55)",
+                  color: "rgba(248,245,240,0.55)",
                   fontSize: "0.68rem",
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
@@ -561,7 +561,7 @@ export default function RoadTripClient({ faqData }: Props) {
           />
           <div
             className="absolute inset-0"
-            style={{ background: "linear-gradient(180deg, transparent 50%, rgba(45,74,53,0.7) 100%)" }}
+            style={{ background: "linear-gradient(180deg, transparent 50%, rgba(34,34,34,0.7) 100%)" }}
           />
           <div
             className="absolute bottom-4 left-4 right-4 text-center"
@@ -595,7 +595,7 @@ export default function RoadTripClient({ faqData }: Props) {
                 position: "absolute",
                 top: "1.5rem",
                 right: "-1.25rem",
-                backgroundColor: "#2D4A35",
+                backgroundColor: "#222222",
                 borderRadius: "0.25rem",
                 padding: "1.25rem 1.5rem",
                 boxShadow: "0 8px 24px rgba(0,0,0,0.2)",
@@ -609,10 +609,10 @@ export default function RoadTripClient({ faqData }: Props) {
                   { val: "~130 mi", label: "to Atlanta" },
                 ].map((stat) => (
                   <div key={stat.label}>
-                    <div style={{ fontFamily: "Cormorant Garamond, serif", color: "#C9A96E", fontSize: "1.4rem", fontWeight: 700 }}>
+                    <div style={{ fontFamily: "var(--font-gilda-display), serif", color: "#C9A96E", fontSize: "1.4rem", fontWeight: 700 }}>
                       {stat.val}
                     </div>
-                    <div style={{ fontFamily: "Jost, sans-serif", color: "rgba(245,240,232,0.65)", fontSize: "0.65rem", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                    <div style={{ fontFamily: "Jost, sans-serif", color: "rgba(248,245,240,0.65)", fontSize: "0.65rem", letterSpacing: "0.14em", textTransform: "uppercase" }}>
                       {stat.label}
                     </div>
                   </div>
@@ -639,8 +639,8 @@ export default function RoadTripClient({ faqData }: Props) {
             </div>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#2D4A35",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
                 fontSize: "clamp(2rem, 4vw, 2.9rem)",
                 fontWeight: 700,
                 lineHeight: 1.2,
@@ -652,7 +652,7 @@ export default function RoadTripClient({ faqData }: Props) {
             <p
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontSize: "0.97rem",
                 lineHeight: 1.85,
                 marginBottom: "1rem",
@@ -663,7 +663,7 @@ export default function RoadTripClient({ faqData }: Props) {
             <p
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontSize: "0.97rem",
                 lineHeight: 1.85,
                 marginBottom: "1.5rem",
@@ -689,13 +689,13 @@ export default function RoadTripClient({ faqData }: Props) {
                     boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
                   }}
                 >
-                  <div style={{ fontFamily: "Jost, sans-serif", color: "#2D4A35", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "0.35rem" }}>
+                  <div style={{ fontFamily: "Jost, sans-serif", color: "#222222", fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: "0.35rem" }}>
                     {item.city}
                   </div>
-                  <div style={{ fontFamily: "Cormorant Garamond, serif", color: "#C9A96E", fontSize: "1.25rem", fontWeight: 700 }}>
+                  <div style={{ fontFamily: "var(--font-gilda-display), serif", color: "#C9A96E", fontSize: "1.25rem", fontWeight: 700 }}>
                     {item.dist}
                   </div>
-                  <div style={{ fontFamily: "Jost, sans-serif", color: "rgba(28,28,28,0.55)", fontSize: "0.72rem", marginTop: "0.2rem" }}>
+                  <div style={{ fontFamily: "Jost, sans-serif", color: "rgba(34,34,34,0.55)", fontSize: "0.72rem", marginTop: "0.2rem" }}>
                     {item.time}
                   </div>
                 </div>
@@ -726,8 +726,8 @@ export default function RoadTripClient({ faqData }: Props) {
           </div>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.9rem, 4vw, 2.9rem)",
               fontWeight: 700,
               lineHeight: 1.2,
@@ -756,12 +756,12 @@ export default function RoadTripClient({ faqData }: Props) {
                   <div className={`flex-1 ${isLeft ? "md:text-right" : "md:text-left"}`}>
                     <div
                       style={{
-                        backgroundColor: city.highlight ? "#2D4A35" : "white",
+                        backgroundColor: city.highlight ? "#222222" : "white",
                         border: city.highlight ? "none" : "1px solid rgba(201,169,110,0.2)",
                         borderRadius: "0.25rem",
                         padding: "1.5rem 2rem",
                         boxShadow: city.highlight
-                          ? "0 8px 32px rgba(45,74,53,0.25)"
+                          ? "0 8px 32px rgba(34,34,34,0.25)"
                           : "0 4px 16px rgba(0,0,0,0.06)",
                       }}
                     >
@@ -769,8 +769,8 @@ export default function RoadTripClient({ faqData }: Props) {
                         <span style={{ fontSize: "1.5rem" }} role="img" aria-hidden="true">{city.icon}</span>
                         <h3
                           style={{
-                            fontFamily: "Cormorant Garamond, serif",
-                            color: city.highlight ? "#C9A96E" : "#2D4A35",
+                            fontFamily: "var(--font-gilda-display), serif",
+                            color: city.highlight ? "#C9A96E" : "#222222",
                             fontSize: "1.5rem",
                             fontWeight: 700,
                             margin: 0,
@@ -790,11 +790,11 @@ export default function RoadTripClient({ faqData }: Props) {
                         >
                           {city.distance}
                         </span>
-                        <span style={{ fontFamily: "Jost, sans-serif", color: city.highlight ? "rgba(245,240,232,0.55)" : "rgba(28,28,28,0.45)", fontSize: "0.8rem" }}>
+                        <span style={{ fontFamily: "Jost, sans-serif", color: city.highlight ? "rgba(248,245,240,0.55)" : "rgba(34,34,34,0.45)", fontSize: "0.8rem" }}>
                           {city.time}
                         </span>
                       </div>
-                      <p style={{ fontFamily: "Jost, sans-serif", color: city.highlight ? "rgba(245,240,232,0.82)" : "rgba(28,28,28,0.7)", fontSize: "0.9rem", lineHeight: 1.75, margin: 0 }}>
+                      <p style={{ fontFamily: "Jost, sans-serif", color: city.highlight ? "rgba(248,245,240,0.82)" : "rgba(34,34,34,0.7)", fontSize: "0.9rem", lineHeight: 1.75, margin: 0 }}>
                         {city.note}
                       </p>
                     </div>
@@ -807,13 +807,13 @@ export default function RoadTripClient({ faqData }: Props) {
                       width: "44px",
                       height: "44px",
                       borderRadius: "50%",
-                      backgroundColor: city.highlight ? "#C9A96E" : "#F5F0E8",
+                      backgroundColor: city.highlight ? "#C9A96E" : "#F8F5F0",
                       border: `3px solid ${city.highlight ? "#C9A96E" : "rgba(201,169,110,0.4)"}`,
                       zIndex: 1,
                       boxShadow: city.highlight ? "0 0 0 6px rgba(201,169,110,0.15)" : "none",
                     }}
                   >
-                    <MapPin size={18} color={city.highlight ? "#2D4A35" : "#C9A96E"} strokeWidth={2} />
+                    <MapPin size={18} color={city.highlight ? "#222222" : "#C9A96E"} strokeWidth={2} />
                   </div>
 
                   {/* Spacer for alternating layout */}
@@ -846,8 +846,8 @@ export default function RoadTripClient({ faqData }: Props) {
           </div>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.9rem, 4vw, 2.9rem)",
               fontWeight: 700,
               lineHeight: 1.2,
@@ -859,7 +859,7 @@ export default function RoadTripClient({ faqData }: Props) {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(28,28,28,0.65)",
+              color: "rgba(34,34,34,0.65)",
               fontSize: "0.97rem",
               maxWidth: "560px",
               margin: "0 auto",
@@ -889,7 +889,7 @@ export default function RoadTripClient({ faqData }: Props) {
                     width: "48px",
                     height: "48px",
                     borderRadius: "0.25rem",
-                    backgroundColor: "#F5F0E8",
+                    backgroundColor: "#F8F5F0",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -900,8 +900,8 @@ export default function RoadTripClient({ faqData }: Props) {
                 </div>
                 <h3
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    color: "#2D4A35",
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: "#222222",
                     fontSize: "1.3rem",
                     fontWeight: 700,
                     marginBottom: "0.75rem",
@@ -913,7 +913,7 @@ export default function RoadTripClient({ faqData }: Props) {
                 <p
                   style={{
                     fontFamily: "Jost, sans-serif",
-                    color: "rgba(28,28,28,0.72)",
+                    color: "rgba(34,34,34,0.72)",
                     fontSize: "0.9rem",
                     lineHeight: 1.78,
                     margin: 0,
@@ -948,8 +948,8 @@ export default function RoadTripClient({ faqData }: Props) {
             </div>
             <h2
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#F5F0E8",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#F8F5F0",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 fontWeight: 700,
                 lineHeight: 1.2,
@@ -961,7 +961,7 @@ export default function RoadTripClient({ faqData }: Props) {
             <p
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "rgba(245,240,232,0.82)",
+                color: "rgba(248,245,240,0.82)",
                 fontSize: "0.97rem",
                 lineHeight: 1.85,
                 marginBottom: "1rem",
@@ -972,7 +972,7 @@ export default function RoadTripClient({ faqData }: Props) {
             <p
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "rgba(245,240,232,0.82)",
+                color: "rgba(248,245,240,0.82)",
                 fontSize: "0.97rem",
                 lineHeight: 1.85,
                 marginBottom: "2rem",
@@ -994,7 +994,7 @@ export default function RoadTripClient({ faqData }: Props) {
                   <span
                     style={{
                       fontFamily: "Jost, sans-serif",
-                      color: "rgba(245,240,232,0.85)",
+                      color: "rgba(248,245,240,0.85)",
                       fontSize: "0.9rem",
                       lineHeight: 1.65,
                     }}
@@ -1010,7 +1010,7 @@ export default function RoadTripClient({ faqData }: Props) {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 700,
@@ -1046,11 +1046,11 @@ export default function RoadTripClient({ faqData }: Props) {
                 boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
               }}
             >
-              <BedDouble size={22} color="#1C1C1C" strokeWidth={1.5} />
+              <BedDouble size={22} color="#222222" strokeWidth={1.5} />
               <div
                 style={{
                   fontFamily: "Jost, sans-serif",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontSize: "0.65rem",
                   letterSpacing: "0.14em",
                   textTransform: "uppercase",
@@ -1070,16 +1070,16 @@ export default function RoadTripClient({ faqData }: Props) {
       <Section background="white" paddingSize="md" maxWidth="xl">
         <div
           style={{
-            backgroundColor: "#F5F0E8",
+            backgroundColor: "#F8F5F0",
             borderRadius: "0.25rem",
             padding: "2.5rem 3rem",
-            borderLeft: "4px solid #2D4A35",
+            borderLeft: "4px solid #222222",
           }}
         >
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "1.75rem",
               fontWeight: 700,
               marginBottom: "1rem",
@@ -1090,7 +1090,7 @@ export default function RoadTripClient({ faqData }: Props) {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(28,28,28,0.8)",
+              color: "rgba(34,34,34,0.8)",
               fontSize: "0.97rem",
               lineHeight: 1.85,
               margin: 0,
@@ -1102,90 +1102,104 @@ export default function RoadTripClient({ faqData }: Props) {
       </Section>
 
       {/* ── FAQ Accordion ── */}
-      <Section background="default" paddingSize="lg" maxWidth="xl">
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-3 mb-5">
-            <span style={{ height: "1px", width: "32px", backgroundColor: "#C9A96E", display: "block" }} />
-            <span
-              style={{
-                fontFamily: "Jost, sans-serif",
-                color: "#C9A96E",
-                fontSize: "0.65rem",
-                letterSpacing: "0.24em",
-                textTransform: "uppercase",
-                fontWeight: 600,
-              }}
-            >
-              Frequently Asked Questions
-            </span>
-            <span style={{ height: "1px", width: "32px", backgroundColor: "#C9A96E", display: "block" }} />
-          </div>
-          <h2
+      <section className="relative w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src="/hotel/exterior/qndabg.png" alt="" aria-hidden="true" className="w-full h-full object-cover" />
+          <div
+            className="absolute inset-0"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
-              fontSize: "clamp(1.9rem, 4vw, 2.9rem)",
-              fontWeight: 700,
-              lineHeight: 1.2,
+              background:
+                "linear-gradient(90deg, rgba(250,248,244,0.96) 0%, rgba(250,248,244,0.88) 45%, rgba(250,248,244,0.55) 100%)",
             }}
-          >
-            Road Trip & Stay Questions
-          </h2>
+          />
         </div>
 
-        <div className="max-w-3xl mx-auto flex flex-col gap-3">
-          {faqData.map((faq, idx) => (
-            <div
-              key={idx}
-              style={{
-                backgroundColor: "white",
-                borderRadius: "0.25rem",
-                border: "1px solid rgba(201,169,110,0.2)",
-                overflow: "hidden",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-              }}
-            >
-              <button
-                onClick={() => toggleFaq(idx)}
-                aria-expanded={openFaq === idx}
-                className="w-full text-left flex items-center justify-between gap-4 p-6"
+        <div className="relative z-10 max-w-3xl mx-auto px-6 py-20 md:py-28">
+          <div className="text-center mb-10">
+            <div className="flex items-center justify-center gap-3 mb-5">
+              <span style={{ height: "1px", width: "32px", backgroundColor: "#C9A96E", display: "block" }} />
+              <span
                 style={{
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  fontFamily: "Cormorant Garamond, serif",
-                  color: "#2D4A35",
-                  fontSize: "1.15rem",
+                  fontFamily: "Jost, sans-serif",
+                  color: "#C9A96E",
+                  fontSize: "0.65rem",
+                  letterSpacing: "0.24em",
+                  textTransform: "uppercase",
                   fontWeight: 600,
-                  lineHeight: 1.3,
                 }}
               >
-                <span>{faq.question}</span>
-                {openFaq === idx ? (
-                  <ChevronUp size={20} color="#C9A96E" strokeWidth={2} className="shrink-0" />
-                ) : (
-                  <ChevronDown size={20} color="#C9A96E" strokeWidth={2} className="shrink-0" />
-                )}
-              </button>
-              {openFaq === idx && (
-                <div
+                Frequently Asked Questions
+              </span>
+              <span style={{ height: "1px", width: "32px", backgroundColor: "#C9A96E", display: "block" }} />
+            </div>
+            <h2
+              style={{
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
+                fontSize: "clamp(1.9rem, 4vw, 2.9rem)",
+                fontWeight: 700,
+                lineHeight: 1.2,
+              }}
+            >
+              Road Trip & Stay Questions
+            </h2>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {faqData.map((faq, idx) => (
+              <div
+                key={idx}
+                style={{
+                  backgroundColor: "rgba(255,255,255,0.9)",
+                  backdropFilter: "blur(6px)",
+                  borderRadius: "0.5rem",
+                  border: "1px solid rgba(201,169,110,0.2)",
+                  overflow: "hidden",
+                  boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
+                }}
+              >
+                <button
+                  onClick={() => toggleFaq(idx)}
+                  aria-expanded={openFaq === idx}
+                  className="w-full text-left flex items-center justify-between gap-4 p-6"
                   style={{
-                    padding: "0 1.5rem 1.5rem",
-                    fontFamily: "Jost, sans-serif",
-                    color: "rgba(28,28,28,0.78)",
-                    fontSize: "0.93rem",
-                    lineHeight: 1.8,
-                    borderTop: "1px solid rgba(201,169,110,0.15)",
-                    paddingTop: "1.25rem",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: "#222222",
+                    fontSize: "1.15rem",
+                    fontWeight: 600,
+                    lineHeight: 1.3,
                   }}
                 >
-                  {faq.answer}
-                </div>
-              )}
-            </div>
-          ))}
+                  <span>{faq.question}</span>
+                  {openFaq === idx ? (
+                    <ChevronUp size={20} color="#C9A96E" strokeWidth={2} className="shrink-0" />
+                  ) : (
+                    <ChevronDown size={20} color="#C9A96E" strokeWidth={2} className="shrink-0" />
+                  )}
+                </button>
+                {openFaq === idx && (
+                  <div
+                    style={{
+                      padding: "0 1.5rem 1.5rem",
+                      fontFamily: "Jost, sans-serif",
+                      color: "rgba(34,34,34,0.78)",
+                      fontSize: "0.93rem",
+                      lineHeight: 1.8,
+                      borderTop: "1px solid rgba(201,169,110,0.15)",
+                      paddingTop: "1.25rem",
+                    }}
+                  >
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* ── Final Booking CTA ── */}
       <section
@@ -1202,7 +1216,7 @@ export default function RoadTripClient({ faqData }: Props) {
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(135deg, rgba(45,74,53,0.92) 0%, rgba(28,28,28,0.88) 100%)",
+            background: "linear-gradient(135deg, rgba(34,34,34,0.92) 0%, rgba(34,34,34,0.88) 100%)",
             zIndex: 1,
           }}
         />
@@ -1217,8 +1231,8 @@ export default function RoadTripClient({ faqData }: Props) {
           </div>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2.2rem, 5vw, 3.75rem)",
               fontWeight: 700,
               lineHeight: 1.15,
@@ -1232,7 +1246,7 @@ export default function RoadTripClient({ faqData }: Props) {
           <p
             style={{
               fontFamily: "Jost, sans-serif",
-              color: "rgba(245,240,232,0.8)",
+              color: "rgba(248,245,240,0.8)",
               fontSize: "1.05rem",
               lineHeight: 1.8,
               marginBottom: "2.5rem",
@@ -1248,7 +1262,7 @@ export default function RoadTripClient({ faqData }: Props) {
               style={{
                 display: "inline-block",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 700,
@@ -1267,7 +1281,7 @@ export default function RoadTripClient({ faqData }: Props) {
               style={{
                 display: "inline-block",
                 backgroundColor: "transparent",
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 600,
@@ -1276,7 +1290,7 @@ export default function RoadTripClient({ faqData }: Props) {
                 padding: "1rem 2.75rem",
                 borderRadius: "0.25rem",
                 textDecoration: "none",
-                border: "1px solid rgba(245,240,232,0.4)",
+                border: "1px solid rgba(248,245,240,0.4)",
               }}
             >
               View Rooms & Rates
@@ -1288,7 +1302,7 @@ export default function RoadTripClient({ faqData }: Props) {
             <span
               style={{
                 fontFamily: "Jost, sans-serif",
-                color: "rgba(245,240,232,0.55)",
+                color: "rgba(248,245,240,0.55)",
                 fontSize: "0.78rem",
                 letterSpacing: "0.1em",
               }}

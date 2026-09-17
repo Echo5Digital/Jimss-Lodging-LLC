@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import HomeClient from "./HomeClient";
 import { barlowCondensed } from "./homeFonts";
 
@@ -61,6 +62,11 @@ const lodgingBusinessSchema = {
     addressCountry: "US",
   },
   areaServed: "I-75 corridor, Unadilla, Georgia",
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "5.0",
+    reviewCount: "6",
+  },
 };
 
 export default function HomePage() {
@@ -77,11 +83,12 @@ export default function HomePage() {
       <Header
         transparentOverlay
         className={barlowCondensed.variable}
-        navFontFamily="var(--font-barlow-condensed), sans-serif"
+        navFontFamily="var(--font-gilda-display), serif"
       />
       <main>
         <HomeClient faqData={faqData} />
       </main>
+      <VisitUs />
       <Footer address="1062 Pine St, Unadilla, GA 31091" />
     </>
   );

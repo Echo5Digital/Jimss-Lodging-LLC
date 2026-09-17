@@ -34,10 +34,10 @@ const backgroundMap: Record<
   NonNullable<SectionProps["background"]>,
   string
 > = {
-  default: "bg-[#F5F0E8]",
-  secondary: "bg-[#2D4A35]",
+  default: "bg-[#F8F5F0]",
+  secondary: "bg-[#222222]",
   white: "bg-white",
-  dark: "bg-[#1C1C1C]",
+  dark: "bg-[#222222]",
   custom: "",
 };
 

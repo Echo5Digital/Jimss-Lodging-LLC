@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Section from "@/components/Section";
 import BasicSingleRoomClient from "./BasicSingleRoomClient";
@@ -89,7 +90,7 @@ export default function BasicSingleRoomPage() {
         <div
           style={{
             borderLeft: "4px solid #C9A96E",
-            backgroundColor: "#F5F0E8",
+            backgroundColor: "#F8F5F0",
             borderRadius: "0.25rem",
             padding: "1.25rem 1.5rem",
           }}
@@ -111,7 +112,7 @@ export default function BasicSingleRoomPage() {
             style={{
               fontFamily: "Jost, sans-serif",
               fontSize: "0.95rem",
-              color: "#1C1C1C",
+              color: "#222222",
               lineHeight: 1.75,
               margin: 0,
             }}
@@ -145,10 +146,10 @@ export default function BasicSingleRoomPage() {
         </p>
         <h2
           style={{
-            fontFamily: "Cormorant Garamond, serif",
+            fontFamily: "var(--font-gilda-display), serif",
             fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
             fontWeight: 600,
-            color: "#F5F0E8",
+            color: "#F8F5F0",
             letterSpacing: "0.03em",
             marginBottom: "1rem",
           }}
@@ -159,7 +160,7 @@ export default function BasicSingleRoomPage() {
           style={{
             fontFamily: "Jost, sans-serif",
             fontSize: "0.95rem",
-            color: "rgba(245,240,232,0.8)",
+            color: "rgba(248,245,240,0.8)",
             lineHeight: 1.8,
             maxWidth: "640px",
             margin: "0 auto",
@@ -184,6 +185,7 @@ export default function BasicSingleRoomPage() {
         </address>
       </Section>
 
+      <VisitUs />
       <Footer />
     </>
   );

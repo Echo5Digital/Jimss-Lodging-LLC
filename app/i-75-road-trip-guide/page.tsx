@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RoadTripClient from "./RoadTripClient";
@@ -111,7 +112,7 @@ export default function I75RoadTripGuidePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Header />
-      <div className="bg-[#F5F0E8]">
+      <div className="bg-[#F8F5F0]">
         <div className="max-w-6xl mx-auto px-4 pt-4">
           <Breadcrumbs
             items={[
@@ -122,6 +123,7 @@ export default function I75RoadTripGuidePage() {
         </div>
         <RoadTripClient faqData={faqData} />
       </div>
+      <VisitUs />
       <Footer />
     </>
   );

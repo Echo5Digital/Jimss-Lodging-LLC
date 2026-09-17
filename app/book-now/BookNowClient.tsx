@@ -49,7 +49,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
   };
 
   return (
-    <main style={{ backgroundColor: "#F5F0E8", fontFamily: "Jost, sans-serif" }}>
+    <main style={{ backgroundColor: "#F8F5F0", fontFamily: "Jost, sans-serif" }}>
       {/* ── BOOKING HERO ─────────────────────────────────────────────── */}
       <section
         style={{ position: "relative", overflow: "hidden", minHeight: "420px" }}
@@ -72,7 +72,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(135deg, rgba(45,74,53,0.88) 0%, rgba(28,28,28,0.75) 100%)",
+              "linear-gradient(135deg, rgba(34,34,34,0.88) 0%, rgba(34,34,34,0.75) 100%)",
           }}
         />
         <div
@@ -106,8 +106,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
           <h1
             id="booking-hero-heading"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
               fontWeight: 600,
               lineHeight: 1.15,
@@ -120,7 +120,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
           </h1>
           <p
             style={{
-              color: "rgba(245,240,232,0.82)",
+              color: "rgba(248,245,240,0.82)",
               fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
               lineHeight: 1.7,
               maxWidth: "560px",
@@ -138,7 +138,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
               alignItems: "center",
               gap: "0.5rem",
               backgroundColor: "#C9A96E",
-              color: "#1C1C1C",
+              color: "#222222",
               fontFamily: "Jost, sans-serif",
               fontSize: "0.72rem",
               fontWeight: 700,
@@ -161,7 +161,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
         id="booking-widget"
         aria-labelledby="booking-widget-heading"
         style={{
-          backgroundColor: "#2D4A35",
+          backgroundColor: "#222222",
           borderTop: "3px solid #C9A96E",
           borderBottom: "3px solid #C9A96E",
         }}
@@ -177,8 +177,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
             <h2
               id="booking-widget-heading"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#F5F0E8",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#F8F5F0",
                 fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
                 fontWeight: 600,
                 margin: "0 0 0.5rem",
@@ -189,7 +189,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
             </h2>
             <p
               style={{
-                color: "rgba(245,240,232,0.65)",
+                color: "rgba(248,245,240,0.65)",
                 fontSize: "0.875rem",
                 margin: 0,
               }}
@@ -253,8 +253,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                       paddingBottom: "0.75rem",
                       border: "1px solid rgba(201,169,110,0.4)",
                       borderRadius: "0.25rem",
-                      backgroundColor: "rgba(245,240,232,0.08)",
-                      color: checkIn ? "#F5F0E8" : "rgba(245,240,232,0.45)",
+                      backgroundColor: "rgba(248,245,240,0.08)",
+                      color: checkIn ? "#F8F5F0" : "rgba(248,245,240,0.45)",
                       fontSize: "0.9rem",
                       outline: "none",
                       fontFamily: "Jost, sans-serif",
@@ -308,8 +308,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                       paddingBottom: "0.75rem",
                       border: "1px solid rgba(201,169,110,0.4)",
                       borderRadius: "0.25rem",
-                      backgroundColor: "rgba(245,240,232,0.08)",
-                      color: checkOut ? "#F5F0E8" : "rgba(245,240,232,0.45)",
+                      backgroundColor: "rgba(248,245,240,0.08)",
+                      color: checkOut ? "#F8F5F0" : "rgba(248,245,240,0.45)",
                       fontSize: "0.9rem",
                       outline: "none",
                       fontFamily: "Jost, sans-serif",
@@ -360,8 +360,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                       paddingBottom: "0.75rem",
                       border: "1px solid rgba(201,169,110,0.4)",
                       borderRadius: "0.25rem",
-                      backgroundColor: "#2D4A35",
-                      color: "#F5F0E8",
+                      backgroundColor: "#222222",
+                      color: "#F8F5F0",
                       fontSize: "0.9rem",
                       outline: "none",
                       fontFamily: "Jost, sans-serif",
@@ -418,8 +418,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                       paddingBottom: "0.75rem",
                       border: "1px solid rgba(201,169,110,0.4)",
                       borderRadius: "0.25rem",
-                      backgroundColor: "#2D4A35",
-                      color: "#F5F0E8",
+                      backgroundColor: "#222222",
+                      color: "#F8F5F0",
                       fontSize: "0.9rem",
                       outline: "none",
                       fontFamily: "Jost, sans-serif",
@@ -442,7 +442,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 type="submit"
                 style={{
                   backgroundColor: "#C9A96E",
-                  color: "#1C1C1C",
+                  color: "#222222",
                   fontFamily: "Jost, sans-serif",
                   fontSize: "0.72rem",
                   fontWeight: 700,
@@ -473,7 +473,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                   border: "1px solid rgba(201,169,110,0.4)",
                   borderRadius: "0.25rem",
                   padding: "1rem 1.5rem",
-                  color: "#F5F0E8",
+                  color: "#F8F5F0",
                   fontSize: "0.875rem",
                   textAlign: "center",
                   lineHeight: 1.6,
@@ -516,8 +516,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
           </span>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
               fontWeight: 600,
               margin: "0 0 1rem",
@@ -554,27 +554,27 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
               alt: "Luxury Room, 1 King Bed at Scottish Inns Unadilla",
               badge: "Luxury Room",
               badgeBg: "#C9A96E",
-              badgeColor: "#1C1C1C",
+              badgeColor: "#222222",
               title: "Luxury Room, 1 King Bed",
               icon: Crown,
               desc: "A renovated room with one king-size bed — ideal for solo travelers or couples wanting an updated space.",
               feats: ["1 King bed", "Sleeps up to 3", "Private bathroom", "TV & Wi-Fi"],
               btnBg: "#C9A96E",
-              btnColor: "#1C1C1C",
+              btnColor: "#222222",
             },
             {
               href: "/deluxe-room",
               img: "/hotel/deluxe-room/deluxe-room-1.jpg",
               alt: "Deluxe Room at Scottish Inns Unadilla with two double beds",
               badge: "Deluxe Room",
-              badgeBg: "#2D4A35",
-              badgeColor: "#F5F0E8",
+              badgeBg: "#222222",
+              badgeColor: "#F8F5F0",
               title: "Deluxe Room",
               icon: BedDouble,
               desc: "A renovated room with two double beds — perfect for families or road-trip companions.",
               feats: ["2 Double beds", "Sleeps up to 4", "Private bathroom", "TV & Wi-Fi"],
-              btnBg: "#2D4A35",
-              btnColor: "#F5F0E8",
+              btnBg: "#222222",
+              btnColor: "#F8F5F0",
             },
             {
               href: "/basic-single-room",
@@ -582,27 +582,27 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
               alt: "Basic Single Room at Scottish Inns Unadilla with 1 king bed",
               badge: "Basic Single",
               badgeBg: "#C9A96E",
-              badgeColor: "#1C1C1C",
+              badgeColor: "#222222",
               title: "Basic Single Room",
               icon: Crown,
               desc: "Our most budget-friendly room, with one king bed — a simple, practical choice.",
               feats: ["1 King bed", "Sleeps up to 2", "Private bathroom", "TV & Wi-Fi"],
               btnBg: "#C9A96E",
-              btnColor: "#1C1C1C",
+              btnColor: "#222222",
             },
             {
               href: "/basic-double-room",
               img: "/hotel/basic-double-room/basic-double-room-1.jpg",
               alt: "Basic Double Room at Scottish Inns Unadilla with two double beds",
               badge: "Basic Double",
-              badgeBg: "#2D4A35",
-              badgeColor: "#F5F0E8",
+              badgeBg: "#222222",
+              badgeColor: "#F8F5F0",
               title: "Basic Double Room",
               icon: BedDouble,
               desc: "Two double beds at our most budget-friendly rate — a practical option for travel companions.",
               feats: ["2 Double beds", "Sleeps up to 2", "Private bathroom", "TV & Wi-Fi"],
-              btnBg: "#2D4A35",
-              btnColor: "#F5F0E8",
+              btnBg: "#222222",
+              btnColor: "#F8F5F0",
             },
           ].map((room) => (
             <article
@@ -611,7 +611,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 backgroundColor: "#fff",
                 borderRadius: "0.25rem",
                 overflow: "hidden",
-                boxShadow: "0 4px 24px rgba(28,28,28,0.08)",
+                boxShadow: "0 4px 24px rgba(34,34,34,0.08)",
                 border: "2px solid transparent",
                 transition: "border-color 0.2s ease, box-shadow 0.2s ease",
               }}
@@ -623,7 +623,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLElement).style.borderColor = "transparent";
                 (e.currentTarget as HTMLElement).style.boxShadow =
-                  "0 4px 24px rgba(28,28,28,0.08)";
+                  "0 4px 24px rgba(34,34,34,0.08)";
               }}
             >
               <div style={{ position: "relative", height: "220px", overflow: "hidden" }}>
@@ -666,10 +666,10 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                   <room.icon size={20} color="#C9A96E" />
                   <h3
                     style={{
-                      fontFamily: "Cormorant Garamond, serif",
+                      fontFamily: "var(--font-gilda-display), serif",
                       fontSize: "1.35rem",
                       fontWeight: 600,
-                      color: "#1C1C1C",
+                      color: "#222222",
                       margin: 0,
                     }}
                   >
@@ -716,7 +716,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                     padding: "0.65rem 1.5rem",
                     borderRadius: "0.25rem",
                     textDecoration: "none",
-                    boxShadow: "0 3px 10px rgba(28,28,28,0.15)",
+                    boxShadow: "0 3px 10px rgba(34,34,34,0.15)",
                   }}
                 >
                   View {room.title}
@@ -729,7 +729,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
 
       {/* ── WHY BOOK DIRECT ───────────────────────────────────────────── */}
       <section
-        style={{ backgroundColor: "#2D4A35" }}
+        style={{ backgroundColor: "#222222" }}
         aria-labelledby="why-book-direct-heading"
       >
         <div
@@ -756,8 +756,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
             <h2
               id="why-book-direct-heading"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#F5F0E8",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#F8F5F0",
                 fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
                 fontWeight: 600,
                 margin: "0 0 1rem",
@@ -768,7 +768,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
             </h2>
             <p
               style={{
-                color: "rgba(245,240,232,0.7)",
+                color: "rgba(248,245,240,0.7)",
                 fontSize: "0.95rem",
                 lineHeight: 1.7,
                 maxWidth: "520px",
@@ -812,7 +812,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
               <div
                 key={item.title}
                 style={{
-                  backgroundColor: "rgba(245,240,232,0.06)",
+                  backgroundColor: "rgba(248,245,240,0.06)",
                   border: "1px solid rgba(201,169,110,0.2)",
                   borderRadius: "0.25rem",
                   padding: "2rem 1.5rem",
@@ -827,7 +827,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLElement).style.backgroundColor =
-                    "rgba(245,240,232,0.06)";
+                    "rgba(248,245,240,0.06)";
                   (e.currentTarget as HTMLElement).style.borderColor =
                     "rgba(201,169,110,0.2)";
                 }}
@@ -843,8 +843,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 </div>
                 <h3
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
-                    color: "#F5F0E8",
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: "#F8F5F0",
                     fontSize: "1.25rem",
                     fontWeight: 600,
                     margin: "0 0 0.75rem",
@@ -854,7 +854,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 </h3>
                 <p
                   style={{
-                    color: "rgba(245,240,232,0.65)",
+                    color: "rgba(248,245,240,0.65)",
                     fontSize: "0.875rem",
                     lineHeight: 1.7,
                     margin: 0,
@@ -886,8 +886,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
           </span>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
               fontWeight: 600,
               margin: "0 0 1rem",
@@ -948,17 +948,17 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 textAlign: "center",
                 padding: "2rem 1.5rem",
                 borderRadius: "0.25rem",
-                backgroundColor: "#F5F0E8",
+                backgroundColor: "#F8F5F0",
                 border: "1px solid rgba(201,169,110,0.15)",
               }}
             >
               <div style={{ marginBottom: "1.25rem" }}>{item.icon}</div>
               <h3
                 style={{
-                  fontFamily: "Cormorant Garamond, serif",
+                  fontFamily: "var(--font-gilda-display), serif",
                   fontSize: "1.3rem",
                   fontWeight: 600,
-                  color: "#2D4A35",
+                  color: "#222222",
                   margin: "0 0 0.75rem",
                 }}
               >
@@ -982,7 +982,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
         <div
           style={{
             marginTop: "3rem",
-            backgroundColor: "#F5F0E8",
+            backgroundColor: "#F8F5F0",
             border: "1px solid rgba(201,169,110,0.3)",
             borderLeft: "4px solid #C9A96E",
             borderRadius: "0.25rem",
@@ -991,10 +991,10 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
         >
           <h3
             style={{
-              fontFamily: "Cormorant Garamond, serif",
+              fontFamily: "var(--font-gilda-display), serif",
               fontSize: "1.3rem",
               fontWeight: 600,
-              color: "#2D4A35",
+              color: "#222222",
               margin: "0 0 0.5rem",
             }}
           >
@@ -1027,7 +1027,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "0.35rem",
-                color: "#2D4A35",
+                color: "#222222",
                 fontWeight: 600,
               }}
             >
@@ -1057,8 +1057,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
           </span>
           <h2
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#2D4A35",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#222222",
               fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
               fontWeight: 600,
               margin: "0 0 1rem",
@@ -1136,7 +1136,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 backgroundColor: "#fff",
                 borderRadius: "0.25rem",
                 padding: "1.75rem",
-                boxShadow: "0 4px 16px rgba(28,28,28,0.06)",
+                boxShadow: "0 4px 16px rgba(34,34,34,0.06)",
                 borderTop: "3px solid #C9A96E",
               }}
             >
@@ -1151,10 +1151,10 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 {section.icon}
                 <h3
                   style={{
-                    fontFamily: "Cormorant Garamond, serif",
+                    fontFamily: "var(--font-gilda-display), serif",
                     fontSize: "1.2rem",
                     fontWeight: 600,
-                    color: "#2D4A35",
+                    color: "#222222",
                     margin: 0,
                   }}
                 >
@@ -1222,10 +1222,23 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
 
       {/* ── FAQ ACCORDION ─────────────────────────────────────────────── */}
       <section
-        style={{ backgroundColor: "#2D4A35" }}
+        className="relative overflow-hidden"
+        style={{ backgroundColor: "#222222" }}
         aria-labelledby="faq-heading"
       >
+        <div className="absolute inset-0 z-0">
+          <img src="/hotel/exterior/qndabg.png" alt="" aria-hidden="true" className="w-full h-full object-cover" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(34,34,34,0.9) 0%, rgba(34,34,34,0.85) 45%, rgba(34,34,34,0.55) 100%)",
+            }}
+          />
+        </div>
+
         <div
+          className="relative z-10"
           style={{
             maxWidth: "800px",
             margin: "0 auto",
@@ -1249,8 +1262,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
             <h2
               id="faq-heading"
               style={{
-                fontFamily: "Cormorant Garamond, serif",
-                color: "#F5F0E8",
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#F8F5F0",
                 fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
                 fontWeight: 600,
                 margin: "0 0 1rem",
@@ -1272,9 +1285,10 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
               <div
                 key={idx}
                 style={{
-                  backgroundColor: "rgba(245,240,232,0.06)",
-                  border: "1px solid rgba(201,169,110,0.25)",
-                  borderRadius: "0.25rem",
+                  backgroundColor: "rgba(20,24,20,0.55)",
+                  backdropFilter: "blur(6px)",
+                  border: "1px solid rgba(201,169,110,0.3)",
+                  borderRadius: "0.5rem",
                   overflow: "hidden",
                 }}
               >
@@ -1296,10 +1310,10 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 >
                   <span
                     style={{
-                      fontFamily: "Cormorant Garamond, serif",
+                      fontFamily: "var(--font-gilda-display), serif",
                       fontSize: "1.1rem",
                       fontWeight: 600,
-                      color: "#F5F0E8",
+                      color: "#F8F5F0",
                       lineHeight: 1.4,
                     }}
                   >
@@ -1322,7 +1336,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                   >
                     <p
                       style={{
-                        color: "rgba(245,240,232,0.75)",
+                        color: "rgba(248,245,240,0.75)",
                         fontSize: "0.9rem",
                         lineHeight: 1.7,
                         margin: "1rem 0 0",
@@ -1360,7 +1374,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(135deg, rgba(45,74,53,0.92) 0%, rgba(28,28,28,0.85) 100%)",
+              "linear-gradient(135deg, rgba(34,34,34,0.92) 0%, rgba(34,34,34,0.85) 100%)",
           }}
         />
         <div
@@ -1389,8 +1403,8 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
           <h2
             id="final-cta-heading"
             style={{
-              fontFamily: "Cormorant Garamond, serif",
-              color: "#F5F0E8",
+              fontFamily: "var(--font-gilda-display), serif",
+              color: "#F8F5F0",
               fontSize: "clamp(2rem, 4.5vw, 3.2rem)",
               fontWeight: 600,
               margin: "0 0 1.25rem",
@@ -1402,7 +1416,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
           </h2>
           <p
             style={{
-              color: "rgba(245,240,232,0.78)",
+              color: "rgba(248,245,240,0.78)",
               fontSize: "clamp(0.9rem, 2vw, 1.05rem)",
               lineHeight: 1.7,
               maxWidth: "520px",
@@ -1428,7 +1442,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 alignItems: "center",
                 gap: "0.5rem",
                 backgroundColor: "#C9A96E",
-                color: "#1C1C1C",
+                color: "#222222",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 700,
@@ -1451,7 +1465,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 alignItems: "center",
                 gap: "0.5rem",
                 backgroundColor: "transparent",
-                color: "#F5F0E8",
+                color: "#F8F5F0",
                 fontFamily: "Jost, sans-serif",
                 fontSize: "0.72rem",
                 fontWeight: 700,
@@ -1460,7 +1474,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
                 padding: "1rem 2.5rem",
                 borderRadius: "0.25rem",
                 textDecoration: "none",
-                border: "1px solid rgba(245,240,232,0.4)",
+                border: "1px solid rgba(248,245,240,0.4)",
                 transition: "border-color 0.2s ease, background-color 0.2s ease",
               }}
             >
@@ -1470,7 +1484,7 @@ export default function BookNowClient({ faqData }: BookNowClientProps) {
           <p
             style={{
               marginTop: "2rem",
-              color: "rgba(245,240,232,0.5)",
+              color: "rgba(248,245,240,0.5)",
               fontSize: "0.78rem",
               letterSpacing: "0.05em",
             }}
