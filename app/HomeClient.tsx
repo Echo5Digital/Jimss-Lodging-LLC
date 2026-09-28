@@ -435,6 +435,22 @@ export default function HomeClient({ faqData }: HomeClientProps) {
           </Link>
         </div>
 
+        {/* Faint white logo watermark over the bottom-right pavement area */}
+        <img
+          src="/hotel/exterior/brand-scottish-inns.png"
+          alt=""
+          aria-hidden="true"
+          className="hidden md:block absolute z-10 pointer-events-none select-none"
+          style={{
+            right: "6%",
+            bottom: "8%",
+            width: "200px",
+            height: "auto",
+            filter: "brightness(0) invert(1)",
+            opacity: 0.9,
+          }}
+        />
+
         {/* Booking bar docked at the bottom edge of the 100vh hero */}
         <div className="relative z-10 w-full flex justify-center px-4 pb-6 md:px-6">
           <div
