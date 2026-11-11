@@ -107,6 +107,9 @@ export default function VisitUs() {
                   color: "rgba(248,245,240,0.88)",
                   fontSize: "0.88rem",
                   textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: "44px",
                 }}
               >
                 +1 (478) 783-0000
@@ -124,6 +127,9 @@ export default function VisitUs() {
                   color: "rgba(248,245,240,0.88)",
                   fontSize: "0.88rem",
                   textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: "44px",
                 }}
               >
                 jimsslodging@gmail.com
@@ -174,6 +180,7 @@ export default function VisitUs() {
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
                 textDecoration: "none",
+                minHeight: "44px",
               }}
               aria-label="Open Scottish Inns Unadilla GA on Google Maps (opens in new tab)"
             >

@@ -146,7 +146,7 @@ export default function RoomsAndRatesClient({ faqData }: Props) {
         aria-labelledby="rooms-hero-heading"
       >
         <img
-          src="/hotel/exterior/exterior-front.webp"
+          src="/hotel/exterior/exterior-entrance.jpg"
           alt="Scottish Inns exterior in Unadilla, Georgia — welcoming travelers along I-75"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ opacity: 0.18 }}

@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import VisitUs from "@/components/VisitUs";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import QuickAnswer from "@/components/QuickAnswer";
 import DeluxeRoomClient from "./DeluxeRoomClient";
 
 export const metadata: Metadata = {
@@ -85,55 +86,20 @@ export default function DeluxeRoomPage() {
         ]}
       />
 
-      {/* Quick Answer Block */}
-      <div
-        style={{
-          backgroundColor: "#222222",
-          borderTop: "2px solid #C9A96E",
-          borderBottom: "2px solid #C9A96E",
-          fontFamily: "Jost, sans-serif",
-        }}
-        role="note"
-        aria-label="Quick Answer"
-      >
-        <div className="max-w-6xl mx-auto px-4 py-5 md:px-6 md:py-6 flex gap-4 items-start">
-          <div
-            style={{
-              backgroundColor: "#C9A96E",
-              color: "#222222",
-              fontSize: "0.6rem",
-              letterSpacing: "0.18em",
-              fontWeight: 700,
-              padding: "0.3rem 0.65rem",
-              borderRadius: "0.25rem",
-              whiteSpace: "nowrap",
-              marginTop: "2px",
-              flexShrink: 0,
-              fontFamily: "Jost, sans-serif",
-              textTransform: "uppercase",
-            }}
-          >
-            Quick Answer
-          </div>
-          <p
-            style={{
-              color: "#F8F5F0",
-              fontSize: "0.9rem",
-              lineHeight: 1.7,
-              margin: 0,
-            }}
-          >
+      {/* All interactive / visual sections (Quick Answer renders below the hero) */}
+      <DeluxeRoomClient
+        faqItems={faqItems}
+        quickAnswer={
+          <QuickAnswer>
             The Deluxe Room at Scottish Inns in Unadilla, Georgia is a renovated,
             budget-friendly accommodation featuring two double beds and sleeping
             up to 4 guests, making it ideal for families, friends, or travel
             companions stopping along the I-75 corridor in middle Georgia.
             Operated by Jimss Lodging LLC, it provides comfortable and
             affordable lodging for overnight guests.
-          </p>
-        </div>
-      </div>
-
-      <DeluxeRoomClient faqItems={faqItems} />
+          </QuickAnswer>
+        }
+      />
 
       {/* Local Relevance Section */}
       <Section background="secondary" paddingSize="md" maxWidth="xl">

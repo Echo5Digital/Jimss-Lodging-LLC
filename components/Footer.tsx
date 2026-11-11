@@ -166,7 +166,14 @@ const Footer: React.FC<FooterProps> = ({
               <Phone size={16} style={{ color: "#C9A96E", flexShrink: 0 }} />
               <a
                 href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                style={{ fontSize: "0.88rem", color: "#e8e0d0", textDecoration: "none" }}
+                style={{
+                  fontSize: "0.88rem",
+                  color: "#e8e0d0",
+                  textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: "44px",
+                }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "#C9A96E")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "#e8e0d0")}
               >
@@ -177,7 +184,14 @@ const Footer: React.FC<FooterProps> = ({
               <Mail size={16} style={{ color: "#C9A96E", flexShrink: 0 }} />
               <a
                 href={`mailto:${email}`}
-                style={{ fontSize: "0.88rem", color: "#e8e0d0", textDecoration: "none" }}
+                style={{
+                  fontSize: "0.88rem",
+                  color: "#e8e0d0",
+                  textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: "44px",
+                }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "#C9A96E")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "#e8e0d0")}
               >
@@ -362,6 +376,9 @@ const Footer: React.FC<FooterProps> = ({
                 textDecoration: "none",
                 letterSpacing: "0.04em",
                 transition: "color 0.2s ease",
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "40px",
               }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "#C9A96E")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(248,245,240,0.5)")}
@@ -395,7 +412,9 @@ const navLinkStyle: React.CSSProperties = {
   textDecoration: "none",
   letterSpacing: "0.02em",
   transition: "color 0.2s ease",
-  display: "inline-block",
+  display: "inline-flex",
+  alignItems: "center",
+  minHeight: "40px",
 };
 
 const socialIconStyle: React.CSSProperties = {

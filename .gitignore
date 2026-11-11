@@ -5,3 +5,10 @@ out
 .DS_Store
 *.tsbuildinfo
 
+# Source media kept locally only — compressed copies live under public/
+/*.mp4
+/Screenshot*.png
+/square.svg
+/squareBlue.svg
+public/hotel/_old-backup/
+

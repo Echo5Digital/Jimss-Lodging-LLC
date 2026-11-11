@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type CSSProperties } from "react";
 import Link from "next/link";
 import {
   MapPin,
@@ -40,6 +40,14 @@ const BODY = "#6b6b64";
 const BORDER = "#ECE6D9";
 
 const HERO_VIDEOS = ["/hero-video-1.mp4", "/hero-video-2.mp4", "/hero-video-3.mp4"];
+
+// Decorative gold squares scattered behind the room showcase cards.
+const ROOM_ACCENTS: CSSProperties[] = [
+  { top: "14%", left: "-2.5%" },
+  { top: "40%", right: "-3%" },
+  { bottom: "16%", left: "46%" },
+  { bottom: "2%", right: "8%" },
+];
 
 interface ReviewData {
   quote: string;
@@ -475,7 +483,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
                   value={checkIn}
                   onChange={(e) => setCheckIn(e.target.value)}
                   className="w-full border-0 p-0 text-sm outline-none bg-transparent"
-                  style={{ fontFamily: "Jost, sans-serif", color: INK }}
+                  style={{ fontFamily: "Jost, sans-serif", color: INK, minHeight: "32px" }}
                 />
               </div>
               <div className="px-5 py-3 border-b sm:border-b-0 sm:border-r" style={{ borderColor: BORDER }}>
@@ -492,7 +500,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
                   value={checkOut}
                   onChange={(e) => setCheckOut(e.target.value)}
                   className="w-full border-0 p-0 text-sm outline-none bg-transparent"
-                  style={{ fontFamily: "Jost, sans-serif", color: INK }}
+                  style={{ fontFamily: "Jost, sans-serif", color: INK, minHeight: "32px" }}
                 />
               </div>
               <div className="px-5 py-3">
@@ -508,7 +516,7 @@ export default function HomeClient({ faqData }: HomeClientProps) {
                   value={guests}
                   onChange={(e) => setGuests(Number(e.target.value))}
                   className="w-full border-0 p-0 text-sm outline-none bg-transparent"
-                  style={{ fontFamily: "Jost, sans-serif", color: INK }}
+                  style={{ fontFamily: "Jost, sans-serif", color: INK, minHeight: "32px" }}
                 >
                   {[1, 2, 3, 4].map((n) => (
                     <option key={n} value={n}>
@@ -600,80 +608,137 @@ export default function HomeClient({ faqData }: HomeClientProps) {
         </div>
       </Section>
 
-      {/* ── ROOM SHOWCASE (Cappa-style cards) ── */}
-      <Section background="white" paddingSize="lg" maxWidth="xl" id="rooms">
-        <div className="mb-12">
-          <p
-            className="uppercase mb-3"
-            style={{
-              color: "#9a9a90",
-              fontFamily: "Jost, sans-serif",
-              letterSpacing: "0.3em",
-              fontSize: "0.7rem",
-              fontWeight: 600,
-            }}
-          >
-            Scottish Inns Unadilla
-          </p>
-          <h2 style={{ ...headingStyle, fontSize: "clamp(2rem, 4vw, 3rem)" }}>Rooms &amp; Rates</h2>
-        </div>
+      {/* ── ROOM SHOWCASE (tiled-pattern staggered cards) ── */}
+      <section
+        id="rooms"
+        className="relative w-full"
+        style={{ backgroundColor: "#FFFFFF", overflow: "hidden" }}
+      >
+        {/* Faint tiled square texture */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage: "url('/square.svg')",
+            backgroundRepeat: "repeat",
+            backgroundSize: "120px 120px",
+            opacity: 0.5,
+          }}
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          {rooms.map((room) => (
-            <div key={room.name} className="group relative overflow-hidden" style={{ height: "420px" }}>
-              <img
-                src={room.image}
-                alt={room.alt}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+        <div className="relative mx-auto w-full max-w-6xl py-16 px-4 md:py-28 md:px-8">
+          <div className="mb-12">
+            <p
+              className="uppercase mb-3"
+              style={{
+                color: "#9a9a90",
+                fontFamily: "Jost, sans-serif",
+                letterSpacing: "0.3em",
+                fontSize: "0.7rem",
+                fontWeight: 600,
+              }}
+            >
+              Scottish Inns Unadilla
+            </p>
+            <h2 style={{ ...headingStyle, fontSize: "clamp(2rem, 4vw, 3rem)" }}>Rooms &amp; Rates</h2>
+          </div>
+
+          {/* Floating gold accent squares (decorative) */}
+          {ROOM_ACCENTS.map((accent, i) => (
+            <img
+              key={i}
+              src="/square-gold.svg"
+              alt=""
+              aria-hidden="true"
+              className="hidden md:block absolute pointer-events-none select-none"
+              style={{ ...accent, width: "72px", height: "72px" }}
+            />
+          ))}
+
+          <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-12">
+            {rooms.map((room, i) => (
               <div
-                className="absolute inset-0"
+                key={room.name}
+                className="group relative overflow-hidden"
                 style={{
-                  background: "linear-gradient(0deg, rgba(34,34,34,0.75) 0%, rgba(34,34,34,0.05) 55%, rgba(34,34,34,0) 100%)",
-                }}
-              />
-
-              {/* Book tag, top-right */}
-              <Link
-                href="/book-now"
-                className="absolute top-0 right-6 flex items-center justify-center uppercase transition-colors duration-200"
-                style={{
-                  background: "rgba(34,34,34,0.55)",
-                  color: "#F8F5F0",
-                  writingMode: "vertical-rl",
-                  padding: "1rem 0.65rem",
-                  fontFamily: "Jost, sans-serif",
-                  fontSize: "0.65rem",
-                  letterSpacing: "0.25em",
-                  fontWeight: 600,
+                  height: i % 2 === 0 ? "clamp(340px, 42vw, 470px)" : "clamp(300px, 36vw, 400px)",
+                  marginTop: i % 2 === 1 ? "clamp(0px, 6vw, 72px)" : undefined,
                 }}
               >
-                Book
-              </Link>
+                <img
+                  src={room.image}
+                  alt={room.alt}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(0deg, rgba(34,34,34,0.75) 0%, rgba(34,34,34,0.05) 55%, rgba(34,34,34,0) 100%)",
+                  }}
+                />
 
-              {/* Name + details, bottom overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p
-                  className="uppercase mb-1"
-                  style={{ color: GOLD, fontFamily: "Jost, sans-serif", fontSize: "0.75rem", letterSpacing: "0.15em", fontWeight: 600 }}
+                {/* Book tag, top-right */}
+                <Link
+                  href="/book-now"
+                  className="absolute top-0 right-6 flex items-center justify-center uppercase transition-colors duration-200"
+                  style={{
+                    background: "rgba(34,34,34,0.55)",
+                    color: "#F8F5F0",
+                    writingMode: "vertical-rl",
+                    padding: "1rem 0.65rem",
+                    fontFamily: "Jost, sans-serif",
+                    fontSize: "0.65rem",
+                    letterSpacing: "0.25em",
+                    fontWeight: 600,
+                  }}
                 >
-                  Check Availability for Rate
-                </p>
-                <div className="flex items-end justify-between gap-4">
-                  <h3 style={{ ...headingStyle, color: "#F8F5F0", fontSize: "1.7rem" }}>{room.name}</h3>
-                  <Link
-                    href={room.href}
-                    className="flex items-center gap-1.5 uppercase whitespace-nowrap pb-1"
-                    style={{ color: "#F8F5F0", fontFamily: "Jost, sans-serif", fontSize: "0.7rem", letterSpacing: "0.15em", fontWeight: 600 }}
+                  Book
+                </Link>
+
+                {/* Name + details, bottom overlay */}
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <p
+                    className="uppercase mb-1"
+                    style={{ color: GOLD, fontFamily: "Jost, sans-serif", fontSize: "0.75rem", letterSpacing: "0.15em", fontWeight: 600 }}
                   >
-                    Details <span aria-hidden="true">→</span>
-                  </Link>
+                    Check Availability for Rate
+                  </p>
+                  <div className="flex items-end justify-between gap-4">
+                    <h3 style={{ ...headingStyle, color: "#F8F5F0", fontSize: "1.7rem" }}>{room.name}</h3>
+                    <Link
+                      href={room.href}
+                      className="flex items-center gap-1.5 uppercase whitespace-nowrap pb-1"
+                      style={{ color: "#F8F5F0", fontFamily: "Jost, sans-serif", fontSize: "0.7rem", letterSpacing: "0.15em", fontWeight: 600, minHeight: "44px" }}
+                    >
+                      Details <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <div className="mt-14 text-center">
+            <Link
+              href="/rooms-and-rates"
+              className="inline-flex items-center uppercase"
+              style={{
+                color: INK,
+                fontFamily: "Jost, sans-serif",
+                fontSize: "0.75rem",
+                letterSpacing: "0.25em",
+                fontWeight: 600,
+                borderBottom: `1px solid ${GOLD}`,
+                paddingBottom: "0.4rem",
+                minHeight: "44px",
+              }}
+            >
+              View More
+            </Link>
+          </div>
         </div>
-      </Section>
+      </section>
 
       {/* ── I-75 LOCATION SECTION ── */}
       <Section background="custom" customBackground={CREAM} paddingSize="lg" maxWidth="xl" id="location">

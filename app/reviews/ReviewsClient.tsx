@@ -88,7 +88,7 @@ export default function ReviewsClient() {
         aria-labelledby="reviews-hero-heading"
       >
         <img
-          src="https://images.pexels.com/photos/20272830/pexels-photo-20272830.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          src="/hotel/exterior/reviewbg.jpg"
           alt="Scottish Inns exterior along the I-75 corridor in Unadilla, Georgia"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ filter: "brightness(0.38)" }}

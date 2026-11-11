@@ -393,6 +393,7 @@ export default function ContactAndLocationPage() {
                 fontFamily: "Jost, sans-serif",
                 textDecoration: "underline",
                 textDecorationColor: "#C9A96E",
+                minHeight: "44px",
               }}
               aria-label="Open Scottish Inns Unadilla GA in Google Maps (opens in new tab)"
             >
@@ -469,7 +470,7 @@ export default function ContactAndLocationPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold transition-colors"
-                style={{ color: "#C9A96E", fontFamily: "Jost, sans-serif" }}
+                style={{ color: "#C9A96E", fontFamily: "Jost, sans-serif", minHeight: "44px" }}
                 aria-label="Get directions to Scottish Inns Unadilla GA via Google Maps (opens in new tab)"
               >
                 <Navigation size={13} />

@@ -1028,7 +1028,7 @@ export default function RoadTripClient({ faqData }: Props) {
 
           <div className="relative">
             <img
-              src="https://images.pexels.com/photos/9408443/pexels-photo-9408443.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+              src="/hotel/exterior/exterior-sign-wide.jpg"
               alt="Scottish Inns Unadilla exterior, a welcoming overnight stop on I-75 in Georgia"
               className="w-full object-cover"
               style={{ borderRadius: "0.25rem", height: "460px", boxShadow: "0 16px 48px rgba(0,0,0,0.3)" }}

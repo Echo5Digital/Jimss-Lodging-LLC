@@ -610,6 +610,9 @@ export default function Header({
                   fontSize: '0.75rem',
                   letterSpacing: '0.08em',
                   textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  minHeight: '44px',
                 }}
               >
                 {phoneNumber}

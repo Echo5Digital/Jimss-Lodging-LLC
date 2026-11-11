@@ -3,18 +3,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import Section from "@/components/Section";
-import Card from "@/components/Card";
-import Button from "@/components/Button";
+import RoomGalleryStrip from "@/components/RoomGalleryStrip";
 import {
   BedDouble,
+  Users,
   Wifi,
   Tv,
   AirVent,
   ShowerHead,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   MapPin,
-  Star,
   Shield,
 } from "lucide-react";
 
@@ -25,15 +25,16 @@ interface FaqItem {
 
 interface LuxuryRoomClientProps {
   faqData: FaqItem[];
+  quickAnswer?: React.ReactNode;
 }
 
 const amenities = [
-  { icon: BedDouble, label: "1 King Bed", desc: "One plush king-size bed for a restful night" },
-  { icon: Wifi, label: "Free Wi-Fi", desc: "Complimentary wireless internet throughout your stay" },
-  { icon: Tv, label: "36-Inch TV", desc: "36-inch TV with cable channels" },
-  { icon: AirVent, label: "Air Conditioning & Heating", desc: "Individual in-room climate control" },
-  { icon: ShowerHead, label: "Private Bathroom", desc: "Private bathroom with shower/bathtub combination and towels" },
-  { icon: Shield, label: "Daily Housekeeping", desc: "Housekeeping service available daily" },
+  { icon: BedDouble, label: "1 King Bed" },
+  { icon: Wifi, label: "Free Wi-Fi" },
+  { icon: Tv, label: "36-Inch TV" },
+  { icon: AirVent, label: "Air Conditioning & Heating" },
+  { icon: ShowerHead, label: "Private Bathroom" },
+  { icon: Shield, label: "Daily Housekeeping" },
 ];
 
 const galleryImages = [
@@ -42,7 +43,15 @@ const galleryImages = [
     alt: "Luxury Room, 1 King Bed at Scottish Inns Unadilla with sage green bedding and wall-mounted TV",
   },
   {
-    src: "/hotel/luxury-room/luxury-room-bathroom.jpg",
+    src: "/hotel/luxury-room/luxury-room-2.jpg",
+    alt: "Luxury Room seating area with king bed at Scottish Inns Unadilla",
+  },
+  {
+    src: "/hotel/luxury-room/luxury-room-3.jpg",
+    alt: "Wide view of the Luxury Room layout at Scottish Inns Unadilla",
+  },
+  {
+    src: "/hotel/luxury-room/luxury-room-bathroom-1.jpg",
     alt: "Renovated bathroom with glass-door shower in the Luxury Room at Scottish Inns Unadilla",
   },
   {
@@ -51,128 +60,150 @@ const galleryImages = [
   },
 ];
 
-export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
+export default function LuxuryRoomClient({ faqData, quickAnswer }: LuxuryRoomClientProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
     <>
-      {/* ── Room Hero ── */}
-      <section className="relative w-full overflow-hidden" style={{ minHeight: "520px" }}>
-        <img
-          src="/hotel/luxury-room/luxury-room-1.jpg"
-          alt="Luxury Room, 1 King Bed at Scottish Inns in Unadilla, Georgia — renovated, comfortable bed and warm décor"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ minHeight: "520px" }}
-        />
-        {/* Overlay */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(34,34,34,0.75) 0%, rgba(34,34,34,0.55) 100%)",
-          }}
-        />
-        <div
-          className="relative z-10 flex flex-col items-center justify-center text-center px-4"
-          style={{ minHeight: "520px", padding: "5rem 1rem" }}
-        >
-          <p
+      {/* ── Room Hero ─────────────────────────────────────────────────── */}
+      <section
+        style={{ position: "relative", width: "100%", overflow: "hidden" }}
+        aria-label="Luxury Room hero"
+      >
+        <div style={{ position: "relative", width: "100%", minHeight: "100vh" }}>
+          <img
+            src="/hotel/luxury-room/luxury-room-1.jpg"
+            alt="Luxury Room, 1 King Bed at Scottish Inns in Unadilla, Georgia — renovated, comfortable bed and warm décor"
             style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.7rem",
-              letterSpacing: "0.25em",
-              textTransform: "uppercase",
-              color: "#C9A96E",
-              fontWeight: 600,
-              marginBottom: "1rem",
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(to right, rgba(34,34,34,0.78) 0%, rgba(34,34,34,0.45) 60%, rgba(34,34,34,0.2) 100%)",
+            }}
+          />
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              minHeight: "100vh",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              padding: "5rem 1.5rem",
+              maxWidth: "1200px",
+              margin: "0 auto",
             }}
           >
-            Scottish Inns · Unadilla, Georgia
-          </p>
-          <h1
-            style={{
-              fontFamily: "var(--font-gilda-display), serif",
-              fontSize: "clamp(2.2rem, 5.5vw, 3.6rem)",
-              fontWeight: 600,
-              color: "#F8F5F0",
-              letterSpacing: "0.03em",
-              lineHeight: 1.15,
-              marginBottom: "1.25rem",
-              maxWidth: "720px",
-            }}
-          >
-            Luxury Room, 1 King Bed
-          </h1>
-          <p
-            style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
-              color: "rgba(248,245,240,0.85)",
-              lineHeight: 1.75,
-              maxWidth: "560px",
-              marginBottom: "2rem",
-            }}
-          >
-            A renovated, restful retreat for solo travelers, couples, and business guests — thoughtfully updated for comfort along the I-75 corridor.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 items-center">
-            <Link href="/book-now">
-              <Button variant="primary" size="lg">
+            <p
+              style={{
+                color: "#C9A96E",
+                fontSize: "0.8rem",
+                letterSpacing: "0.25em",
+                textTransform: "uppercase",
+                fontFamily: "Jost, sans-serif",
+                fontWeight: 600,
+                marginBottom: "1rem",
+              }}
+            >
+              Scottish Inns — Unadilla, Georgia
+            </p>
+            <h1
+              style={{
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#F8F5F0",
+                fontSize: "clamp(2.8rem, 6vw, 5.2rem)",
+                fontWeight: 600,
+                lineHeight: 1.15,
+                letterSpacing: "0.02em",
+                maxWidth: "820px",
+                marginBottom: "1.25rem",
+              }}
+            >
+              Luxury Room, 1 King Bed
+            </h1>
+            <p
+              style={{
+                color: "rgba(248,245,240,0.85)",
+                fontSize: "clamp(1.1rem, 1.9vw, 1.45rem)",
+                lineHeight: 1.75,
+                maxWidth: "620px",
+                fontFamily: "Jost, sans-serif",
+                marginBottom: "2rem",
+              }}
+            >
+              A renovated, restful retreat for solo travelers, couples, and
+              business guests — thoughtfully updated for comfort along the I-75
+              corridor.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/book-now"
+                style={{
+                  display: "inline-block",
+                  backgroundColor: "#C9A96E",
+                  color: "#222222",
+                  fontSize: "0.82rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  padding: "1.05rem 2.4rem",
+                  borderRadius: "0.25rem",
+                  boxShadow: "0 4px 16px rgba(201,169,110,0.4)",
+                  fontFamily: "Jost, sans-serif",
+                  transition: "background-color 0.2s ease",
+                }}
+              >
                 Book This Room
-              </Button>
-            </Link>
-            <Link href="/rooms-and-rates">
-              <Button variant="outline" size="lg">
-                View All Rooms
-              </Button>
-            </Link>
+              </Link>
+              <Link
+                href="/rooms-and-rates"
+                style={{
+                  display: "inline-block",
+                  backgroundColor: "transparent",
+                  color: "#F8F5F0",
+                  fontSize: "0.82rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  padding: "1.05rem 2.4rem",
+                  borderRadius: "0.25rem",
+                  border: "1px solid rgba(248,245,240,0.5)",
+                  fontFamily: "Jost, sans-serif",
+                }}
+              >
+                All Rooms
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── Room Details & Features ── */}
-      <Section background="default" paddingSize="lg" maxWidth="xl">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Editorial image */}
-          <div className="relative rounded-sm overflow-hidden shadow-xl" style={{ minHeight: "360px" }}>
-            <img
-              src="/hotel/luxury-room/luxury-room-1.jpg"
-              alt="Interior of the Luxury Room showing the king-size bed, wood dresser, and wall-mounted TV"
-              className="w-full h-full object-cover"
-              style={{ minHeight: "360px" }}
-            />
-            <div
-              className="absolute bottom-0 left-0 right-0 px-5 py-4"
-              style={{
-                background: "linear-gradient(0deg, rgba(34,34,34,0.88) 0%, transparent 100%)",
-              }}
-            >
-              <div className="flex items-center gap-2">
-                <BedDouble size={18} color="#C9A96E" />
-                <span
-                  style={{
-                    fontFamily: "Jost, sans-serif",
-                    fontSize: "0.78rem",
-                    color: "#F8F5F0",
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  One King-Size Bed
-                </span>
-              </div>
-            </div>
-          </div>
+      {quickAnswer}
 
-          {/* Details text */}
+      {/* ── Room Details & Features ───────────────────────────────────── */}
+      <Section background="default" paddingSize="lg" maxWidth="xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+          {/* Text */}
           <div>
             <p
               style={{
-                fontFamily: "Jost, sans-serif",
-                fontSize: "0.7rem",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
                 color: "#C9A96E",
+                fontSize: "0.65rem",
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                fontFamily: "Jost, sans-serif",
                 fontWeight: 600,
                 marginBottom: "0.75rem",
               }}
@@ -182,9 +213,9 @@ export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
             <h2
               style={{
                 fontFamily: "var(--font-gilda-display), serif",
-                fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
-                fontWeight: 600,
                 color: "#222222",
+                fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
+                fontWeight: 600,
                 letterSpacing: "0.02em",
                 marginBottom: "1.25rem",
                 lineHeight: 1.2,
@@ -192,390 +223,507 @@ export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
             >
               A Renovated Retreat for the Modern Traveler
             </h2>
-            <p
+            <div
               style={{
-                fontFamily: "Jost, sans-serif",
-                fontSize: "0.95rem",
-                color: "#4a4a4a",
-                lineHeight: 1.85,
+                width: "48px",
+                height: "2px",
+                backgroundColor: "#C9A96E",
                 marginBottom: "1.5rem",
               }}
+            />
+            <p
+              style={{
+                color: "#4a4a4a",
+                fontSize: "0.95rem",
+                lineHeight: 1.8,
+                fontFamily: "Jost, sans-serif",
+                marginBottom: "1.25rem",
+              }}
             >
-              The Luxury Room, 1 King Bed at Scottish Inns offers an updated space anchored by a plush king-size bed — ideal for a single night's rest or an extended stay along I-75. Clean, renovated finishes and essential amenities ensure every guest enjoys an effortless experience.
+              The Luxury Room, 1 King Bed at Scottish Inns offers an updated
+              space anchored by a plush king-size bed — ideal for a single
+              night&apos;s rest or an extended stay along I-75. Clean, renovated
+              finishes and essential amenities ensure every guest enjoys an
+              effortless experience.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <p
+              style={{
+                color: "#4a4a4a",
+                fontSize: "0.95rem",
+                lineHeight: 1.8,
+                fontFamily: "Jost, sans-serif",
+                marginBottom: "1.75rem",
+              }}
+            >
+              This 1-bedroom room sleeps up to 3 guests and includes a private
+              bathroom with a shower/tub combination — a comfortable,
+              budget-friendly choice for solo travelers, couples, and business
+              guests stopping in Unadilla, Georgia.
+            </p>
+            {/* Spec chips */}
+            <div className="flex flex-wrap gap-3">
               {[
-                { label: "Room Size", value: "1 Bedroom" },
-                { label: "Sleeps", value: "Up to 3 Guests" },
-                { label: "Bed Configuration", value: "1 King Bed" },
-                { label: "Bathroom", value: "Private, Shower/Tub Combo" },
-              ].map((detail) => (
+                { icon: BedDouble, text: "1 King Bed" },
+                { icon: Users, text: "Sleeps Up to 3 Guests" },
+                { icon: ShowerHead, text: "Private, Shower/Tub Combo" },
+                { icon: MapPin, text: "I-75 Corridor, Unadilla GA" },
+              ].map(({ icon: Icon, text }) => (
                 <div
-                  key={detail.label}
+                  key={text}
                   style={{
-                    borderLeft: "3px solid #C9A96E",
-                    paddingLeft: "0.875rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    backgroundColor: "#222222",
+                    color: "#F8F5F0",
+                    fontSize: "0.75rem",
+                    fontFamily: "Jost, sans-serif",
+                    letterSpacing: "0.06em",
+                    padding: "0.45rem 0.9rem",
+                    borderRadius: "0.25rem",
                   }}
                 >
-                  <p
-                    style={{
-                      fontFamily: "Jost, sans-serif",
-                      fontSize: "0.65rem",
-                      letterSpacing: "0.15em",
-                      textTransform: "uppercase",
-                      color: "#C9A96E",
-                      fontWeight: 600,
-                      marginBottom: "0.2rem",
-                    }}
-                  >
-                    {detail.label}
-                  </p>
-                  <p
-                    style={{
-                      fontFamily: "var(--font-gilda-display), serif",
-                      fontSize: "1.1rem",
-                      color: "#222222",
-                      fontWeight: 600,
-                      margin: 0,
-                    }}
-                  >
-                    {detail.value}
-                  </p>
+                  <Icon size={14} color="#C9A96E" />
+                  {text}
                 </div>
               ))}
             </div>
           </div>
+
+          {/* Image */}
+          <div
+            style={{
+              position: "relative",
+              borderRadius: "0.25rem",
+              overflow: "hidden",
+              boxShadow: "0 8px 40px rgba(34,34,34,0.12)",
+            }}
+          >
+            <img
+              src="/hotel/luxury-room/luxury-room-1.jpg"
+              alt="Interior of the Luxury Room showing the king-size bed, wood dresser, and wall-mounted TV"
+              style={{
+                width: "100%",
+                aspectRatio: "4/3",
+                objectFit: "cover",
+                display: "block",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: "3px",
+                background:
+                  "linear-gradient(90deg, #C9A96E 0%, #e2c99a 50%, #C9A96E 100%)",
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Alternating second block */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center mt-16 md:mt-24">
+          <div
+            style={{
+              position: "relative",
+              borderRadius: "0.25rem",
+              overflow: "hidden",
+              boxShadow: "0 8px 40px rgba(34,34,34,0.12)",
+            }}
+            className="order-2 md:order-1"
+          >
+            <img
+              src="/hotel/luxury-room/luxury-room-bathroom-1.jpg"
+              alt="Renovated bathroom with glass-door shower in the Luxury Room at Scottish Inns Unadilla"
+              style={{
+                width: "100%",
+                aspectRatio: "4/3",
+                objectFit: "cover",
+                display: "block",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                height: "3px",
+                background:
+                  "linear-gradient(90deg, #C9A96E 0%, #e2c99a 50%, #C9A96E 100%)",
+              }}
+            />
+          </div>
+
+          <div className="order-1 md:order-2">
+            <p
+              style={{
+                color: "#C9A96E",
+                fontSize: "0.65rem",
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                fontFamily: "Jost, sans-serif",
+                fontWeight: 600,
+                marginBottom: "0.75rem",
+              }}
+            >
+              Comfort &amp; Furnishings
+            </p>
+            <h2
+              style={{
+                fontFamily: "var(--font-gilda-display), serif",
+                color: "#222222",
+                fontSize: "clamp(1.6rem, 2.5vw, 2.3rem)",
+                fontWeight: 600,
+                letterSpacing: "0.02em",
+                marginBottom: "1.25rem",
+                lineHeight: 1.2,
+              }}
+            >
+              Everything You Need for a Restful Stay
+            </h2>
+            <div
+              style={{
+                width: "48px",
+                height: "2px",
+                backgroundColor: "#C9A96E",
+                marginBottom: "1.5rem",
+              }}
+            />
+            <ul
+              style={{
+                listStyle: "none",
+                padding: 0,
+                margin: 0,
+                display: "flex",
+                flexDirection: "column",
+                gap: "0.85rem",
+                fontFamily: "Jost, sans-serif",
+              }}
+            >
+              {[
+                "One plush king-size bed with fresh bed sheets",
+                "Private bathroom with shower/bathtub combination and towels",
+                "36-inch TV with cable channels",
+                "Individual in-room air conditioning and heating",
+                "Complimentary Wi-Fi throughout your stay",
+                "Daily housekeeping service",
+              ].map((feature) => (
+                <li
+                  key={feature}
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "0.65rem",
+                    color: "#4a4a4a",
+                    fontSize: "0.9rem",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  <CheckCircle2
+                    size={17}
+                    color="#C9A96E"
+                    style={{ flexShrink: 0, marginTop: "2px" }}
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 
-      {/* ── Amenities Included ── */}
-      <Section background="white" paddingSize="lg" maxWidth="xl" withDivider>
-        <div className="text-center mb-10">
-          <p
-            style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.7rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "#C9A96E",
-              fontWeight: 600,
-              marginBottom: "0.75rem",
-            }}
-          >
-            What's Included
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-gilda-display), serif",
-              fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
-              fontWeight: 600,
-              color: "#222222",
-              letterSpacing: "0.02em",
-            }}
-          >
-            Amenities & In-Room Features
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {amenities.map(({ icon: Icon, label, desc }) => (
+      {/* ── Amenities Included ─────────────────────────────────────────── */}
+      <Section
+        background="custom"
+        customBackground="#222222"
+        paddingSize="lg"
+        maxWidth="xl"
+        centered
+      >
+        <p
+          style={{
+            color: "#C9A96E",
+            fontSize: "0.65rem",
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+            fontFamily: "Jost, sans-serif",
+            fontWeight: 600,
+            marginBottom: "0.75rem",
+          }}
+        >
+          What&apos;s Included
+        </p>
+        <h2
+          style={{
+            fontFamily: "var(--font-gilda-display), serif",
+            color: "#F8F5F0",
+            fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
+            fontWeight: 600,
+            letterSpacing: "0.02em",
+            marginBottom: "0.5rem",
+          }}
+        >
+          Luxury Room Amenities
+        </h2>
+        <div
+          style={{
+            width: "48px",
+            height: "2px",
+            backgroundColor: "#C9A96E",
+            margin: "0 auto 2.5rem",
+          }}
+        />
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6">
+          {amenities.map(({ icon: Icon, label }) => (
             <div
               key={label}
               style={{
-                backgroundColor: "#F8F5F0",
+                backgroundColor: "rgba(248,245,240,0.07)",
+                border: "1px solid rgba(201,169,110,0.25)",
                 borderRadius: "0.25rem",
-                padding: "1.5rem 1.25rem",
-                borderBottom: "3px solid #C9A96E",
+                padding: "1.5rem 1rem",
                 display: "flex",
                 flexDirection: "column",
+                alignItems: "center",
                 gap: "0.75rem",
+                transition: "background-color 0.2s ease, border-color 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLDivElement).style.backgroundColor =
+                  "rgba(201,169,110,0.12)";
+                (e.currentTarget as HTMLDivElement).style.borderColor =
+                  "rgba(201,169,110,0.5)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLDivElement).style.backgroundColor =
+                  "rgba(248,245,240,0.07)";
+                (e.currentTarget as HTMLDivElement).style.borderColor =
+                  "rgba(201,169,110,0.25)";
               }}
             >
-              <div
+              <Icon size={26} color="#C9A96E" strokeWidth={1.5} />
+              <span
                 style={{
-                  width: "2.75rem",
-                  height: "2.75rem",
-                  backgroundColor: "#222222",
-                  borderRadius: "0.25rem",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
+                  color: "#F8F5F0",
+                  fontSize: "0.8rem",
+                  fontFamily: "Jost, sans-serif",
+                  letterSpacing: "0.04em",
+                  textAlign: "center",
+                  lineHeight: 1.4,
                 }}
               >
-                <Icon size={20} color="#C9A96E" strokeWidth={1.5} />
-              </div>
-              <div>
-                <p
-                  style={{
-                    fontFamily: "var(--font-gilda-display), serif",
-                    fontSize: "1.1rem",
-                    fontWeight: 600,
-                    color: "#222222",
-                    marginBottom: "0.25rem",
-                  }}
-                >
-                  {label}
-                </p>
-                <p
-                  style={{
-                    fontFamily: "Jost, sans-serif",
-                    fontSize: "0.82rem",
-                    color: "#5a5a5a",
-                    lineHeight: 1.6,
-                    margin: 0,
-                  }}
-                >
-                  {desc}
-                </p>
-              </div>
+                {label}
+              </span>
             </div>
           ))}
         </div>
       </Section>
 
-      {/* ── Rate & Availability Block ── */}
-      <Section background="secondary" paddingSize="lg" maxWidth="xl" centered>
-        <div
+      {/* ── Rate & Availability Block ──────────────────────────────────── */}
+      <Section background="white" paddingSize="lg" maxWidth="lg" centered>
+        <p
           style={{
-            maxWidth: "680px",
-            margin: "0 auto",
+            color: "#C9A96E",
+            fontSize: "0.65rem",
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+            fontFamily: "Jost, sans-serif",
+            fontWeight: 600,
+            marginBottom: "0.75rem",
           }}
         >
-          <p
-            style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.7rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "#C9A96E",
-              fontWeight: 600,
-              marginBottom: "0.75rem",
-            }}
-          >
-            Reserve Your Stay
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-gilda-display), serif",
-              fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)",
-              fontWeight: 600,
-              color: "#F8F5F0",
-              letterSpacing: "0.03em",
-              marginBottom: "1rem",
-            }}
-          >
-            Book the Luxury Room Tonight
-          </h2>
-          <p
-            style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.95rem",
-              color: "rgba(248,245,240,0.78)",
-              lineHeight: 1.8,
-              marginBottom: "2rem",
-            }}
-          >
-            Affordable nightly rates for a renovated, comfortable king-bed experience in Unadilla, GA. Select your dates to check live availability and confirm your reservation.
-          </p>
+          Reserve Your Stay
+        </p>
+        <h2
+          style={{
+            fontFamily: "var(--font-gilda-display), serif",
+            color: "#222222",
+            fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
+            fontWeight: 600,
+            letterSpacing: "0.02em",
+            marginBottom: "0.5rem",
+          }}
+        >
+          Luxury Room Rate &amp; Availability
+        </h2>
+        <div
+          style={{
+            width: "48px",
+            height: "2px",
+            backgroundColor: "#C9A96E",
+            margin: "0 auto 2.5rem",
+          }}
+        />
 
-          {/* Rate Display */}
+        <div
+          style={{
+            backgroundColor: "#F8F5F0",
+            borderRadius: "0.25rem",
+            border: "1px solid rgba(201,169,110,0.3)",
+            boxShadow: "0 8px 32px rgba(34,34,34,0.08)",
+            overflow: "hidden",
+          }}
+        >
           <div
             style={{
-              backgroundColor: "rgba(248,245,240,0.08)",
-              border: "1px solid rgba(201,169,110,0.35)",
-              borderRadius: "0.25rem",
-              padding: "1.75rem 2rem",
-              marginBottom: "2rem",
-              display: "inline-block",
-              width: "100%",
+              backgroundColor: "#222222",
+              padding: "2rem 2.5rem",
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "1rem",
             }}
           >
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-left">
-                <p
-                  style={{
-                    fontFamily: "Jost, sans-serif",
-                    fontSize: "0.65rem",
-                    letterSpacing: "0.18em",
-                    textTransform: "uppercase",
-                    color: "#C9A96E",
-                    fontWeight: 600,
-                    marginBottom: "0.35rem",
-                  }}
-                >
-                  Rate
-                </p>
-                <p
+            <div>
+              <p
+                style={{
+                  color: "rgba(248,245,240,0.65)",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  fontFamily: "Jost, sans-serif",
+                  marginBottom: "0.25rem",
+                }}
+              >
+                Rate
+              </p>
+              <div style={{ display: "flex", alignItems: "baseline", gap: "0.4rem" }}>
+                <span
                   style={{
                     fontFamily: "var(--font-gilda-display), serif",
-                    fontSize: "2rem",
-                    fontWeight: 700,
-                    color: "#F8F5F0",
-                    lineHeight: 1.2,
-                    marginBottom: "0.25rem",
+                    color: "#C9A96E",
+                    fontSize: "clamp(1.5rem, 3.5vw, 2.2rem)",
+                    fontWeight: 600,
+                    lineHeight: 1,
                   }}
                 >
                   Check Availability for Current Rate
-                </p>
-                <p
-                  style={{
-                    fontFamily: "Jost, sans-serif",
-                    fontSize: "0.75rem",
-                    color: "rgba(248,245,240,0.5)",
-                    margin: 0,
-                  }}
-                >
-                  Per night · Rates may vary by date
-                </p>
-              </div>
-              <div className="flex flex-col gap-2 w-full sm:w-auto">
-                <Link href="/book-now">
-                  <Button variant="primary" size="lg" fullWidth>
-                    Check Availability
-                  </Button>
-                </Link>
-                <p
-                  style={{
-                    fontFamily: "Jost, sans-serif",
-                    fontSize: "0.7rem",
-                    color: "rgba(248,245,240,0.45)",
-                    textAlign: "center",
-                    margin: 0,
-                  }}
-                >
-                  No hidden fees · Direct booking
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-6 flex-wrap">
-            {[
-              { icon: Star, text: "Budget-Friendly Rates" },
-              { icon: Shield, text: "Direct Booking" },
-              { icon: MapPin, text: "I-75 Exit — Unadilla, GA" },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-2">
-                <Icon size={15} color="#C9A96E" />
-                <span
-                  style={{
-                    fontFamily: "Jost, sans-serif",
-                    fontSize: "0.78rem",
-                    color: "rgba(248,245,240,0.7)",
-                    letterSpacing: "0.06em",
-                  }}
-                >
-                  {text}
                 </span>
               </div>
-            ))}
+              <p
+                style={{
+                  color: "rgba(248,245,240,0.55)",
+                  fontSize: "0.78rem",
+                  fontFamily: "Jost, sans-serif",
+                  marginTop: "0.4rem",
+                }}
+              >
+                Per night · Rates may vary by date
+              </p>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              {["1 King Bed", "Sleeps Up to 3 Guests", "Free Wi-Fi"].map((perk) => (
+                <div
+                  key={perk}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                  }}
+                >
+                  <CheckCircle2 size={15} color="#C9A96E" />
+                  <span
+                    style={{
+                      color: "#F8F5F0",
+                      fontSize: "0.85rem",
+                      fontFamily: "Jost, sans-serif",
+                    }}
+                  >
+                    {perk}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ padding: "2rem 2.5rem" }}>
+            <p
+              style={{
+                color: "#4a4a4a",
+                fontSize: "0.9rem",
+                lineHeight: 1.7,
+                fontFamily: "Jost, sans-serif",
+                marginBottom: "1.5rem",
+                textAlign: "center",
+              }}
+            >
+              Affordable nightly rates for a renovated, comfortable king-bed
+              experience in Unadilla, GA. Select your dates to check live
+              availability and confirm your reservation — no hidden fees, direct
+              booking.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link
+                href="/book-now"
+                style={{
+                  display: "inline-block",
+                  backgroundColor: "#C9A96E",
+                  color: "#222222",
+                  fontSize: "0.7rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  padding: "0.95rem 2.5rem",
+                  borderRadius: "0.25rem",
+                  boxShadow: "0 4px 16px rgba(201,169,110,0.4)",
+                  fontFamily: "Jost, sans-serif",
+                  textAlign: "center",
+                  transition: "background-color 0.2s ease",
+                }}
+              >
+                Check Availability &amp; Book
+              </Link>
+              <Link
+                href="/contact-and-location"
+                style={{
+                  display: "inline-block",
+                  backgroundColor: "transparent",
+                  color: "#222222",
+                  fontSize: "0.7rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  textDecoration: "none",
+                  padding: "0.95rem 2.5rem",
+                  borderRadius: "0.25rem",
+                  border: "1px solid #222222",
+                  fontFamily: "Jost, sans-serif",
+                  textAlign: "center",
+                }}
+              >
+                Contact Us
+              </Link>
+            </div>
           </div>
         </div>
       </Section>
 
-      {/* ── Room Image Gallery Strip ── */}
-      <Section background="default" paddingSize="lg" maxWidth="2xl">
-        <div className="text-center mb-8">
-          <p
-            style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.7rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "#C9A96E",
-              fontWeight: 600,
-              marginBottom: "0.75rem",
-            }}
-          >
-            Photo Gallery
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-gilda-display), serif",
-              fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
-              fontWeight: 600,
-              color: "#222222",
-              letterSpacing: "0.02em",
-            }}
-          >
-            Explore the Luxury Room
-          </h2>
-        </div>
-        {/* Horizontal scroll strip */}
-        <div
-          className="flex gap-4 overflow-x-auto pb-4"
-          style={{
-            scrollSnapType: "x mandatory",
-            WebkitOverflowScrolling: "touch",
-            msOverflowStyle: "none",
-            scrollbarWidth: "thin",
-          }}
-          role="list"
-          aria-label="Luxury Room photo gallery"
-        >
-          {galleryImages.map((img, idx) => (
-            <div
-              key={idx}
-              role="listitem"
-              style={{
-                flex: "0 0 clamp(260px, 40vw, 380px)",
-                scrollSnapAlign: "start",
-                borderRadius: "0.25rem",
-                overflow: "hidden",
-                position: "relative",
-                height: "260px",
-                boxShadow: "0 6px 24px rgba(34,34,34,0.12)",
-              }}
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  transition: "transform 0.4s ease",
-                  display: "block",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLImageElement).style.transform = "scale(1.05)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLImageElement).style.transform = "scale(1)";
-                }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  height: "60px",
-                  background: "linear-gradient(0deg, rgba(34,34,34,0.55) 0%, transparent 100%)",
-                  pointerEvents: "none",
-                }}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="text-center mt-6">
-          <Link href="/gallery">
-            <Button variant="outline" size="md">
-              View Full Gallery
-            </Button>
-          </Link>
-        </div>
-      </Section>
+      {/* ── Room Image Gallery Strip ───────────────────────────────────── */}
+      <RoomGalleryStrip
+        heading="Explore the Luxury Room"
+        images={galleryImages}
+        ariaLabel="Luxury Room photo gallery"
+      />
 
-      {/* ── FAQ Section ── */}
+      {/* ── FAQ Section ───────────────────────────────────────────────── */}
       <section className="relative w-full overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/hotel/exterior/qndabg.png" alt="" aria-hidden="true" className="w-full h-full object-cover" />
+          <img
+            src="/hotel/exterior/qndabg.png"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover"
+          />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, rgba(248,245,240,0.96) 0%, rgba(248,245,240,0.88) 45%, rgba(248,245,240,0.55) 100%)",
+                "linear-gradient(90deg, rgba(250,248,244,0.96) 0%, rgba(250,248,244,0.88) 45%, rgba(250,248,244,0.55) 100%)",
             }}
           />
         </div>
@@ -584,11 +732,11 @@ export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
           <div className="text-center mb-10">
             <p
               style={{
-                fontFamily: "Jost, sans-serif",
-                fontSize: "0.7rem",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
                 color: "#C9A96E",
+                fontSize: "0.65rem",
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                fontFamily: "Jost, sans-serif",
                 fontWeight: 600,
                 marginBottom: "0.75rem",
               }}
@@ -598,24 +746,26 @@ export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
             <h2
               style={{
                 fontFamily: "var(--font-gilda-display), serif",
-                fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
-                fontWeight: 600,
                 color: "#222222",
+                fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
+                fontWeight: 600,
                 letterSpacing: "0.02em",
               }}
             >
-              Frequently Asked Questions
+              Luxury Room FAQ
             </h2>
           </div>
-          <div className="flex flex-col gap-3">
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
+          >
             {faqData.map((item, idx) => (
               <div
                 key={idx}
                 style={{
-                  border: "1px solid #e0d8cc",
+                  border: "1px solid rgba(201,169,110,0.3)",
                   borderRadius: "0.5rem",
                   overflow: "hidden",
-                  backgroundColor: "rgba(253,250,246,0.92)",
+                  backgroundColor: "rgba(248,245,240,0.9)",
                   backdropFilter: "blur(6px)",
                   boxShadow: "0 4px 16px rgba(34,34,34,0.08)",
                 }}
@@ -628,20 +778,20 @@ export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    padding: "1.1rem 1.25rem",
+                    gap: "1rem",
+                    padding: "1.25rem 1.5rem",
                     background: "none",
                     border: "none",
                     cursor: "pointer",
                     textAlign: "left",
-                    gap: "1rem",
                   }}
                 >
                   <span
                     style={{
                       fontFamily: "var(--font-gilda-display), serif",
-                      fontSize: "1.15rem",
-                      fontWeight: 600,
                       color: "#222222",
+                      fontSize: "1.1rem",
+                      fontWeight: 600,
                       lineHeight: 1.35,
                     }}
                   >
@@ -656,17 +806,17 @@ export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
                 {openFaq === idx && (
                   <div
                     style={{
-                      padding: "0 1.25rem 1.1rem",
-                      borderTop: "1px solid #ede9e0",
+                      padding: "0 1.5rem 1.25rem",
+                      borderTop: "1px solid rgba(201,169,110,0.2)",
                     }}
                   >
                     <p
                       style={{
-                        fontFamily: "Jost, sans-serif",
-                        fontSize: "0.92rem",
                         color: "#4a4a4a",
-                        lineHeight: 1.8,
-                        margin: "0.85rem 0 0",
+                        fontSize: "0.9rem",
+                        lineHeight: 1.75,
+                        fontFamily: "Jost, sans-serif",
+                        margin: "1rem 0 0",
                       }}
                     >
                       {item.answer}
@@ -679,16 +829,16 @@ export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
         </div>
       </section>
 
-      {/* ── Related Room Suggestions ── */}
+      {/* ── Related Room Suggestions ───────────────────────────────────── */}
       <Section background="default" paddingSize="lg" maxWidth="xl" withDivider>
-        <div className="text-center mb-8">
+        <div className="text-center mb-10">
           <p
             style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.7rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
               color: "#C9A96E",
+              fontSize: "0.65rem",
+              letterSpacing: "0.22em",
+              textTransform: "uppercase",
+              fontFamily: "Jost, sans-serif",
               fontWeight: 600,
               marginBottom: "0.75rem",
             }}
@@ -698,56 +848,147 @@ export default function LuxuryRoomClient({ faqData }: LuxuryRoomClientProps) {
           <h2
             style={{
               fontFamily: "var(--font-gilda-display), serif",
-              fontSize: "clamp(1.6rem, 3vw, 2.25rem)",
-              fontWeight: 600,
               color: "#222222",
+              fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
+              fontWeight: 600,
               letterSpacing: "0.02em",
             }}
           >
             Explore Other Room Types
           </h2>
+          <div
+            style={{
+              width: "48px",
+              height: "2px",
+              backgroundColor: "#C9A96E",
+              margin: "0.75rem auto 0",
+            }}
+          />
         </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          <Card
-            variant="service"
-            imageSrc="/hotel/deluxe-room/deluxe-room-1.jpg"
-            imageAlt="Deluxe Room at Scottish Inns with two double beds, ideal for families or groups"
-            title="Deluxe Room"
-            description="Two double beds, sleeps up to 4 — a renovated option for families or groups traveling together."
-            ctaText="View Deluxe Room"
-            onCtaClick={() => {
-              window.location.href = "/deluxe-room";
-            }}
-          />
-          <Card
-            variant="service"
-            imageSrc="/hotel/basic-single-room/basic-single-room-1.jpg"
-            imageAlt="Basic Single Room at Scottish Inns with 1 king bed"
-            title="Basic Single Room"
-            description="A budget-friendly room with 1 king bed, sleeps up to 2 — a practical, affordable option."
-            ctaText="View Basic Single Room"
-            onCtaClick={() => {
-              window.location.href = "/basic-single-room";
-            }}
-          />
-          <Card
-            variant="service"
-            imageSrc="/hotel/basic-double-room/basic-double-room-1.jpg"
-            imageAlt="Basic Double Room at Scottish Inns with two double beds"
-            title="Basic Double Room"
-            description="Two double beds at our most budget-friendly rate — sleeps up to 2."
-            ctaText="View Basic Double Room"
-            onCtaClick={() => {
-              window.location.href = "/basic-double-room";
-            }}
-          />
-        </div>
-        <div className="text-center mt-8">
-          <Link href="/rooms-and-rates">
-            <Button variant="secondary" size="md">
-              Compare All Rooms & Rates
-            </Button>
-          </Link>
+          {[
+            {
+              href: "/deluxe-room",
+              img: "/hotel/deluxe-room/deluxe-room-1.jpg",
+              alt: "Deluxe Room at Scottish Inns with two double beds, ideal for families or groups",
+              title: "Deluxe Room",
+              desc: "Two double beds, sleeps up to 4 — a renovated option for families or groups traveling together.",
+              tags: ["2 Double Beds", "Sleeps 4"],
+            },
+            {
+              href: "/basic-single-room",
+              img: "/hotel/basic-single-room/basic-single-room-1.jpg",
+              alt: "Basic Single Room at Scottish Inns with 1 king bed",
+              title: "Basic Single Room",
+              desc: "A budget-friendly room with 1 king bed, sleeps up to 2 — a practical, affordable option.",
+              tags: ["1 King Bed", "Sleeps 2"],
+            },
+            {
+              href: "/basic-double-room",
+              img: "/hotel/basic-double-room/basic-double-room-1.jpg",
+              alt: "Basic Double Room at Scottish Inns with two double beds",
+              title: "Basic Double Room",
+              desc: "Two double beds at our most budget-friendly rate — sleeps up to 2.",
+              tags: ["2 Double Beds", "Sleeps 2"],
+            },
+          ].map((room) => (
+            <div
+              key={room.href}
+              style={{
+                backgroundColor: "#fff",
+                borderRadius: "0.25rem",
+                overflow: "hidden",
+                boxShadow: "0 8px 32px rgba(34,34,34,0.1)",
+                border: "1px solid rgba(201,169,110,0.2)",
+              }}
+            >
+              <div
+                style={{ position: "relative", width: "100%", aspectRatio: "16/9" }}
+              >
+                <img
+                  src={room.img}
+                  alt={room.alt}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                  }}
+                />
+              </div>
+              <div style={{ padding: "1.5rem" }}>
+                <h3
+                  style={{
+                    fontFamily: "var(--font-gilda-display), serif",
+                    color: "#222222",
+                    fontSize: "1.35rem",
+                    fontWeight: 600,
+                    marginBottom: "0.6rem",
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {room.title}
+                </h3>
+                <p
+                  style={{
+                    color: "#4a4a4a",
+                    fontSize: "0.85rem",
+                    lineHeight: 1.65,
+                    fontFamily: "Jost, sans-serif",
+                    marginBottom: "1.1rem",
+                  }}
+                >
+                  {room.desc}
+                </p>
+                <div
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "0.4rem",
+                    marginBottom: "1.25rem",
+                  }}
+                >
+                  {room.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      style={{
+                        backgroundColor: "#F8F5F0",
+                        color: "#222222",
+                        fontSize: "0.68rem",
+                        fontFamily: "Jost, sans-serif",
+                        letterSpacing: "0.05em",
+                        padding: "0.3rem 0.65rem",
+                        borderRadius: "0.25rem",
+                        border: "1px solid rgba(34,34,34,0.2)",
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  href={room.href}
+                  style={{
+                    display: "inline-block",
+                    backgroundColor: "#C9A96E",
+                    color: "#222222",
+                    fontSize: "0.65rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    textDecoration: "none",
+                    padding: "0.7rem 1.4rem",
+                    borderRadius: "0.25rem",
+                    boxShadow: "0 4px 14px rgba(201,169,110,0.35)",
+                    fontFamily: "Jost, sans-serif",
+                  }}
+                >
+                  View Room
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
     </>

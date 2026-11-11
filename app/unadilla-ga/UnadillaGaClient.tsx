@@ -1,7 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, Navigation, Clock, Coffee, Fuel, Star, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  MapPin,
+  Navigation,
+  Clock,
+  Coffee,
+  Fuel,
+  Star,
+  ChevronDown,
+  ChevronUp,
+  Route,
+  Wallet,
+  TrafficCone,
+  Handshake,
+} from "lucide-react";
 import { useState } from "react";
 import Section from "@/components/Section";
 import Card from "@/components/Card";
@@ -259,10 +272,15 @@ export default function UnadillaGaClient({ faqData }: Props) {
           </div>
           <div className="relative">
             <img
-              src="https://images.pexels.com/photos/32014642/pexels-photo-32014642.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-              alt="Unadilla, Georgia small-town street scene with Southern rural character"
+              src="/hotel/exterior/images.jpg"
+              alt="Map of Georgia showing the location of Unadilla along the I-75 corridor"
               className="w-full rounded-sm shadow-xl"
-              style={{ aspectRatio: "4/3", objectFit: "cover" }}
+              style={{
+                aspectRatio: "4/3",
+                objectFit: "contain",
+                backgroundColor: "#FFFFFF",
+                padding: "1.5rem",
+              }}
             />
             <div
               style={{
@@ -356,32 +374,32 @@ export default function UnadillaGaClient({ faqData }: Props) {
             {
               title: "Direct I-75 Access",
               body: "Unadilla sits right on the I-75 corridor — exit, check in, sleep, and re-enter the highway with minimal detour. No winding local roads, no navigation headaches.",
-              icon: "🛣️",
+              Icon: Route,
             },
             {
               title: "Midpoint Between Major Cities",
               body: "Perfectly positioned between Macon to the north and Valdosta to the south, Unadilla breaks a long drive into manageable segments — ideal for families and solo road-trippers alike.",
-              icon: "📍",
+              Icon: MapPin,
             },
             {
               title: "Budget-Friendly Rates",
               body: "Lodging in Unadilla costs significantly less than in larger Georgia metro areas. Keep more money in your pocket for the destination — not the drive.",
-              icon: "💰",
+              Icon: Wallet,
             },
             {
               title: "Avoid Big-City Traffic",
               body: "Skip the congestion of Atlanta or Macon by stopping in Unadilla. A quieter exit, easier parking, and a stress-free check-in experience.",
-              icon: "🚦",
+              Icon: TrafficCone,
             },
             {
               title: "Fuel & Food Nearby",
               body: "Gas stations, convenience stores, and fast-food options are readily available near the Unadilla I-75 exit — everything a road-tripper needs to refuel.",
-              icon: "⛽",
+              Icon: Fuel,
             },
             {
               title: "Southern Hospitality",
               body: "Small-town Georgia means friendly faces and genuine service. Scottish Inns prides itself on welcoming every guest like a neighbor — not a room number.",
-              icon: "🤝",
+              Icon: Handshake,
             },
           ].map((item) => (
             <div
@@ -394,7 +412,13 @@ export default function UnadillaGaClient({ faqData }: Props) {
                 fontFamily: "Jost, sans-serif",
               }}
             >
-              <div style={{ fontSize: "2rem", marginBottom: "0.75rem" }}>{item.icon}</div>
+              <item.Icon
+                size={28}
+                color="#C9A96E"
+                strokeWidth={1.6}
+                aria-hidden="true"
+                style={{ marginBottom: "0.9rem" }}
+              />
               <h3
                 style={{
                   fontFamily: "var(--font-gilda-display), serif",

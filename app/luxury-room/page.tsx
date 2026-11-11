@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import VisitUs from "@/components/VisitUs";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Section from "@/components/Section";
+import QuickAnswer from "@/components/QuickAnswer";
 import LuxuryRoomClient from "./LuxuryRoomClient";
 
 export const metadata: Metadata = {
@@ -85,45 +86,15 @@ export default function LuxuryRoomPage() {
         ]}
       />
 
-      {/* Quick Answer Block */}
-      <Section background="white" paddingSize="sm" maxWidth="xl">
-        <div
-          style={{
-            borderLeft: "4px solid #C9A96E",
-            backgroundColor: "#F8F5F0",
-            borderRadius: "0.25rem",
-            padding: "1.25rem 1.5rem",
-          }}
-        >
-          <p
-            style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.72rem",
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: "#C9A96E",
-              fontWeight: 600,
-              marginBottom: "0.5rem",
-            }}
-          >
-            Quick Answer
-          </p>
-          <p
-            style={{
-              fontFamily: "Jost, sans-serif",
-              fontSize: "0.95rem",
-              color: "#222222",
-              lineHeight: 1.75,
-              margin: 0,
-            }}
-          >
+      {/* All interactive / visual sections (Quick Answer renders below the hero) */}
+      <LuxuryRoomClient
+        faqData={faqData}
+        quickAnswer={
+          <QuickAnswer>
             The Luxury Room, 1 King Bed at Scottish Inns in Unadilla, Georgia is a renovated 1-bedroom room that sleeps up to 3 guests, featuring one king bed and a private bathroom. It is ideal for solo travelers, couples, and business guests seeking a comfortable, updated overnight stay on the I-75 corridor in middle Georgia. It is offered by Jimss Lodging LLC as part of their budget-friendly lodging options.
-          </p>
-        </div>
-      </Section>
-
-      {/* All interactive / visual sections */}
-      <LuxuryRoomClient faqData={faqData} />
+          </QuickAnswer>
+        }
+      />
 
       {/* Local Relevance Section */}
       <Section background="secondary" paddingSize="md" maxWidth="xl" centered>

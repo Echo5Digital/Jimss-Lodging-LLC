@@ -714,8 +714,8 @@ export default function NearbyCitiesPage() {
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <div className="relative order-2 md:order-1">
             <img
-              src="https://images.pexels.com/photos/32014642/pexels-photo-32014642.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-              alt="Cordele, Georgia — the Watermelon Capital of the World, just south of Unadilla on I-75"
+              src="/hotel/exterior/cordele-welcome-sign.jpg"
+              alt="Welcome to Cordele — Gateway to South Georgia sign, just south of Unadilla on I-75"
               className="w-full object-cover"
               style={{
                 borderRadius: "0.25rem",

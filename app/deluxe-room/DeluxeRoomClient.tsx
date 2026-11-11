@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Section from "@/components/Section";
+import RoomGalleryStrip from "@/components/RoomGalleryStrip";
 import {
   BedDouble,
   Users,
@@ -23,6 +24,7 @@ interface FaqItem {
 
 interface Props {
   faqItems: FaqItem[];
+  quickAnswer?: React.ReactNode;
 }
 
 const galleryImages = [
@@ -39,8 +41,16 @@ const galleryImages = [
     alt: "Wide view of the renovated Deluxe Room layout at Scottish Inns Unadilla",
   },
   {
-    src: "/hotel/deluxe-room/deluxe-room-bathroom.jpg",
+    src: "/hotel/deluxe-room/deluxe-room-4.jpg",
+    alt: "Seating area in the Deluxe Room at Scottish Inns Unadilla",
+  },
+  {
+    src: "/hotel/deluxe-room/deluxe-room-bathroom-1.jpg",
     alt: "Renovated bathroom with gray vanity in the Deluxe Room at Scottish Inns Unadilla",
+  },
+  {
+    src: "/hotel/deluxe-room/deluxe-room-bathroom-2.jpg",
+    alt: "Shower and bathtub combination in the Deluxe Room bathroom at Scottish Inns Unadilla",
   },
 ];
 
@@ -54,7 +64,7 @@ const amenities = [
   { icon: CheckCircle2, label: "Daily Housekeeping" },
 ];
 
-export default function DeluxeRoomClient({ faqItems }: Props) {
+export default function DeluxeRoomClient({ faqItems, quickAnswer }: Props) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
@@ -64,7 +74,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
         style={{ position: "relative", width: "100%", overflow: "hidden" }}
         aria-label="Deluxe Room hero"
       >
-        <div style={{ position: "relative", width: "100%", minHeight: "520px" }}>
+        <div style={{ position: "relative", width: "100%", minHeight: "100vh" }}>
           <img
             src="/hotel/deluxe-room/deluxe-room-1.jpg"
             alt="Renovated Deluxe Room at Scottish Inns Unadilla with two comfortable double beds"
@@ -89,7 +99,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             style={{
               position: "relative",
               zIndex: 1,
-              minHeight: "520px",
+              minHeight: "100vh",
               display: "flex",
               flexDirection: "column",
               justifyContent: "center",
@@ -101,7 +111,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             <p
               style={{
                 color: "#C9A96E",
-                fontSize: "0.65rem",
+                fontSize: "0.8rem",
                 letterSpacing: "0.25em",
                 textTransform: "uppercase",
                 fontFamily: "Jost, sans-serif",
@@ -115,11 +125,11 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
               style={{
                 fontFamily: "var(--font-gilda-display), serif",
                 color: "#F8F5F0",
-                fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
+                fontSize: "clamp(2.8rem, 6vw, 5.2rem)",
                 fontWeight: 600,
                 lineHeight: 1.15,
                 letterSpacing: "0.02em",
-                maxWidth: "600px",
+                maxWidth: "820px",
                 marginBottom: "1.25rem",
               }}
             >
@@ -128,9 +138,9 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             <p
               style={{
                 color: "rgba(248,245,240,0.85)",
-                fontSize: "clamp(0.95rem, 1.5vw, 1.1rem)",
+                fontSize: "clamp(1.1rem, 1.9vw, 1.45rem)",
                 lineHeight: 1.75,
-                maxWidth: "480px",
+                maxWidth: "620px",
                 fontFamily: "Jost, sans-serif",
                 marginBottom: "2rem",
               }}
@@ -146,12 +156,12 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                   display: "inline-block",
                   backgroundColor: "#C9A96E",
                   color: "#222222",
-                  fontSize: "0.7rem",
+                  fontSize: "0.82rem",
                   fontWeight: 700,
                   letterSpacing: "0.2em",
                   textTransform: "uppercase",
                   textDecoration: "none",
-                  padding: "0.85rem 2rem",
+                  padding: "1.05rem 2.4rem",
                   borderRadius: "0.25rem",
                   boxShadow: "0 4px 16px rgba(201,169,110,0.4)",
                   fontFamily: "Jost, sans-serif",
@@ -166,12 +176,12 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
                   display: "inline-block",
                   backgroundColor: "transparent",
                   color: "#F8F5F0",
-                  fontSize: "0.7rem",
+                  fontSize: "0.82rem",
                   fontWeight: 600,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
                   textDecoration: "none",
-                  padding: "0.85rem 2rem",
+                  padding: "1.05rem 2.4rem",
                   borderRadius: "0.25rem",
                   border: "1px solid rgba(248,245,240,0.5)",
                   fontFamily: "Jost, sans-serif",
@@ -183,6 +193,8 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
           </div>
         </div>
       </section>
+
+      {quickAnswer}
 
       {/* ── Room Details & Features ───────────────────────────────────── */}
       <Section background="default" paddingSize="lg" maxWidth="xl">
@@ -326,7 +338,7 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
             className="order-2 md:order-1"
           >
             <img
-              src="/hotel/deluxe-room/deluxe-room-bathroom.jpg"
+              src="/hotel/deluxe-room/deluxe-room-bathroom-1.jpg"
               alt="Renovated bathroom with gray vanity and glass shower in the Deluxe Room at Scottish Inns"
               style={{
                 width: "100%",
@@ -696,97 +708,11 @@ export default function DeluxeRoomClient({ faqItems }: Props) {
       </Section>
 
       {/* ── Room Image Gallery Strip ───────────────────────────────────── */}
-      <Section background="default" paddingSize="lg" maxWidth="2xl">
-        <div className="text-center mb-10">
-          <p
-            style={{
-              color: "#C9A96E",
-              fontSize: "0.65rem",
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              fontFamily: "Jost, sans-serif",
-              fontWeight: 600,
-              marginBottom: "0.75rem",
-            }}
-          >
-            Photo Gallery
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-gilda-display), serif",
-              color: "#222222",
-              fontSize: "clamp(1.8rem, 3vw, 2.6rem)",
-              fontWeight: 600,
-              letterSpacing: "0.02em",
-            }}
-          >
-            Preview the Deluxe Room
-          </h2>
-          <div
-            style={{
-              width: "48px",
-              height: "2px",
-              backgroundColor: "#C9A96E",
-              margin: "0.75rem auto 0",
-            }}
-          />
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          {galleryImages.map((img, idx) => (
-            <div
-              key={idx}
-              style={{
-                position: "relative",
-                borderRadius: "0.25rem",
-                overflow: "hidden",
-                boxShadow: "0 4px 16px rgba(34,34,34,0.1)",
-                aspectRatio: "4/3",
-              }}
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  display: "block",
-                  transition: "transform 0.4s ease",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLImageElement).style.transform =
-                    "scale(1.05)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLImageElement).style.transform =
-                    "scale(1)";
-                }}
-              />
-            </div>
-          ))}
-        </div>
-        <div className="text-center mt-8">
-          <Link
-            href="/gallery"
-            style={{
-              display: "inline-block",
-              backgroundColor: "transparent",
-              color: "#222222",
-              fontSize: "0.7rem",
-              fontWeight: 600,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              textDecoration: "none",
-              padding: "0.85rem 2rem",
-              borderRadius: "0.25rem",
-              border: "1px solid #222222",
-              fontFamily: "Jost, sans-serif",
-            }}
-          >
-            View Full Gallery
-          </Link>
-        </div>
-      </Section>
+      <RoomGalleryStrip
+        heading="Preview the Deluxe Room"
+        images={galleryImages}
+        ariaLabel="Deluxe Room photo gallery"
+      />
 
       {/* ── FAQ Section ───────────────────────────────────────────────── */}
       <section className="relative w-full overflow-hidden">

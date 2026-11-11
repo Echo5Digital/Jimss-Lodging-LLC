@@ -499,7 +499,7 @@ export default function PoliciesPage() {
           <div className="mt-5">
             <a
               href="/rooms-and-rates"
-              className="inline-block uppercase tracking-widest text-xs"
+              className="inline-flex items-center uppercase tracking-widest text-xs"
               style={{
                 color: "rgba(248,245,240,0.65)",
                 fontFamily: "Jost, sans-serif",
@@ -507,6 +507,7 @@ export default function PoliciesPage() {
                 textDecoration: "underline",
                 textUnderlineOffset: "4px",
                 fontSize: "0.7rem",
+                minHeight: "44px",
               }}
             >
               View Rooms & Rates First
@@ -518,7 +519,9 @@ export default function PoliciesPage() {
       <VisitUs />
       <Footer />
 
-      <style>{`
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         .policy-note {
           font-family: 'Jost', sans-serif;
           font-size: 0.875rem;
@@ -561,7 +564,9 @@ export default function PoliciesPage() {
           opacity: 1;
           font-weight: 600;
         }
-      `}</style>
+      `,
+        }}
+      />
     </>
   );
 }
