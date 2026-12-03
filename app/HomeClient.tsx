@@ -39,7 +39,7 @@ const CREAM = "#F8F5F0";
 const BODY = "#6b6b64";
 const BORDER = "#ECE6D9";
 
-const HERO_VIDEOS = ["/hero-video-1.mp4", "/hero-video-2.mp4", "/hero-video-3.mp4"];
+const HERO_VIDEOS = ["/hero-video-1.mp4", "/hero-video-2.mp4"];
 
 // Decorative gold squares scattered behind the room showcase cards.
 const ROOM_ACCENTS: CSSProperties[] = [
